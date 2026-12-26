@@ -45,4 +45,4 @@ They overlap. Procedural and object-oriented code are usually both **imperative*
 - **Look at the code around you.** A consistent codebase beats a clever file nobody else recognises.
 - **Mix with purpose.** A common and useful split is to keep calculations in pure functions, and keep saving, sending and logging at the edges.
 
-There are more, such as aspect-oriented and stack-based programming. [Choose a language](../../quest/choose-language.md#paradigms) has a quick tour.
+There are more, such as aspect-oriented and stack-based programming, but these are the ones you'll meet most often.
