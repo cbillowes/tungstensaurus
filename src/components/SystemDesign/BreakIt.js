@@ -1,14 +1,33 @@
 import { useState } from 'react';
 import styles from './styles.module.css';
 
-const PARTS = [
-  { id: 'images', name: 'Image store', job: 'Posters and photos' },
-  { id: 'balancer', name: 'Load balancer', job: 'Shares out visitors' },
-  { id: 'serverA', name: 'Server A', job: 'Runs the shop' },
-  { id: 'serverB', name: 'Server B', job: 'Also runs the shop' },
-  { id: 'cache', name: 'Cache', job: 'Remembers popular shows' },
-  { id: 'database', name: 'Database', job: 'Knows who bought what' },
-  { id: 'emails', name: 'Email worker', job: 'Sends tickets from a queue' },
+// In the order a visitor meets them.
+const STEPS = [
+  {
+    title: 'Visitors arrive at the front door',
+    parts: [{ id: 'balancer', name: 'Load balancer', job: 'Shares out visitors' }],
+  },
+  {
+    title: 'It sends each one to a server',
+    parts: [
+      { id: 'serverA', name: 'Server A', job: 'Runs the shop' },
+      { id: 'serverB', name: 'Server B', job: 'Also runs the shop' },
+    ],
+  },
+  {
+    title: 'The server looks things up',
+    parts: [
+      { id: 'cache', name: 'Cache', job: 'Remembers popular shows' },
+      { id: 'database', name: 'Database', job: 'Knows who bought what' },
+    ],
+  },
+  {
+    title: 'Two helpers work on the side',
+    parts: [
+      { id: 'images', name: 'Image store', job: 'Keeps the posters' },
+      { id: 'emails', name: 'Email worker', job: 'Sends tickets from a queue' },
+    ],
+  },
 ];
 
 function describe(broken) {
@@ -41,10 +60,18 @@ function describe(broken) {
     effects.push('Visitors don’t notice, as long as one server can carry the load of two. Did anyone check?');
   }
   if (off('emails')) {
-    effects.push('Tickets still sell. The emails wait in their queue and go out late, so the only people who notice are the ones refreshing their inbox.');
+    effects.push(
+      off('database')
+        ? 'No sales means no new tickets to email. Earlier ones wait in their queue and go out late.'
+        : 'Tickets still sell. The emails wait in their queue and go out late, so the only people who notice are the ones refreshing their inbox.',
+    );
   }
   if (off('images')) {
-    effects.push('The posters are missing. It’s ugly, and it still takes money.');
+    effects.push(
+      off('database')
+        ? 'The posters are missing too, but that’s no longer your biggest problem.'
+        : 'The posters are missing. It’s ugly, and it still takes money.',
+    );
   }
   return {
     headline: off('database')
@@ -63,22 +90,30 @@ export default function BreakIt() {
 
   return (
     <div className={styles.card}>
-      <p className={styles.heading}>Choose a part of this ticket shop to break</p>
-      <div className={styles.parts} role="group" aria-label="Parts of the ticket shop">
-        {PARTS.map(({ id, name, job }) => (
-          <button
-            key={id}
-            type="button"
-            aria-pressed={broken.includes(id)}
-            aria-label={`Break the ${name}`}
-            onClick={() => toggle(id)}
-          >
-            <strong>{name}</strong>
-            <span>{broken.includes(id) ? 'Broken' : job}</span>
-          </button>
+      <p className={styles.heading}>This shop sells tickets. Click a part to break it</p>
+      <ol className={styles.steps}>
+        {STEPS.map(({ title, parts }) => (
+          <li key={title}>
+            <p>{title}</p>
+            <div className={styles.parts}>
+              {parts.map(({ id, name, job }) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={broken.includes(id)}
+                  aria-label={`Break the ${name}`}
+                  onClick={() => toggle(id)}
+                >
+                  <strong>{name}</strong>
+                  <span>{broken.includes(id) ? 'Broken. Click to fix' : job}</span>
+                </button>
+              ))}
+            </div>
+          </li>
         ))}
-      </div>
+      </ol>
       <div aria-live="polite" className={styles.result}>
+        <p className={styles.label}>What visitors notice</p>
         <p><strong>{headline}</strong></p>
         <ul>
           {effects.map((effect) => <li key={effect}>{effect}</li>)}

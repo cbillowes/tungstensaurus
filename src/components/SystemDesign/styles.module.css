@@ -84,14 +84,64 @@
   border-top: 1px solid var(--line-strong);
 }
 
+.steps + .result {
+  margin-top: 0;
+}
+
 .result ul {
   margin-bottom: 0;
 }
 
-/* The breakable ticket shop */
+/* The breakable ticket shop, as a path from top to bottom */
+.card .steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  position: relative;
+  margin: 0;
+  padding: 0 0 1rem 1.5rem;
+}
+
+.steps li::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 0;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+/* The helpers aren't on the visitor's path, so the line stops before them. */
+.steps li:nth-last-child(n + 3)::after {
+  content: '';
+  position: absolute;
+  top: 0.8rem;
+  bottom: -1.1rem;
+  left: calc(0.35rem - 1px);
+  width: 2px;
+  background: var(--line-strong);
+}
+
+.steps li:last-child::before {
+  border: 2px solid var(--line-strong);
+  background: none;
+}
+
+.steps p,
+.card .label {
+  margin-bottom: 0.35rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.875rem;
+}
+
 .parts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(10rem, 100%), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
 
@@ -121,7 +171,7 @@
 }
 
 .parts [aria-pressed='true'] {
-  border-style: dashed;
+  border: 1px dashed var(--heat-deep);
   background: transparent;
 }
 
