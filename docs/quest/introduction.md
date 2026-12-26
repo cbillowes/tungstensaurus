@@ -28,7 +28,7 @@ The biggest change isn't how much code you write. It's how big and how blurry a 
 
 Sometimes the right solution is no code at all. Deleting a feature nobody uses is a deeply senior thing to do, and it never pages you at 3am.
 
-Titles vary wildly, so one company's senior is another's mid-level. Look up the career ladder where you work, or browse public ones on [progression.fyi](https://progression.fyi/).
+Titles vary wildly, so one company's senior is another's mid-level. Look up the career ladder where you work to see what yours expects.
 For the full list of what people will want from you, see [Expectations](expectations.md).
 
 ## The skills you need
