@@ -1,0 +1,60 @@
+.card {
+  max-width: 72ch;
+  margin-bottom: var(--ifm-leading);
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.card p {
+  margin-bottom: 0.75rem;
+}
+
+.card .count {
+  margin-bottom: 0.25rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.85rem;
+}
+
+.question {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.question:focus,
+.answer:focus {
+  outline: none;
+}
+
+.missed li {
+  margin-bottom: 0.4rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.actions button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.actions button:hover {
+  border-color: var(--heat-deep);
+}
+
+.actions .primary {
+  border-color: var(--heat);
+  background: var(--heat);
+  color: var(--heat-ink);
+  font-weight: 700;
+}

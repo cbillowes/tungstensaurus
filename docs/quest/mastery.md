@@ -1,469 +1,224 @@
 ---
 sidebar_position: 4
+description: How to master a programming language on the way to senior, with flashcards to find your gaps, ways to practise, and how to use AI without forgetting how to think.
 ---
+
+import Flashcards from '@site/src/components/Flashcards';
+import Scenarios from '@site/src/components/Scenarios';
+import { Check, Checklist } from '@site/src/components/SelfCheck';
 
 # Master the language
 
-Keep that curiosity alive, dive into the uncharted territories of new features, libraries, and frameworks in the programming language.
-Follow the wild adventures of industry news and updates; coding is like embarking on a quest, so pack your patience and persistence.
-Remember, in this coding odyssey, celebrate even the tiniest victories, and treat challenges as the plot twists that make your journey epic!
-:::tip
+You've [chosen a language](choose-language.md). You can write a loop, call an API and exit Vim on the second attempt. Now what?
 
-Curiosity is the secret sauce to learning.
-It fuels your desire to explore, experiment, and discover.
-It's the driving force behind innovation and progress.
-Cultivate curiosity to keep your learning journey exciting and fulfilling.
+Mastery isn't knowing every feature by heart. Nobody does, and the people who claim to are no fun at parties. It's understanding the language well enough to predict what code will do, notice when it's wrong and explain why.
 
-:::
+AI can write the code for you now. That makes this part matter more, because somebody has to know whether it's any good.
 
-:::info[Resources]
+![An old wizard with a flaming staff and a well-thumbed book under one arm](img/wizard.webp)
 
-Tungstensaurus is set to become the ultimate treasure trove, brimming with a diverse array of resources including books, videos, podcasts, blogs, websites, and beyond.
-Let the collective wisdom flow—don't hold back from contributing valuable resources; after all, in this realm of knowledge, the more, the merrier!
+## What mastery looks like
 
-To access the resources, check out the [Resources](/docs/resources/introduction) section.
+| | Comfortable | Mastered |
+| --- | --- | --- |
+| **Writing code** | It works | It works, and the next person can change it |
+| **Bugs** | You change things until it stops | You have a theory, and you test it |
+| **Libraries** | You know which one to install | You know when you don't need one |
+| **Errors** | You search for the message | You know what the message is trying to say |
+| **AI's code** | It looks right | You know why it's right, or where it isn't |
 
-:::
+You don't need the right-hand column for everything. Aim for the parts you use every week.
 
-![Wizard](img/wizard.webp)
+## Find your gaps
 
-## Assessments
+Answer each card in your head, or out loud if you live with patient people. Then check. The cards work for almost any language, so think about yours.
 
-Embark on the first step of this epic journey by sizing up your skills.
-Conduct a self-exam, for your coding skills—identify your strengths and spots that could use a bit of leveling up.
-This evaluation will be your trusty map, steering you toward uncharted territories of improvement while showcasing the coding kingdoms where you already reign supreme.
-Knowing where you stand is like having a secret cheat code for crafting a focused and powerful plan to ascend the ranks on your quest to senior software engineer greatness.
-Let the skill assessment games begin!
+<Flashcards />
 
-:::tip
+"I'd recognise it if I saw it" counts as **Not yet**. Recognising an answer and remembering it are different skills, and only one of them helps in an incident.
 
-Get an objective measure of your proficiency in programming and problem-solving.
-Get insights into strengths and areas for improvement, crucial for targeted learning plans and interview preparation.
+## Learn it so it stays
 
-:::
+Pick one gap. Just one. "Get better at Python" is a wish; "explain how generators work, and use one at work by Friday" is a goal.
 
-Here's why and how you can go about it:
+Then go round this loop:
 
-1. **Identify Strengths and Weaknesses:**\
-   Embark on a self-discovery quest to assess your coding arsenal.
-   Unveil both strengths and weaknesses for setting achievable goals.
-   Engage in regular self-checks, seek wisdom from coding sages, and dive into practical projects.
+1. **Read a little.** Start with the official docs. They're usually better than their reputation, and more up to date than that blog post from 2017.
+2. **Predict.** Before you run an example, say what it will do. Being wrong is the useful bit.
+3. **Break it.** Change something and see what happens. Remove the line that "has to be there".
+4. **Use it.** Put it in real code within the week, before it evaporates.
+5. **Explain it.** Tell a teammate, a blog or a rubber duck. The part where you start waving your hands is the part to reread.
 
-   1. **Lack of Depth in Core Concepts**\
-      Dive deep into the realms of algorithms, data structures, programming paradigms, and industry etiquette.
-      Avoid skimming the surface of fundamental coding.
+Come back to it a few days later and try to [remember it before you look](https://www.learningscientists.org/retrieval-practice). It feels harder than rereading because it's working.
 
-   1. **Limited Problem-Solving Skills**\
-      Level up your wizardry in tackling complex problems and crafting efficient solutions.
+<details>
+<summary>Want to make your own flashcards?</summary>
 
-   1. **Ineffective Time Management**\
-      Banish the chaos of missed deadlines and incomplete tasks with effective time management.
+They're great for things you keep looking up. [Anki](https://apps.ankiweb.net/) is free on computers and Android, and shows you each card just before you'd forget it.
 
-   1. **Inadequate Code Quality**\
-      Embrace modularity, follow best practices, and create a code masterpiece.
-      Wave goodbye to code that's harder to decipher than ancient runes.
+- **Understand it first.** Memorising something you don't understand is just storage.
+- **One idea per card.** If the answer has bullet points, it's several cards.
+- **Use your own code.** The bug that ruined your Tuesday is more memorable than `foo` and `bar`.
+- **Write them yourself.** AI can make 200 in a minute, and you'll review none of them.
+- **Delete the dull ones.** Nobody's marking this.
 
-   1. **Weaknesses in Specific Technologies**\
-      Conquer struggles with specific languages, frameworks, or tools.
+For the full theory, see SuperMemo's [20 rules](https://supermemo.guru/wiki/20_rules_of_knowledge_formulation).
 
-   1. **Poor Documentation Practices**\
-      Say no to code mysteries.
-      Transcribe your coding epics in a way that even future generations, of yourself and others, will understand.
+</details>
 
-   1. **Communication Challenges**\
-      Level up your charisma stat by mastering the art of communicating technical concepts.
-      Collaborate seamlessly with your coding comrades, business stakeholders and the peeps in the community.
+## Learn with AI, brain switched on
 
-   1. **Limited Exposure to Real-world Projects**\
-      Gain experience in slaying real-world coding challenges and applying knowledge in practical scenarios.
+AI is the most patient tutor you'll ever have. It's also very happy to do your homework.
 
-2. **Define Learning Objectives:**\
-   Chart your learning adventure with SMART objectives: specific, measurable, achievable, relevant, and time-bound.
+In [one small study](https://www.anthropic.com/research/AI-assistance-coding-skills) by Anthropic, who make an AI themselves, developers learning a new library with AI scored 50% on a quiz straight afterwards. Those who coded by hand scored 67%. How people used it mattered: the ones who asked it to explain things did better than the ones who handed over the work.
 
-3. **Choose Appropriate Learning Resources:**\
-   Select resources that match your current wizardry level.
+| Instead of | Try |
+| --- | --- |
+| "Write this for me" | "Give me a hint, not the answer" |
+| "Fix this error" | "Here's my theory about this error. What am I missing?" |
+| "Explain closures" | "Quiz me on closures, one question at a time" |
+| "Is this good?" | "What would an expert in this language change, and why?" |
 
-4. **Measure Progress Effectively:**\
-   Periodically assess your skills to witness your growth.
-   Adjust your magical strategies and throw a coding celebration.
+It will sometimes be wrong in a lovely, confident tone, so check anything important against the docs or by running it. When you're not trying to learn, let it type the boring bits with a clear conscience.
 
-5. **Boost Motivation:**\
-   Witness your progress over time, and let the magic of learning propel you forward.
+What would you do here?
 
-Remember that learning is a continuous process, and your skills will evolve with time and practice.
-Starting with an accurate assessment sets the foundation for a more targeted and effective learning experience.
+<Scenarios
+  done="The pattern: do the thinking first, then let AI argue with it."
+  items={[
+    {
+      question: 'You’re learning your language’s async features. Your first attempt hangs forever.',
+      options: [
+        { answer: 'Paste it into AI and use the fixed version.', reply: 'It runs, and you’ve learnt how to paste. The next one will hang too.' },
+        { answer: 'Refuse all help. Suffering builds character.', reply: 'Some struggle helps you learn. Four hours of it mostly builds resentment.' },
+        { answer: 'Spend 20 minutes on a theory, then ask AI to poke holes in it.', senior: true, reply: 'You did the thinking, so the explanation has something to stick to.' },
+      ],
+    },
+    {
+      question: 'AI solves your problem with a language feature you’ve never seen.',
+      options: [
+        { answer: 'Look it up, try it on its own and then decide whether to keep it.', senior: true, reply: 'Free lesson! And if it’s too clever for your team, now you can say why.' },
+        { answer: 'Ship it. The tests pass.', reply: 'You now own code you can’t read. That’s fine until it isn’t, and that will be on a Friday.' },
+        { answer: 'Rewrite it with something you already know.', reply: 'Safe, but you’ve walked past the most interesting thing you’ll see all day.' },
+      ],
+    },
+    {
+      question: 'The AI tools are down for the day and you feel oddly helpless.',
+      options: [
+        { answer: 'Take a very long lunch.', reply: 'Tempting, and lunch is important. The helpless feeling will still be there tomorrow, though.' },
+        { answer: 'Work without them and write down where you get stuck.', senior: true, reply: 'That list is the most honest skills assessment you’ll ever get, and it was free.' },
+        { answer: 'Sign up for a second AI tool as a backup.', reply: 'Sensible for the team. It doesn’t help with the part that worried you.' },
+      ],
+    },
+  ]}
+/>
 
-## Set Clear Goals
+## Practise on something real
 
-Embark on your coding quest with a map in hand—clear learning goals. Whether you seek to build a web wizard's tower, automate mystical tasks, or unravel the secrets of data sorcery, defining your goals is the first incantation in your learning spell. Here's how to conjure your goals with magic and purpose:
+Tutorials are like watching someone else at the gym. At some point you have to lift something. Choose by what you'd like to get better at:
 
-1. **Be SMART:**
-   Cast your goals with the wisdom of the SMART (Specific, Measurable, Achievable, Relevant, Time-bound) criteria. Ensure your objectives are as precise as divination spells, measurable as potion ingredients, achievable as spellcasting, relevant as enchanted artifacts, and time-bound as the phases of the moon.
+| To get better at | Do this |
+| --- | --- |
+| Everyday fluency | Work through a few [Exercism](https://exercism.org/) exercises, then read how other people solved them |
+| Reading code | Pick a library you use and find out how one function works |
+| Debugging | Take the next bug nobody wants |
+| How things work underneath | [Build a tiny version](https://github.com/codecrafters-io/build-your-own-x) of something you use, such as Git or a web server |
+| Working with strangers' code | Fix something small in open source, starting with a [good first issue](https://goodfirstissue.dev/) |
+| Looking after software | Build something one real person uses, then keep it running for six months |
 
-1. **Be Specific:**
-   Articulate your desires with the precision of a sorcerer casting a spell.
-   Whether mastering a programming language, conjuring a project, or acquiring specific skills, express your learning objectives explicitly.
-   Instead of vague notions, like "improve coding skills," aim for specificity—set targets like "complete three coding projects using a new language within the next two moons."
+Your day job is the best practice of all. It comes with real users, real consequences and a salary, so ask for the ticket that stretches you.
 
-1. **Break it Down:**
-   Divide grand quests into smaller, manageable tasks.
-   If your goal is to "learn web development," break it down into sub-quests like "understand HTML basics," "master CSS for styling," and "learn JavaScript for interactivity."
-   This turns daunting quests into achievable adventures.
-
-1. **Set a Timeline:**
-   Add deadlines to your goals, creating a sense of urgency.
-   Instead of vague timelines, like "learn a new framework," enchant it with a timeline like "complete the online tutorial for the new framework within the next three moons."
-   Timelines provide structure, keeping your magical studies on course.
-
-1. **Honor your Timeline:**
-   Treat your timeline like the gold it is.
-   Respect them but if necessary, adjust them.
-   If you're unable to meet a deadline, don't abandon your quest but be honest to find out why and how you can improve.
-   You would probably need to reevaluate the difficulty of tasks to ensure they remain achievable.
-
-1. **Prioritize:**
-   Prioritize goals like a potion master choosing ingredients.
-   Focus on the most critical skills or knowledge first. This ensures your magical learnings align with the essence of your wizardry journey.
-
-1. **Track & Celebrate Achievements:**
-   Regularly assess your progress, aligning with the constellations of your goals.
-   Adjust timelines if the stars suggest, and celebrate small victories.
-   Acknowledging progress fuels your motivation, sustaining your magical learning journey.
-
-1. **Reflect and Iterate:**
-   Share your magical goals with fellow wizards, seeking counsel from mentors or online covens.
-   Feedback shapes your goals based on collective magical experiences.
-   Reflect on your learning journey, identifying opportunities for improvement.
-   Use this reflection to adapt your goals and refine your magical approach.
-
-With specificity, task-breaking charm, timelines, prioritization spells, progress tracking, and reflective enchantments, you weave a roadmap for your magical learning journey.
-Your goals become beacons, guiding your path through the enchanted realms of coding mastery, fostering consistent progress, and unlocking the doors to ever-expanding knowledge.
-May your learning journey be as magical as the pages of a spellbook unfolding!
-
-![Girl reading while sitting on many books](img/girl-reading.webp)
-
-## Learning Material
-
-### Documentation
-
-RTFM (Read The Freaking Manual) — dive into documentation as if it were the sacred guidebook of a mystical realm.
-This treasure trove reveals the secrets of programming languages and tools, guiding you through functions, features, and best practices.
-Just like deciphering a manual for enchanted gadgets, exploring documentation unveils the full potential of the technology you wield.
-
-### Online resources
-
-Online coding platforms are your versatile companions on this coding odyssey.
-They offer skill mastery, real-world problem-solving, algorithmic thinking, language diversity, community engagement, interview prep, progress tracking, structured learning paths, and the flexibility to build a portfolio.
-These platforms create a dynamic, interactive learning environment catering to coding novices and seasoned sorcerers alike.
-
-### Certifications
-
-Certifications serve as the tangible seals of your coding mastery.
-They validate your expertise in domains like software development or cybersecurity, becoming reliable benchmarks for hiring decisions.
-Employers, like discerning wizards, seek these certificates as proof of your qualifications.
-Certifications not only open doors for career advancement but also showcase your commitment to continuous learning and professional growth.
-
-### Books, blogs, and videos
-
-Enrich your online learning with the ancient scrolls of programming books and the contemporary scrolls of blogs.
-Books provide profound insights, while blogs share practical tips and real-world sagas.
-Delve into the realms of YouTube and educational websites, where video tutorials unfold visual demonstrations and explanations, enhancing your mystical understanding.
-
-### Use Artificial Intelligence
-
-Jump on the buzz-wagon and start using AI tools like LLMs (ChatGPT, Bard, etc.) which provide an interactive and mind-bending approach to learning.
-By utilizing your common sense and fact-checking when needed, you can engage in discussions on diverse topics, from summarizing books to grasping the fundamentals of various subjects.
-It's a unique and intellectually stimulating way to enhance your understanding and explore the vast realms of knowledge.
-
-### Bootcamps
-
-Summon the magic of coding bootcamps for immersive learning experiences.
-These intensive enchantments accelerate your skill development, providing swift transformation on your coding journey.
-
-### Network
-
-Conjure connections in the mystical world of local meetups, conferences, and webinars.
-Networking unveils valuable insights and opportunities, offering a portal to the vibrant developer community.
-Join online coding covens like GitHub, Stack Overflow, and Reddit, where you can share knowledge, ask questions, and contribute to open-source spells.
-
-### Mock Interviews
-
-Prepare for your coding quests with the art of mock interviews.
-These simulated experiences allow you to hone responses to technical challenges and behavioral scenarios.
-Platforms like Pramp and interviewing.io play the role of magical mentors, enhancing your performance in the grand arena of actual job interviews.
-
-Now, let the learning material extravaganza unfold, and may your coding journey be filled with enchantment and discovery!
-
-## Flashcards
-
-Don't just take my word for it; explore the [SuperMemo](https://supermemo.guru/wiki/20_rules_of_knowledge_formulation) guidelines.
-
-1. Delve into topics you genuinely comprehend.
-2. Prioritize understanding before committing information to memory.
-3. Begin with foundational concepts before tackling complexities.
-4. Keep questions straightforward for better understanding.
-5. Use visuals to enhance memory retention.
-6. Explore mnemonic techniques, like peg lists.
-7. Employ cloze deletion techniques for lists, sets, and enumerations (check out this [video](https://www.youtube.com/watch?v=5ktH-TceHx8)).
-8. Personalize your learning with relevant examples.
-9. Leverage the speed and power of cloze deletion.
-10. Approach similar topics from different angles to reinforce learning.
-11. Build comprehension during the learning process, creating cloze deletions for poorly understood phrases.
-12. Simultaneously learn and memorize (watch this [video](https://youtu.be/XRuLV2_A3Ts)).
-13. Deal with complex items initially, simplifying incrementally based on priority and time.
-14. Use multiple cloze deletions for different formulations instead of mnemonic techniques (see [Knowledge Darwinism](https://supermemo.guru/wiki/Knowledge_darwinism)).
-15. Effectively tackle lists, sets, and enumerations with cloze deletion (explained in this [video](https://youtu.be/AmpdWZEAX3Q)).
-16. Personalize learning by adding your own stories to studied texts. Be creatively elaborate.
-17. Enhance understanding with external references.
-18. If enjoyment decreases, revisit these rules to identify possible violations impacting engagement.
-19. Strive for maximum applicability of acquired knowledge.
-20. Aim for the formulation of atomic memories set within a context of simplicity and comprehension.
-
-### Peg Lists
-
-A peg list is a mnemonic technique that involves creating a set of pegs or anchors, each associated with a specific number or order.
-These pegs serve as memory aids to help recall information in a particular sequence.
-The idea is to link the items you want to remember with the pegs, making it easier to retrieve them later.
-
-For example, if you have a list of items to remember in a specific order, you can create a peg list using numbers as pegs.
-Each number represents a vivid image or concept that you associate with the item you want to remember.
-When you recall the pegs, it triggers the memory of the associated items in the desired sequence.
-
-Peg lists are particularly useful for remembering ordered information, such as a series of steps, items on a list, or key points in a presentation.
-The more creative and memorable the associations you create between the pegs and the information, the more effective this mnemonic technique becomes.
-
-#### Cloze Deletion
-
-Cloze deletion is a technique used in learning and memorization, particularly in the context of spaced repetition and flashcard-based learning systems.
-It involves slashing specific elements (words, phrases, or segments) from a piece of information, leaving gaps that you must fill in.
-
-**Original Text:**&nbsp;&nbsp;&nbsp;&nbsp;"The capital of France is Paris."\
-**Cloze Deletion:** "The capital of France is **\_**."
-
-The learner would then try to recall the missing word or phrase, reinforcing their memory and understanding of the concept.
-This technique is effective in promoting active recall and engagement, making it a popular method in educational settings and with tools like Anki or SuperMemo for creating personalized flashcards.
-
-In the context of the 20 rules you provided, cloze deletion is recommended for handling lists, sets, enumerations, and for simplifying complex information during the learning process.
-It allows learners to focus on specific elements, test their understanding, and reinforce memory in a targeted manner.
-
-### Guide to working with Flashcards
-
-Flashcards, the unsung heroes of learning, are here to rescue you from the labyrinth of difficult concepts. Brace yourself for an amusing guide on mastering the art of flashcards:
-
-1. **Break Down Concepts:**\
-   Identify those brain-bending components and slice them into bite-sized nuggets that can squeeze onto a flashcard without causing a textual traffic jam.
-
-2. **Create Clear Questions:**\
-   Turn each brain nugget into a crystal-clear question. For instance, if grappling with a programming concept, your flashcard might cunningly inquire, "What's the secret sauce behind the _concept_?"
-
-3. **Use Both Sides:**\
-   Don't be shy; spill the answers on the back of the flashcard. It's like a surprise pop quiz you give yourself, keeping boredom at bay while reinforcing the info from every angle.
-
-4. **Visuals and Mnemonics:**\
-   Spice up your flashcards with doodles, charts, or nifty mnemonic devices. It's like turning your study session into a graphic novel – memorable and way more entertaining. Check out [roadmap.sh](https://roadmap.sh) and [bytebytego](https://bytebytego.com/) for byte-sized information or visual mnemonic awesomeness.
-
-5. **Regular Review:**\
-   Make flashcard reunions a regular thing. Think of it as a spaced repetition rendezvous – the kind that sticks info into your long-term memory like a familiar jingle.
-
-6. **Organize by Difficulty:**\
-   Channel your inner quizmaster and sort your flashcards by difficulty. Wrestle with the brain-benders first; they're like the boss battles of understanding complex concepts.
-
-7. **Practice Actively:**\
-   Don't just stare at the flashcards; challenge your brain to a recall duel. It's like a mental sparring session, making sure you truly own the material.
-
-8. **Group Related Concepts:**\
-   Form flashcard alliances – group the related ones together. It's like a study party where concepts mingle, revealing the grand tapestry of your understanding.
-
-9. **Use Digital Tools:**\
-   Time to embrace the digital side of flashcards. Fancy algorithms, progress tracking, and the luxury of switching devices – it's like flashcards 2.0.
-
-10. **Teach Others:**\
-    Play professor with your flashcards. Imagine you're enlightening a fellow human about the wonders of your chosen concept. It's not just studying; it's an Oscar-worthy performance.
-
-11. **Update as You Learn:**\
-    Don the hat of a flashcard maestro. Tweak, add, or jettison cards as your understanding deepens. Your flashcards should be like a reflection of your evolving brainpower.
-
-12. **Stay Consistent:**\
-    Consistency is your secret weapon–to anything really. Regularly revisit and sprinkle in new flashcards – it's the magic potion for keeping your brain in learning mode.
-
-Flashcards are your learning sidekick, adapting to your whims and fancies. Dive into the world of flashcard artistry, experiment with formats, and relish the satisfaction of conquering those pesky concepts with a grin.
-
-### Digital tools
-
-Check out [12 Best Flashcard Apps to Help You Learn Faster in 2024](https://geekflare.com/best-flashcard-apps/) by Geekflare.
-
-- AnkiDroid Flashcards
-- Brainscape Flashcards
-- Gizmo
-
-## Practice regularly
-
-Becoming a coding maestro is not about theory alone; it's about turning that theory into a dazzling symphony of practical prowess. Here's your ticket to the practice playground:
-
-1. **Coding Challenges**\
-   Embark on coding adventures with platforms like HackerRank, LeetCode, or CodeSignal. It's like a digital quest that hones your problem-solving skills and sprinkles syntax magic.
-
-1. **Pet Projects**\
-   Craft personal coding escapades that align with your interests. Whether it's a task management app, a recipe-sharing extravaganza, or a social media clone, let your creativity run wild.
-   Look for ideas and inspiration online using products like Product Hunt or Reddit. One such search returned an article from [dev.to](https://dev.to/andrewbaisden/50-cool-web-and-mobile-project-ideas-for-2022-1flj) with 50 cool web and mobile project ideas for 2022.
-
-1. **Build a Portfolio**\
-   Create a portfolio that's like the treasure map showcasing your coding conquests. It's not just proof of your skills; it's the grand exhibition of your coding kingdom for potential employers.
-
-1. **Open Source Contributions**\
-   Join the coding fellowship of open source projects on GitHub. Dive into collaborative coding, dance with code reviews, and embrace the real-world rhythms.
-   Dip your toes by exploring the project's documentation, issues, and contributing guidelines. Gradually contribute, fix bugs, enhance docs, or add new features.
-   Engage in discussions; it's like earning XP in the world of open source.
-
-1. **Internships or Freelance Work**\
-   Embark on real coding odysseys with internships or freelancing. It's the portal to hands-on experience, a peek into industry secrets, and a chance to share the stage with coding maestros.
-
-1. **Hackathons and Coding Challenges**\
-   Join epic coding duels known as hackathons. These battles present real-world problems and tight deadlines, pushing you to transform theory into a swift sword of practical application.
-
-1. **Simulation Platforms**\
-   Step into the virtual realm with simulation platforms. Platforms like AWS, Docker, or Kubernetes offer a backstage pass to hands-on experience with cloud wizardry.
-
-1. **Pair Programming**\
-   Dance the coding tango with pair programming. It's like a collaborative dance where knowledge swirls, and coding principles pirouette in real-time.
-
-1. **Continuous Learning**\
-   Don't just stop; let the learning beats play on. Stay tuned to industry trends and tech symphonies. Continuous learning ensures your practical skills groove with the latest industry beats.
-
-Combine these strategies, and you're not just learning; you're crafting a masterpiece of practical prowess. Welcome to the practice playground, where theory meets its match!
-
-## Track your progress
-
-Navigating the coding cosmos is a thrilling journey, and tracking your progress is your compass. Here's your guide to mapping the stars of your coding odyssey:
-
-1. **Keep a Learning Journal:**\
-   Unleash the scribe within and maintain a learning journal.
-   Chronicle your conquests – new concepts conquered, projects completed, and challenges vanquished.
-   It's not just a log; it's a scroll of your coding saga, letting you relive the epic moments.
-
-2. **Use Task Lists or To-Do Lists:**\
-   Transform your goals into a quest.
-   Create task scrolls or digital quest logs.
-   Break down colossal goals into manageable quests, and triumphantly check them off.
-   Whether wielding a digital sword or an ancient pen, visualize your conquests and celebrate each victory.
-
-3. **Regular Self-Assessment:**\
-   Periodically embark on self-quests to assess your skills.
-   Solve coding riddles, conquer quizzes, or revisit ancient projects.
-   Identify the realms where you've ascended and the dungeons still awaiting your conquest.
-   It's the compass recalibration for your coding journey.
-
-4. **Seek Feedback:**\
-   Hoist your code banner and let others witness your coding banner unfurled.
-   Seek feedback from the coding council in your community.
-   Constructive critiques are the magic potions that enhance your coding charm and refine your spellcasting technique.
-
-Inscribe these methods into your coding scrolls, and you'll have a tangible map of your journey.
-Boosted confidence and insights await, guiding you to the undiscovered realms where your coding prowess shall reign supreme.
+Puzzle sites such as LeetCode are handy for [interviews](../resources/online-platforms.md#interview-preparation) and problem-solving. Certificates can help where employers ask for them. Neither shows that you can look after a system, so don't collect them instead of experience.
 
 ## Mentorship
 
-Mentorship can provide personalized guidance, career advice, and insights into the industry for you and others. Here are some tips for seeking and offering mentorship:
+Other people have already made your next ten mistakes. It's cheaper to ask.
 
-### Be Mentored
+### Find a mentor
 
-1. **Identify Your Goals**\
-   Clearly define your goals and areas where you seek guidance. Knowing what you want to achieve helps you find a mentor with relevant expertise.
+You don't need a wise elder on a mountain, or to ask anyone "will you be my mentor?" That's a big question to spring on someone by the coffee machine. Start smaller:
 
-1. **Networking**\
-   Attend industry events, join online communities, and engage with professionals in your field. Networking provides opportunities to connect with potential mentors.
+- **Ask one specific question.** "How would you have split up this pull request?" beats "any advice?"
+- **Say what you've tried.** It saves them time and shows you've done [your part](https://jvns.ca/blog/good-questions/).
+- **Tell them how it went.** People love finding out that their advice worked. That's usually how one question turns into a mentor.
+- **Have several.** One for code, one for careers, one for telling you to go home.
 
-1. **Be Genuine and Specific**\
-   When approaching potential mentors, be genuine about your intentions and specific about what you hope to learn or gain from the mentorship.
+Nobody at work? Try a local meetup or your language's online community. There are paid mentoring sites too, but the free options are a good place to start.
 
-1. **Utilize Professional Platforms**\
-   Platforms like LinkedIn offer opportunities to connect with professionals in your industry. Send personalized connection requests and express your interest in mentorship.
+### Be a mentor
 
-1. **Ask for Advice, Not Just Mentorship**\
-   Start by asking for advice rather than directly seeking a mentor. This can lead to organic mentorship relationships as you build rapport.
+You only need to be a few steps ahead. You may even be better at it than the expert, because you still remember what was confusing.
 
-### Be the Mentor
+- **Ask before you answer.** "What have you tried?" is often all it takes.
+- **Leave the keyboard alone.** Sit on your hands if you must.
+- **Share your disasters.** They're more useful than your highlights, and funnier.
 
-1. **Establish Expertise**\
-   Develop expertise in a particular area of your field to offer valuable guidance. Mentorship is effective when the mentor has relevant experience and knowledge.
+It's also one of the quickest ways to find holes in your own knowledge. There's more in [growing other engineers](../senior/leadership/growing-engineers.md).
 
-1. **Express Availability**\
-   Make it known that you are open to mentoring. This can be through your professional network, social media, or mentorship platforms.
+### Get useful feedback
 
-1. **Participate in Mentorship Programs**\
-   Many organizations and online platforms facilitate mentorship programs. Joining such programs provides a structured framework for mentoring.
+AI can review your code all day, but it won't tell you that your pull requests make people sigh. For that you need humans.
 
-1. **Be Approachable**\
-   Create an approachable and supportive demeanor. Mentees are more likely to seek guidance when they feel comfortable and supported.
+Ask for one thing at a time: "What's one thing that would make my code easier to review?" Then say thank you, even if you need a short walk first.
 
-1. **Share Your Experiences**\
-   Share your own experiences, successes, and challenges. This personal touch makes the mentorship more relatable and valuable.
+## Feeling stuck?
 
-1. **Encourage Learning and Growth**\
-   Encourage mentees to set goals, provide resources for learning, and guide them in their professional development.
+It happens to everyone. Open the one that sounds like you.
 
-Remember, mentorship is a two-way street. Both seeking and offering mentorship require effective communication, a genuine interest in growth, and a commitment to learning and sharing knowledge.
+<details>
+<summary>"I follow the tutorial, then can't do it on my own."</summary>
 
-## Peer Feedback
+Close it and rebuild the same thing from memory, peeking only when you're properly stuck. Then add one feature the tutorial didn't have.
 
-Peer feedback is essential for personal and professional growth, offering diverse perspectives, insights, and constructive criticism.
-Asking for feedback is crucial as it provides an external viewpoint, helping you identify blind spots and areas for improvement.
+</details>
 
-When seeking feedback, be specific in your request, asking questions related to communication, collaboration, and technical aspects.
-Encourage honest and specific feedback by framing your questions around areas that align with your growth objectives.
-Focus on actionable insights that can guide your development, both as an individual and as a team member.
+<details>
+<summary>"I've been doing this for years and I've stopped improving."</summary>
 
-Regularly seeking and incorporating peer feedback fosters a culture of continuous improvement and collaboration within a work environment, contributing to overall team success.
+You've probably become good at a small set of problems. Go somewhere uncomfortable: an unfamiliar part of the system, a profiler, or a [second language](choose-language.md#when-to-learn-another-one) that disagrees with your first.
 
-## Mentorship
+</details>
 
-Embarking on the mentorship quest can unlock personalized guidance, career alchemy, and insights from the wise wizards of the industry.
-Here are the scrolls of wisdom for seekers and bestowers of mentorship:
+<details>
+<summary>"I can't keep up with everything new."</summary>
 
-### Seeking Mentorship
+Nobody can. Follow your language's release notes and one or two people you trust, and let the rest go by. If something really matters, you'll hear about it at least three more times.
 
-1. **Identify Your Goals**\
-   Crystalize your goals, outlining the realms where you seek wisdom. Knowing your quest guides you to mentors with the right enchantments.
+</details>
 
-1. **Networking**\
-   Traverse industry events, join online guilds, and commune with professionals. Networking unveils portals to potential mentors and fellow apprentices.
+<details>
+<summary>"I don't have time."</summary>
 
-1. **Be Genuine and Specific**\
-   Approach potential mentors with sincerity and specificity. Clearly articulate your aspirations and what mystical knowledge you crave from the mentorship cauldron.
+Then use the time you're already spending. Learn one thing from each ticket: look up the bit you'd normally copy, or read the function you'd normally skip. Work is allowed to be where you learn your work.
 
-1. **Utilize Professional Platforms**\
-   Cast your charm on platforms like LinkedIn. Send personalized scrolls expressing your interest in the ancient art of mentorship.
+</details>
 
-1. **Ask for Advice, Not Just Mentorship**\
-   Begin with seeking advice, not mentorship directly. Let the mentorship bond weave organically as you share tales and build camaraderie.
+<details>
+<summary>"I'm just tired."</summary>
 
-### Offering Mentorship
+Then rest. That isn't falling behind; nothing sticks to an exhausted brain. If a weekend doesn't touch it, have a look at the [self-care skills](introduction.md#self-care-skills).
 
-1. **Establish Expertise**\
-   Cultivate mastery in your chosen arcane arts to offer potent guidance. Mentorship thrives when the mentor possesses the elixir of experience and wisdom.
+</details>
 
-1. **Express Availability**\
-   Declare your mentorship aura. Spread the word in professional realms, social scrolls, or mentorship summoning platforms.
+## Signs it's working
 
-1. **Participate in Mentorship Programs**\
-   Enlist in programs that orchestrate the dance of mentors and apprentices. Joining such gatherings provides a structured stage for mentoring spells.
+Tick what's true, and come back in a few months for the rest:
 
-1. **Be Approachable**\
-   Craft an aura of approachability. Let aspiring sorcerers feel the warmth of your mentorship hearth, inviting them to seek your arcane counsel.
+<Checklist counted="spotted" done="That's mastery. Suspiciously quiet, isn't it?">
 
-1. **Share Your Experiences**\
-   Weave tales of your adventures, victories, and challenges. The personal touch transforms mentorship into a shared journey through the enchanted realms.
+- <Check id="mastery-predict">I can usually predict what code will do before I run it</Check>
+- <Check id="mastery-debug">I've tracked down a bug with a debugger or profiler, not just print statements and hope</Check>
+- <Check id="mastery-source">I've read a library's source code to answer a question</Check>
+- <Check id="mastery-simpler">I've replaced something clever with something simple</Check>
+- <Check id="mastery-reject-ai">I've turned down AI's suggestion and could say exactly why</Check>
+- <Check id="mastery-solo">I can still solve a problem without AI, even if I'd rather not</Check>
+- <Check id="mastery-taught">I've taught someone a part of the language</Check>
+- <Check id="mastery-weakness">I can say what my language is bad at without getting defensive</Check>
 
-1. **Encourage Learning and Growth**\
-   Guide apprentices to set their compass for growth, provide scrolls of knowledge, and watch them flourish under your mentorship spell.
+</Checklist>
 
-Remember, mentorship is a magical dance.
-Both apprentice and sorcerer need the language of effective enchantment, a sincere desire for growth, and an unyielding commitment to the dance of learning and sharing knowledge.
+Keep a note of what you learnt and what it changed, too. It's encouraging on a bad day, and very handy when you're [making the case for a promotion](expectations.md#turn-expectations-into-a-promotion).
 
-## Peer Feedback
+## Next up
 
-In the grand carnival of personal and professional growth, peer feedback is the confetti that adds color and sparkle. Seek the wisdom of diverse voices, constructive critiques, and perspectives from your fellow carnival-goers.
-
-When summoning feedback, be specific in your incantation. Pose questions that unveil insights on communication, collaboration, and technical wizardry. Encourage honest revelations to unveil hidden realms and uncharted territories.
-
-Regularly summoning and incorporating peer feedback transforms your journey into an ever-evolving spectacle, contributing to the grand tapestry of shared success within the mystical realms. Onward, fellow wizards!
+A language is one tool. Senior engineers are valued for what they build with it and how they work with everyone else, so next it's [your craft](craft.md). After that, a [routine](routine.md) will help you keep it all going.

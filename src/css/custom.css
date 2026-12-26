@@ -138,6 +138,15 @@ h3 {
   border-radius: 8px;
 }
 
+.markdown details {
+  --ifm-alert-background-color: var(--surface);
+  --ifm-alert-border-color: var(--line);
+  --ifm-alert-foreground-color: inherit;
+  --docusaurus-details-decoration-color: var(--line-strong);
+  max-width: 72ch;
+  margin-bottom: 0.75rem;
+}
+
 :focus-visible {
   outline: 2px solid var(--ifm-color-primary);
   outline-offset: 2px;
