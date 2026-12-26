@@ -227,3 +227,13 @@ a.card:hover {
 .footer__copyright {
   font-size: 0.875rem;
 }
+
+.footer__copyright a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.footer__copyright a:hover {
+  color: var(--ifm-footer-link-hover-color);
+}
