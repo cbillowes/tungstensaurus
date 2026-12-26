@@ -16,6 +16,10 @@ const TUNGSTEN = {
   path: '/docs/quest/introduction',
   group: 'tungsten',
 };
+const LEGENDS = [
+  { title: 'Foundations', senior: false },
+  { title: 'Senior', senior: true },
+];
 const HEAT_RADIUS = 2.6; // in tiles
 
 const ARROWS = {
@@ -152,17 +156,24 @@ export default function ElementTable() {
             />
             <kbd aria-hidden="true">/</kbd>
           </form>
-          <div className={styles.legend} role="group" aria-label="Filter by group">
-            {groups.map(({ id, label }) => (
-              <button
-                key={id}
-                type="button"
-                data-group={id}
-                aria-pressed={group === id}
-                onClick={() => setGroup(group === id ? null : id)}
-              >
-                {label}
-              </button>
+          <div className={styles.legends}>
+            {LEGENDS.map(({ title, senior }) => (
+              <div key={title} className={styles.legend} role="group" aria-label={`Filter by group: ${title}`}>
+                <span className={styles.legendTitle} aria-hidden="true">{title}</span>
+                {groups
+                  .filter((g) => g.senior === senior && g.id !== 'senior')
+                  .map(({ id, label }) => (
+                    <button
+                      key={id}
+                      type="button"
+                      data-group={id}
+                      aria-pressed={group === id}
+                      onClick={() => setGroup(group === id ? null : id)}
+                    >
+                      {label}
+                    </button>
+                  ))}
+              </div>
             ))}
           </div>
         </div>

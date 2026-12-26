@@ -262,7 +262,7 @@ Legacy code is code that survived. Somebody made the best call they could with a
 - You improve things in small, safe steps and save the big rewrite for when you can prove it's needed.
 - You run `git blame` for context, and accept with grace when it turns out to be you.
 
-**Get better at it:** ask the longest-serving person on your team for the story behind the strangest part of the code. Then look up [Chesterton's Fence](https://fs.blog/chestertons-fence/).
+**Get better at it:** ask the longest-serving person on your team for the story behind the strangest part of the code. Then look up [Chesterton's Fence](https://fs.blog/chestertons-fence/) and see how to [work with legacy code](../senior/evolving-systems/legacy-code.md).
 
 </Expectation>
 

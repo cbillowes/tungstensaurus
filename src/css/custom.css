@@ -40,6 +40,8 @@
   --tile-l: 0.89;
   --tile-c: 0.05;
   --tile-ink-l: 0.33;
+  --senior-l: 0.45;
+  --senior-ink-l: 0.98;
 }
 
 [data-theme='dark'] {
@@ -65,6 +67,8 @@
   --tile-l: 0.36;
   --tile-c: 0.05;
   --tile-ink-l: 0.92;
+  --senior-l: 0.76;
+  --senior-ink-l: 0.22;
 }
 
 /* One hue per group of docs. None of them are orange: that means heat. */
@@ -80,6 +84,19 @@
 [data-group='fundamentals'] { --hue: 195; }
 [data-group='concepts'] { --hue: 150; }
 [data-group='resources'] { --hue: 15; }
+/* Senior groups are the same metal, only denser. */
+[data-group='senior'],
+[data-group='architecture'],
+[data-group='evolving'],
+[data-group='leadership'] {
+  --tile-l: var(--senior-l);
+  --tile-c: 0.08;
+  --tile-ink-l: var(--senior-ink-l);
+}
+[data-group='senior'] { --hue: 95; }
+[data-group='architecture'] { --hue: 245; }
+[data-group='evolving'] { --hue: 165; }
+[data-group='leadership'] { --hue: 330; }
 [data-group='tungsten'] {
   --tile-bg: var(--ifm-font-color-base);
   --tile-ink: var(--ifm-background-color);

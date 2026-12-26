@@ -121,6 +121,12 @@ const config = {
           },
           {
             type: 'docSidebar',
+            sidebarId: 'seniorSidebar',
+            position: 'left',
+            label: 'Senior',
+          },
+          {
+            type: 'docSidebar',
             sidebarId: 'resourcesSidebar',
             position: 'left',
             label: 'Resources',
@@ -165,6 +171,10 @@ const config = {
                 to: '/docs/category/system-design',
               },
               {
+                label: 'Senior',
+                to: '/docs/senior/introduction',
+              },
+              {
                 label: 'Resources',
                 to: '/docs/resources/introduction',
               },
@@ -197,7 +207,7 @@ const config = {
       prism: {
         theme: prismThemes.oneLight,
         darkTheme: prismThemes.oneDark,
-        additionalLanguages: ['clojure', 'csharp', 'java', 'php', 'ruby'],
+        additionalLanguages: ['clojure', 'csharp', 'java', 'php', 'ruby', 'sql', 'bash'],
       },
     }),
 };

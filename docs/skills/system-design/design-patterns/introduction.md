@@ -79,3 +79,7 @@ In addition to the SOLID principles, which encompass five essential principles f
   The Fail-Fast principle suggests that a system should detect and respond to errors as early as possible in the development or execution process. This helps identify and address issues promptly.
 
 These principles, along with SOLID, contribute to a set of guidelines and best practices that guide developers in creating robust, maintainable, and scalable software systems. It's important to consider these principles collectively and adapt them to the specific needs and context of each software project.
+
+## Going further
+
+Once you know the patterns, learn [when not to use one](../../../senior/architecture/when-not-to-use-a-pattern.md).

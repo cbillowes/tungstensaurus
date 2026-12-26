@@ -80,10 +80,22 @@
   display: none;
 }
 
+.legends {
+  display: grid;
+  gap: 0.6rem;
+}
+
 .legend {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.4rem;
+}
+
+.legendTitle {
+  width: 6rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.875rem;
 }
 
 .legend button {
@@ -270,6 +282,10 @@
 
   .legend button {
     padding: 0.6rem 0.8rem;
+  }
+
+  .legendTitle {
+    width: 100%;
   }
 
   .grid {

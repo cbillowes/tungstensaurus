@@ -173,7 +173,8 @@ If you do most of these already, you may be a senior without the badge. If you d
 
 1. **Quest:** you are here. Carry on to [Expectations](expectations.md), then [choose a language](choose-language.md), [master it](mastery.md), hone [your craft](craft.md) and settle into a [routine](routine.md).
 2. **Skills:** the training ground. [System design](../skills/system-design/introduction.md) is a good place to start.
-3. **Resources:** the [library](../resources/books.md), minus the shushing.
+3. **Senior:** [judgement calls](../senior/introduction.md) about architecture, live systems and people, for when you know the skills and the answer is still "it depends".
+4. **Resources:** the [library](../resources/books.md), minus the shushing.
 
 :::tip[Leave the map better than you found it]
 

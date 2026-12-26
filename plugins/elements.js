@@ -17,8 +17,18 @@ const GROUPS = [
   { id: 'fundamentals', label: 'Algorithms & data', prefixes: ['skills/fundamentals'] },
   { id: 'concepts', label: 'Concepts', prefixes: ['skills'] },
   { id: 'resources', label: 'Resources', prefixes: ['resources'] },
+  { id: 'architecture', label: 'Architecture & trade-offs', senior: true, prefixes: ['senior/architecture'] },
+  { id: 'evolving', label: 'Evolving systems', senior: true, prefixes: ['senior/evolving-systems'] },
+  { id: 'leadership', label: 'Technical leadership', senior: true, prefixes: ['senior/leadership'] },
+  // Only the introduction, so it doesn't get a filter button.
+  { id: 'senior', label: 'Senior', senior: true, prefixes: ['senior'] },
 ];
-const TABLE_ORDER = ['quest', 'system', 'solid', 'patterns', 'fundamentals', 'concepts', 'resources'];
+// Senior topics come last: they're the heavy elements, and adding more
+// doesn't renumber anything else.
+const TABLE_ORDER = [
+  'quest', 'system', 'solid', 'patterns', 'fundamentals', 'concepts', 'resources',
+  'senior', 'architecture', 'evolving', 'leadership',
+];
 
 const groupOf = (dir) =>
   GROUPS.find((g) => g.prefixes.some((p) => dir === p || dir.startsWith(`${p}/`))) ?? GROUPS[5];
@@ -90,8 +100,8 @@ export default function elementsPlugin(context) {
       actions.setGlobalData({
         elements,
         groups: TABLE_ORDER.map((id) => {
-          const { label } = GROUPS.find((g) => g.id === id);
-          return { id, label };
+          const { label, senior = false } = GROUPS.find((g) => g.id === id);
+          return { id, label, senior };
         }),
       });
     },
