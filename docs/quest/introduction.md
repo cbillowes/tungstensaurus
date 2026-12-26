@@ -1,96 +1,164 @@
 ---
 sidebar_position: 1
+description: What a senior software engineer does, the skills and experience you need to become one, and the resources to help you get there.
 ---
 
 # Introduction
 
-Picture this: You've been coding since [floppy disks](https://en.wikipedia.org/wiki/Floppy_disk) were a thing, and your computer screen has seen more code than a cryptic crossword.
-Yet, you're not rocking the 'senior' title. Why? Because being a senior is more than just surviving Y2K; it's about having skills sharper than a programmer's wit and leadership qualities that can rival Gandalf's.
+Picture this: you've been coding since [floppy disks](https://en.wikipedia.org/wiki/Floppy_disk) were a thing. You survived Y2K, three JavaScript frameworks and at least one "quick" database migration.
+Yet you're still not rocking the "senior" title, or you have it and are quietly waiting for someone to notice the mistake.
 
-So, while the title might be elusive, embrace your coding wisdom like a secret society handshake. Join me in this epic quest to become a senior software wizard –
-where bugs tremble at the sound of our keyboards, and version control is our trusty sidekick. Together, we'll crack the code to greatness, one laugh and line of code at a time!
+You're in good company. Seniority isn't a prize for years served. It's a mix of skill, judgement and the ability to make the people around you better, and all three can be learned.
 
-## Getting Started
-
-Dive headfirst into the Quest section, where we unveil the secrets of choosing the right programming language, mastering it with the fervor of a medieval alchemist, and reshaping your career outlook into an endless adventure of code craftsmanship.
-
-Embark on a journey of mindset metamorphosis, where professional growth is more of an ongoing saga than a dull checkpoint.
-Unearth strategies on weaving learning seamlessly into your routine, turning your skill development into a symphony of continuous improvement.
-
-This section serves as your treasure map for embracing a programming language not just as a tool but as a magical wand for crafting ingenious solutions.
-Emphasis is placed on the iterative dance of skill enhancement.
-So, buckle up as we guide you through this roadmap, steering you toward a mindset of perpetual learning.
+This page is the map: what the job is, what to learn, which experience counts and how to know when you've arrived. Join me on the quest. Bring snacks.
 
 ![Geeky guy with coffee in his hand](img/geeky-guy-with-coffee.webp)
 
-## The Quest
+## What a senior does
 
-Alright, fellow coding adventurers, buckle up for the ultimate initiation into the coding realms!
-Your quest begins with the Quest section – it's like the opening scene of a blockbuster where the hero discovers their destiny.
-Dive into strategies for choosing your coding weapon (programming language), master it like you're training for a coding Olympics, and witness your career transform into an epic journey of craftsmanship.
+The biggest change isn't how much code you write. It's how big and how blurry a problem someone can hand you before walking away with confidence.
 
-Once you've soaked up the wisdom of the Quest, plant your flag in the Skills section – it's your training ground, the place where coding muscles are built.
-Understand the basics (because even coding wizards started with "Hello, World!"), explore real-world examples like a coding detective, and practice regularly – because coding is a sport, and you're the MVP.
+| Level | You're handed | You come back with |
+| --- | --- | --- |
+| Junior | A well-described task | Working code and good questions |
+| Mid-level | A feature | A finished feature, with few surprises |
+| Senior | A messy problem | The right solution, its trade-offs and a team that understands it |
 
-But wait, there's more! Venture into the Resources section – your treasure trove of knowledge. Stay relevant by devouring books, surfing online courses, and basking in the wisdom of educational websites.
-Ride the waves of tech trends, join the community party like it's the tech carnival, and feast your ears and eyes on podcasts and webcasts – because learning should be a feast, not a famine.
-And don't forget to leave your coding footprint—contribute to our digital haven and be a guiding star for fellow coders navigating the vast realms of programming.
+Sometimes the right solution is no code at all. Deleting a feature nobody uses is a deeply senior thing to do, and it never pages you at 3am.
 
-So, dear readers, after absorbing the wisdom of the Quest, mark your path onto the Skills and Resources sections, and then contribute to these pages.
+Titles vary wildly, so one company's senior is another's mid-level. Look up the career ladder where you work, or browse public ones on [progression.fyi](https://progression.fyi/).
+For the full list of what people will want from you, see [Expectations](expectations.md).
 
-## Action Plan
+## The skills you need
 
-:::tip
+You don't need to master all of this. Aim to be solid across the board and properly good at a few things.
 
-Embark on this coding quest armed with an abundance of [resources](/docs/resources/introduction), from enlightening books and dynamic online platforms to insightful videos and popular websites, each ready to propel you towards the pinnacle of programming mastery.
+### Technical skills
+
+- **One language, known deeply.** [Choose one](choose-language.md), then [master it](mastery.md). The second is much easier once you know what to look for.
+- **Fundamentals.** Know your [data structures](../skills/fundamentals/data-structures/intro.md) and [algorithms](../skills/fundamentals/algorithms/searching.md) well enough to spot the loop inside a loop inside a loop.
+- **Code others can change.** Clear names, small pieces and sensible [design patterns](../skills/system-design/design-patterns/introduction.md). Using all 23 patterns in one project is a cry for help.
+- **System design.** Learn how the parts [fit together](../skills/system-design/introduction.md), how they [scale](../skills/system-design/fundamentals/scaling.md) and how they [stay up](../skills/system-design/fundamentals/reliability.md).
+- **Data.** Model it, query it, index it and migrate it without holding your breath. Code gets rewritten; data hangs around forever.
+- **Testing.** Know what's worth testing and at which level. The goal is to deploy on a Friday without fear, even if you choose not to.
+- **Security.** Validate input, limit access, keep secrets out of Git and get to know the [OWASP Top Ten](https://owasp.org/www-project-top-ten/).
+
+### Delivery skills
+
+- **Debugging.** Form a theory, test it, repeat. Changing things at random until it works is a lifestyle, not a method.
+- **Shipping.** Understand the road from your laptop to production: version control, CI/CD, [infrastructure](../skills/practices/iac.md), feature flags and rollbacks.
+- **Running what you build.** Logs, metrics, traces and alerts help you find the problem before your customers kindly point it out.
+- **Breaking work down.** Slice big projects into small pieces that are useful on their own.
+- **Estimating honestly.** Give a range, say what could go wrong and speak up early when it does.
+- **Working with AI.** Let it speed you up, but review its work as you would a confident stranger's. If you ship it, it's yours.
+
+### People skills
+
+They're called soft skills, presumably by someone who has never had to tell a stakeholder "no".
+
+- **Writing.** Design docs, decision records and clear pull requests keep working while you sleep.
+- **Explaining.** Describe a technical trade-off to someone who doesn't code, without making either of you cry.
+- **Reviewing code.** Be kind, be specific and separate "this will break" from "I'd have named it differently".
+- **Mentoring.** Help people find the answer rather than handing it over. [Being mentored](mastery.md#mentorship) counts too.
+- **Disagreeing well.** Make your case, listen, then back the team's decision, even when it's tabs.
+- **Knowing the business.** Learn who uses your software, how it makes money and what happens when it stops.
+
+### Self-care skills
+
+These are the ones I skipped. I put work first for years and ignored the migraines, the aching back and the exhaustion until I burnt out.
+I'm still recovering, so take this as notes from a fellow traveller, not expert advice. The full story is in [My Body Was Screaming. I Did Not Listen](https://curiousprogrammer.dev/blog/my-body-was-screaming-i-did-not-listen).
+
+- **Noticing the signs.** Feeling drained on days off, getting sick often, foggy thinking and losing interest in things you loved are all alerts. Don't mute them.
+- **Looking after your body.** Drink water, eat well, move often and put the screens away at night. You only get one production environment, and there's no rollback.
+- **Expecting less of yourself.** You don't need all the answers. If you wouldn't expect it of a teammate, don't expect it of yourself.
+- **Settling for good enough.** Perfectionism will happily eat all the time you give it. Done beats pixel-perfect.
+- **Giving your passion a direction.** Drive without a destination just burns fuel. Know what you're working towards, and let some ideas stay ideas.
+- **Protecting your focus.** Lots of small wins feel great while the big task sits in the back of your mind, draining the battery. Block out time for it, without meetings or messages.
+- **Pushing back.** When "no" isn't an option, ask what the priority is, what the trade-offs are and what can be deferred or delegated.
+- **Setting boundaries.** Decide when work ends and what has to come off your plate before something new goes on. Then tell people, because nobody can respect a limit they can't see.
+- **Being more than your job.** Make time for the people and things that have nothing to do with work. They're not a side project.
+- **Making room for change.** New teams, new jobs and teammates leaving all take energy. Allow yourself time to adjust.
+- **Going at a human pace.** AI got faster; you're still a person. Keep pull requests small, space them out and don't fill every minute you save with more work.
+- **Asking for help.** Start with one person: a friend, a manager, a coach, a doctor or a therapist. You wouldn't debug production alone for years either.
+- **Being kind to yourself.** Forgive the mistakes and celebrate the small wins. Some days, showing up is the win.
+
+If that looks like a lot, pick one. You don't have to do self-care perfectly either.
+
+## The experience that counts
+
+Ten years of experience and one year repeated ten times look identical on a CV. The difference is what you've been through and what you took from it.
+
+Try to collect these along the way:
+
+- [ ] Owned a project from vague idea to production
+- [ ] Looked after something long enough to regret your own decisions
+- [ ] Helped fix a production incident, then helped stop it happening again
+- [ ] Improved legacy code without rewriting everything
+- [ ] Written a design that others challenged and made better
+- [ ] Made a trade-off you could defend, such as speed over polish
+- [ ] Worked with product, design or support to solve a customer's problem
+- [ ] Helped someone else do something they couldn't do before
+- [ ] Been properly wrong about something, and said so
+
+Not getting these chances? Ask for them. "I'd like to lead the next small project" is a perfectly good sentence, and your manager may not know you're interested.
+If the answer is always no, that's useful information too.
+
+Side projects and open source are great practice, but they aren't compulsory. Plenty of excellent seniors close the laptop at five and go outside, where the graphics are amazing.
+
+## Your action plan
+
+1. **Find your gaps.** Rate yourself against the skills above, then ask someone you trust to do the same. The differences are the interesting part.
+2. **Pick one or two.** Not nine. Choose what would help most in the work you're already doing.
+3. **Learn it, then use it.** Read a chapter, then apply it that week. Knowledge you don't use has the shelf life of an avocado.
+4. **Ask for feedback.** Try "what's one thing I could have done better?" It gets far better answers than "any feedback?"
+5. **Write down your wins.** Keep a [brag document](https://jvns.ca/blog/brag-documents/) with what you did and what changed because of it. You won't remember in December what you fixed in March.
+6. **Talk about the title.** Ask your manager what's missing and what evidence would close the gap. Hoping to be noticed isn't a career strategy.
+7. **Repeat every few months.** Your gaps will move. That's the point.
+
+Small and steady wins here, so build a [routine](routine.md) you can keep up. Rest is part of the plan, and so are the [self-care skills](#self-care-skills): burnout has never improved anyone's architecture.
+
+## Resources for the road
+
+Start with one. Buying six books and reading none is a separate hobby.
+
+| If you want to... | Try |
+| --- | --- |
+| See the whole landscape | [roadmap.sh](https://roadmap.sh/) |
+| Become a better all-round engineer | *The Pragmatic Programmer* by David Thomas and Andrew Hunt |
+| Keep code simple | *A Philosophy of Software Design* by John Ousterhout |
+| Tame legacy code | *Working Effectively with Legacy Code* by Michael Feathers |
+| Understand data and distributed systems | *Designing Data-Intensive Applications* by Martin Kleppmann |
+| Keep systems running | [Google's SRE books](https://sre.google/books/), free to read online |
+| Give better code reviews | [Google's code review guide](https://google.github.io/eng-practices/review/) |
+| Navigate your career | *The Software Engineer's Guidebook* by Gergely Orosz |
+| Peek at what comes after senior | [StaffEng](https://staffeng.com/) |
+
+There's plenty more in the [books](../resources/books.md), [online platforms](../resources/online-platforms.md), [videos](../resources/videos.md) and [conferences](../resources/conferences.md) sections.
+People are a resource too, so find a meetup, a Discord or a colleague who enjoys explaining things. They're often delighted to be asked.
+
+## How to know you're there
+
+No trumpet sounds, sadly. The signs are quieter:
+
+- People bring you problems, not just tasks.
+- You ask "why are we building this?" before "how?"
+- You say "it depends" and can explain what it depends on.
+- You say "I don't know" without breaking into a sweat.
+- You pick the boring technology on purpose.
+- Your team does fine when you're on holiday, partly because of what you set up.
+
+If you do most of these already, you may be a senior without the badge. If you do them and still feel like a fraud, welcome to the club. Impostor syndrome doesn't check job titles.
+
+## Where to go next
+
+1. **Quest:** you are here. Carry on to [Expectations](expectations.md), then [choose a language](choose-language.md), [master it](mastery.md), hone [your craft](craft.md) and settle into a [routine](routine.md).
+2. **Skills:** the training ground. [System design](../skills/system-design/introduction.md) is a good place to start.
+3. **Resources:** the [library](../resources/books.md), minus the shushing.
+
+:::tip[Leave the map better than you found it]
+
+Spotted a mistake or something missing? [Contribute on GitHub](https://github.com/cbillowes/tungstensaurus). Teaching something is one of the best ways to find out whether you understand it.
 
 :::
 
-As you traverse this coding odyssey, encountering diverse concepts and strategies for skill development, recognize that certain actions will weave through various sections; here's a snapshot of key steps to maximize your gains on this quest.
-
-### Master the Basics
-
-Because, seriously, it’s like knowing how to walk in the coding universe.
-Understanding the basics is like having a solid foundation – it's the difference between confidently striding through the coding galaxy and tripping over syntax like it's a cosmic banana peel.
-
-### Real-World Examples
-
-Because let’s face it, nothing beats learning from tech's heavyweights.
-Delve into the secrets of tech giants like Google, Facebook, and Amazon – it's like a backstage pass to their coding concerts.
-Learn from their architectural symphonies, scalability acrobatics, and the daring trade-offs they make in the grand circus of system-building.
-
-### Practice, Practice, Practice
-
-Because even Jedi Masters started with lightsaber drills.
-Regular practice isn't just for musicians; it's for coding maestros too.
-Solve challenges, build mini-empires for your pet projects, and document your triumphs like a medieval scribe.
-Don't forget to showcase your coding scrolls on GitHub – it's like planting a coding flag on the digital summit.
-
-### Stay Relevant
-
-Because nobody wants to be a tech dinosaur, right?
-Stay as updated as your phone's software – it's the tech version of the fountain of youth.
-Read books like they're the latest bestsellers, enroll in online courses like you're getting a VIP pass to tech stardom, and hang out in educational corners like ByteByteGo and roadmap.sh – the coolest haunts for tech enthusiasts.
-
-### Tech Trend Surfing
-
-Because being a tech surfer sounds way cooler than a couch potato.
-Ride the waves of tech trends like a coding surfer.
-Attend conferences, stalk webinars, and crash meetups – it's like networking with the cool kids in the tech block.
-Read blogs, follow the news, and subscribe to newsletters – think of it as getting your daily tech fix without the caffeine.
-
-### Community Vibes
-
-Because coding alone is like having a solo dance party – fun but lonely.
-Join the online party – Slack, Discord, Reddit – where tech wizards gather.
-Participate, ask questions, and drop your coding knowledge bombs.
-It's like joining the Avengers, but for tech geeks.
-
-### Ear Candy and Eye Delights
-
-Because who said learning can’t be fun?
-Listen to tech podcasts; it's like having a coding mentor whispering in your ear.
-Watch webcasts – it's the tech version of movie night. Get insights, chuckle at tech jokes, and soak in the wisdom like a coding sponge.
-
-In this coding adventure, may your keyboards be swift, your bugs few, your algorithms blitz, your code as elegant as a royal decree and your journey filled with laughter and the occasional eureka moment!
-Happy coding, brave coder!
+May your bugs be few, your builds be green and your meetings be emails. Happy coding!
