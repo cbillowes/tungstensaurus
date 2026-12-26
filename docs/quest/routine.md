@@ -1,5 +1,5 @@
 ---
-sidebar_position: 6
+sidebar_position: 10
 description: Build a small learning routine you can keep on the way to senior software engineer, with ideas for skills, experience, AI, people and rest.
 ---
 
@@ -38,14 +38,15 @@ It's easy to keep practising the thing you're already good at. Stay with one foc
 | --- | --- | --- |
 | **Skills** | Learn one idea, then use it that week | [Find your gaps](mastery.md#find-your-gaps) |
 | **Problem solving** | Try one exercise, without AI, before you look at any answers | [Exercism](https://exercism.org/) |
-| **System design** | Read how someone else's system fell over | [A collection of post-mortems](https://github.com/danluu/post-mortems) |
-| **Experience** | Ask for one task that's slightly too big for you | [The experience that counts](introduction.md#the-experience-that-counts) |
+| **System design** | Sketch one small system, then [break it on purpose](design-systems.md#4-break-it-on-purpose) | [Practise on these](design-systems.md#practise-on-these) |
+| **Production** | Read how someone else's system fell over | [A collection of post-mortems](https://github.com/danluu/post-mortems) |
+| **Leading** | Ask for something slightly too big for you | [Start smaller than you think](lead-a-project.md#start-smaller-than-you-think) |
 | **Judgement** | Write down a decision and what you expect to happen, then check later | [Making trade-offs](../senior/architecture/making-trade-offs.md) |
 | **People** | Help someone get unstuck without taking the keyboard | [Growing other engineers](../senior/leadership/growing-engineers.md) |
 | **Staying current** | Choose one newsletter or podcast and ignore the rest | [The Pragmatic Engineer](https://newsletter.pragmaticengineer.com/) |
 | **You** | Finish on time. Go outside. Look at an actual tree | [Self-care skills](introduction.md#self-care-skills) |
 
-Looking for a job? Swap in some [interview practice](../resources/online-platforms.md#interview-preparation) for a few weeks, and explain your thinking out loud. It feels silly alone in your kitchen. It feels worse for the first time in an interview.
+Looking for a job? Swap in some [interview practice](land-the-role.md#the-interview) for a few weeks, and explain your thinking out loud. It feels silly alone in your kitchen. It feels worse for the first time in an interview.
 
 ## Where AI fits in
 
@@ -142,7 +143,7 @@ Step back and look at the whole tree. Tick these off as you go, then clear them 
 
 ## That's the quest
 
-You know [what a senior does](introduction.md), [what people expect](expectations.md) and how to practise. The rest is doing it, a little at a time.
+You know [what a senior does](introduction.md) and [what people expect](expectations.md). You've seen how to [design a system](design-systems.md), [keep it running](production.md), [lead the work](lead-a-project.md) and [get the title](land-the-role.md) to go with it. The rest is doing it, a little at a time.
 
 When you want something to practise on, try the judgement calls in [Senior](../senior/introduction.md) or fill a gap in [system design](../skills/system-design/introduction.md).
 

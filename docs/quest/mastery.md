@@ -221,4 +221,4 @@ Keep a note of what you learnt and what it changed, too. It's encouraging on a b
 
 ## Next up
 
-A language is one tool. Senior engineers are valued for what they build with it and how they work with everyone else, so next it's [your craft](craft.md). After that, a [routine](routine.md) will help you keep it all going.
+A language is one tool. Senior engineers are valued for what they build with it and how they work with everyone else, so next it's [your craft](craft.md).

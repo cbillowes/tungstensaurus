@@ -45,6 +45,8 @@ Good design is mostly deciding what you'll regret least.
 - Use a [pattern](../skills/system-design/design-patterns/introduction.md) when you have the problem it solves, and know [when not to](../senior/architecture/when-not-to-use-a-pattern.md).
 - [Write down](../senior/leadership/design-docs.md) what you chose, what you didn't and [what it costs](../senior/architecture/making-trade-offs.md).
 
+Want to try a bigger one? [Design a system](design-systems.md) works through an example.
+
 **AI can** offer three designs and argue against yours. **You still** choose, because it doesn't know your team, your budget or what happened last time.
 
 ### 3. Build it
@@ -87,6 +89,8 @@ Congratulations, it's live. You now have a pet.
 - Use logs, metrics and traces to see what's going on, and [only wake people](https://sre.google/sre-book/monitoring-distributed-systems/) for things they can fix.
 - When it's slow, measure before you optimise. The culprit is rarely the one you suspected.
 - Pay off [technical debt](../senior/evolving-systems/technical-debt.md) where you work most, and delete what nobody uses.
+
+There's a lot more to this step, so it has [its own page](production.md).
 
 **AI can** search the logs and suggest causes. **You still** make the call during an incident, and make sure it doesn't happen twice.
 
@@ -181,4 +185,6 @@ You don't need a new job or a side project for these. Pick one this week:
 
 Make it [Software Engineering at Google](https://abseil.io/resources/swe-book), which is free online. You're probably not Google, so borrow the reasoning and leave the scale. There's more in the [resource list](introduction.md#resources-for-the-road).
 
-Next up: a [routine](routine.md), so you keep practising after the enthusiasm wears off.
+## Next up
+
+That's one change, safely delivered. Next, a blank whiteboard and a vague request: [design a system](design-systems.md).

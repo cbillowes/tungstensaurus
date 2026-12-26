@@ -86,7 +86,7 @@ People can hand you a problem and stop worrying about it.
 - You ask questions until a vague request becomes a clear plan.
 - You chase the loose ends, then check whether it worked. "Merged" and "fixed" are different words.
 
-**Get better at it:** lead something small from start to finish, with help from [How I ship projects at big tech companies](https://www.seangoedecke.com/how-to-ship/).
+**Get better at it:** [lead something small](lead-a-project.md) from start to finish.
 
 </Expectation>
 
@@ -155,7 +155,7 @@ Production is where your code lives. Visit often.
 - You think about failure, security and rollback before launch, not during the outage.
 - In an incident you stay calm, share updates and look for causes, not culprits.
 
-**Get better at it:** join an incident review or shadow whoever is on call. Google's chapter on [blameless postmortems](https://sre.google/sre-book/postmortem-culture/) is free.
+**Get better at it:** join an incident review or shadow whoever is on call, then practise with [run it in production](production.md).
 
 </Expectation>
 
@@ -288,7 +288,7 @@ Then spend the first few weeks listening before you suggest rewriting anything.
 6. **Check in regularly.** Once a month beats one nervous conversation a year.
 
 Many companies want to see you working at the next level for a while before they change your title. That's common, but it shouldn't go on forever.
-If you keep meeting the bar and the bar keeps moving, it's fair to take your notes and talk to someone else.
+If you keep meeting the bar and the bar keeps moving, it's fair to take your notes and talk to someone else. [Land the role](land-the-role.md) covers both routes, including interviews.
 
 ## Keep going
 
