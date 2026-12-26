@@ -1,6 +1,6 @@
 ---
 sidebar_position: 2
-description: What people expect from a senior software engineer, what it looks like in practice and how to build the experience to back it up.
+description: What people expect from a senior software engineer, what AI changes about that, and how to build the experience to back it up.
 ---
 
 import { ExampleNotes, Examples, Expectation } from '@site/src/components/SelfCheck';
@@ -11,11 +11,7 @@ import Scenarios from '@site/src/components/Scenarios';
 Being a senior software engineer is a bit like being Gandalf. You guide the fellowship, you know which mines to avoid and people expect you to turn up precisely when things catch fire.
 
 The good news is that nobody expects magic. They expect good judgement, follow-through and someone who makes the whole team better.
-The [introduction](introduction.md) covers the skills to learn. This page is about what those skills look like on an ordinary Tuesday.
-
-> **An excerpt from [Levels of Seniority](https://roadmap.sh/guides/levels-of-seniority) from roadmap.sh**\
-> The seniority of a developer cannot just be decided by their age, years of experience or technical knowledge that they have got.
-> There are other factors in play here — their perception of work, how they interact with their peers and how they approach problems.
+The [introduction](introduction.md) covers the skills to learn. This page is what they look like on an ordinary Tuesday, now that Tuesdays come with AI.
 
 ![Intense Jacked-Up computer workstation](img/orange-computer-station.webp)
 
@@ -43,11 +39,11 @@ A quick warm-up. Pick what you'd do, not what you think I want to hear. Real lif
       ],
     },
     {
-      question: 'A teammate’s pull request works, but it isn’t how you would have written it.',
+      question: 'A product manager built a working prototype with AI over the weekend. They’d like it live on Monday.',
       options: [
-        { answer: 'Rewrite it for them. It’s quicker.', reply: 'Quicker today. Tomorrow you’ll be rewriting the next one too, and they’ll have learnt to wait for you.' },
-        { answer: 'Leave 37 comments.', reply: 'Somewhere in there is one that matters. They’ll never find it.' },
-        { answer: 'Approve it, and share your idea as an optional suggestion.', senior: true, reply: 'If it’s correct and clear, "different" isn’t a defect. Save the firm comments for things that will break.' },
+        { answer: 'Explain, at length, why it isn’t real software.', reply: 'You may be right, and they’ll never show you a prototype again.' },
+        { answer: 'Put it live. It works, doesn’t it?', reply: 'It works for one person, on one laptop, with no attackers. Your customers are less considerate.' },
+        { answer: 'Thank them, then work out what it would take to run it safely.', senior: true, reply: 'It’s the clearest requirements document you’ll get all year. Keep the idea, check security, data and support, then agree on a date.' },
       ],
     },
     {
@@ -56,14 +52,6 @@ A quick warm-up. Pick what you'd do, not what you think I want to hear. Real lif
         { answer: 'Name them in the channel, so everyone knows.', reply: 'Now the one person who understands the change is busy feeling awful, and people will hide the next mistake.' },
         { answer: 'Roll back, keep people posted and work out the cause later.', senior: true, reply: 'Stop the bleeding first. Afterwards, ask how the system let it through, because next time it could be your change.' },
         { answer: 'Find the root cause before touching anything.', reply: 'A lovely instinct for tomorrow. Customers would like the site back today.' },
-      ],
-    },
-    {
-      question: 'You’ve inherited a service that is ugly, old and makes the company money.',
-      options: [
-        { answer: 'Propose a full rewrite in your favourite language.', reply: 'The old code is full of odd fixes for real problems. A rewrite gets to discover each of them again, live.' },
-        { answer: 'Back away slowly and never touch it.', reply: 'Understandable. But the things nobody dares to touch tend to break at the worst time.' },
-        { answer: 'Learn why it’s like that, add tests and improve the parts you need to change.', senior: true, reply: 'Less glamorous, much safer. It keeps making money while you tidy up.' },
       ],
     },
     {
@@ -77,12 +65,11 @@ A quick warm-up. Pick what you'd do, not what you think I want to hear. Real lif
   ]}
 />
 
-## How to use this page
+## What people expect
 
-Here are 13 things people expect of a senior. For each one, jot down something you've done recently. One line is plenty.
-At the end you'll have [notes](#your-notes) to take into a one-to-one, a performance review or an interview.
+Got a recent example of any of these? Add it as you go. One line is plenty, and [your notes](#your-notes) will be ready for your next one-to-one, review or interview.
 
-Blank boxes aren't failures. They tell you which experience to ask for next. Nobody is strong in all 13, including the people who write the job adverts.
+No example? That's not a failure. It's the experience to ask for next.
 
 <Examples>
 
@@ -94,13 +81,12 @@ Finishing the ticket is nice. Solving the problem is the job.
 
 ### See things through
 
-People expect to hand you a problem and stop worrying about it.
+People can hand you a problem and stop worrying about it.
 
-- You turn a vague request into a clear plan, and ask questions until it is one.
-- You chase the loose ends: the migration, the docs, the person waiting on another team.
-- You check whether it worked after release. "Merged" and "fixed" are different words.
+- You ask questions until a vague request becomes a clear plan.
+- You chase the loose ends, then check whether it worked. "Merged" and "fixed" are different words.
 
-**Get better at it:** ask to lead something small from start to finish, then read [How I ship projects at big tech companies](https://www.seangoedecke.com/how-to-ship/) by Sean Goedecke.
+**Get better at it:** lead something small from start to finish, with help from [How I ship projects at big tech companies](https://www.seangoedecke.com/how-to-ship/).
 
 </Expectation>
 
@@ -110,11 +96,10 @@ People expect to hand you a problem and stop worrying about it.
 
 Nobody needs you to be fast every time. They need to know what's coming.
 
-- You break work into pieces that are useful on their own.
-- You estimate in ranges and name the risky bits.
+- You estimate in ranges, name the risky bits and include time for review, not only for writing the code.
 - You share bad news early, while it's still small enough to be boring.
 
-**Get better at it:** write down each estimate and compare it with what happened. It's humbling, and it works. Jacob Kaplan-Moss explains [a technique worth stealing](https://jacobian.org/2021/may/25/my-estimation-technique/).
+**Get better at it:** compare each estimate with what happened. It's humbling, and it works. Here's [a technique worth stealing](https://jacobian.org/2021/may/25/my-estimation-technique/).
 
 </Expectation>
 
@@ -124,25 +109,10 @@ Nobody needs you to be fast every time. They need to know what's coming.
 
 Code is how you help. It isn't why the company exists, however much we'd like it to be.
 
-- You know who uses your software, what they're trying to do and who pays for it.
-- You can talk to sales, support and finance without needing an interpreter.
-- You suggest the cheaper option, even when the expensive one would be more fun to build.
+- You know who uses your software, what they need and who pays for it.
+- You ask whether it's worth building at all. Cheap to build still means someone has to look after it.
 
-**Get better at it:** sit in on a few support calls. Then read [Don't Call Yourself A Programmer](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/) by Patrick McKenzie.
-
-</Expectation>
-
-<Expectation id="ex-big-picture" name="See the big picture">
-
-### See the big picture
-
-You look past your own corner of the code to the system, the teams and the people around it.
-
-- You ask what else a change will touch before it touches it.
-- You bring two or three options, with a recommendation, instead of one grand plan.
-- You fix the cause when you can, not just this week's symptom.
-
-**Get better at it:** draw your system on one page and ask a colleague what's missing. *Thinking in Systems* by Donella Meadows and our [system design](../skills/system-design/introduction.md) pages will fill in the gaps.
+**Get better at it:** sit in on a few support calls, then read [Don't Call Yourself A Programmer](https://www.kalzumeus.com/2011/10/28/dont-call-yourself-a-programmer/).
 
 </Expectation>
 
@@ -157,10 +127,9 @@ You're still expected to be good with computers. Sorry.
 Your code should be easy to change, and so should the code around you.
 
 - You write code a tired teammate can follow, because one day that teammate is you.
-- You test what matters and can explain what you left out.
-- You automate the nagging, so reviews can be about ideas instead of commas.
+- You find out why old code is there before you delete it, and improve it in small, safe steps.
 
-**Get better at it:** pick the code everyone avoids and make one part of it better. If you need to justify the time, Martin Fowler asks [Is High Quality Software Worth the Cost?](https://martinfowler.com/articles/is-quality-worth-cost.html) Spoiler: yes.
+**Get better at it:** pick the code everyone avoids and make one part of it better. Here's how to [work with legacy code](../senior/evolving-systems/legacy-code.md).
 
 </Expectation>
 
@@ -170,11 +139,10 @@ Your code should be easy to change, and so should the code around you.
 
 "It depends" is only a senior answer if you finish the sentence.
 
-- You measure before you optimise, and build a small experiment before a big argument.
-- You spend time on decisions that are hard to undo and move quickly on the rest.
-- You write down what you chose and why, and change your mind when the facts do.
+- You look at what else a change will touch, then bring two or three options and a recommendation.
+- You take your time over decisions that are hard to undo, move quickly on the rest and write down why.
 
-**Get better at it:** record your next big choice as an [architectural decision record](https://adr.github.io/). Then read [Choose Boring Technology](https://mcfunley.com/choose-boring-technology) by Dan McKinley.
+**Get better at it:** record your next big choice as an [architectural decision record](https://adr.github.io/), then read [Choose Boring Technology](https://mcfunley.com/choose-boring-technology).
 
 </Expectation>
 
@@ -185,10 +153,22 @@ Your code should be easy to change, and so should the code around you.
 Production is where your code lives. Visit often.
 
 - You think about failure, security and rollback before launch, not during the outage.
-- You add the logs, metrics and alerts you'd want at 3am.
 - In an incident you stay calm, share updates and look for causes, not culprits.
 
-**Get better at it:** join an incident review, or shadow whoever is on call. Google's chapter on [blameless postmortems](https://sre.google/sre-book/postmortem-culture/) and the [OWASP cheat sheets](https://cheatsheetseries.owasp.org/) are both free.
+**Get better at it:** join an incident review or shadow whoever is on call. Google's chapter on [blameless postmortems](https://sre.google/sre-book/postmortem-culture/) is free.
+
+</Expectation>
+
+<Expectation id="ex-ai" name="Answer for AI's work">
+
+### Answer for AI's work
+
+"The AI wrote it" is the new "it works on my machine".
+
+- You can explain and defend everything you ship, however it was written.
+- You help the team agree on what AI may touch, what it mustn't see and who checks the result.
+
+**Get better at it:** take one AI-written change and review it as if you'll be on call for it. You will be. Then borrow a few [patterns for working with agents](https://simonwillison.net/guides/agentic-engineering-patterns/).
 
 </Expectation>
 
@@ -196,13 +176,12 @@ Production is where your code lives. Visit often.
 
 ### Keep learning
 
-Tools change. Working out how a new one behaves, and whether you need it at all, is the skill that lasts.
+There's a new tool every week. Working out whether you need it is the skill that lasts.
 
 - You can get useful in an unfamiliar codebase or language without waiting for a course.
 - You try new things somewhere safe before betting the company on them.
-- You use AI to go faster, check what it gives you and take responsibility for the result.
 
-**Get better at it:** build one small thing with a tool you don't know, then tell your team what you'd use it for and what you wouldn't. Peter Norvig's [Teach Yourself Programming in Ten Years](https://norvig.com/21-days.html) will help with the impatience.
+**Get better at it:** build one small thing with a tool you don't know, then tell your team what you would and wouldn't use it for.
 
 </Expectation>
 
@@ -217,10 +196,9 @@ A brilliant engineer nobody wants to work with is just an expensive single point
 The best design in the world is no use if it only makes sense inside your head.
 
 - You adjust the detail to the listener. The CEO doesn't need to hear about the mutex.
-- You put decisions in writing, where people can find them.
-- You listen, repeat back what you heard and ask the "silly" question everyone else is avoiding.
+- You keep it short and mean every word. Nobody wants to read four pages you didn't write either.
 
-**Get better at it:** write a one-page summary of your current project for someone who doesn't code. Google's [technical writing courses](https://developers.google.com/tech-writing) are free and mercifully short.
+**Get better at it:** describe your current project on one page for someone who doesn't code. Google's [technical writing courses](https://developers.google.com/tech-writing) are free.
 
 </Expectation>
 
@@ -230,11 +208,10 @@ The best design in the world is no use if it only makes sense inside your head.
 
 If you're the only person who can fix it, that isn't job security. That's a cancelled holiday.
 
-- You share context and coach people towards an answer instead of grabbing the keyboard.
-- You give feedback that is kind, specific and about the work.
-- You hand over interesting work, not just the bits you're bored of.
+- You coach people towards an answer instead of grabbing the keyboard.
+- You leave juniors real problems to solve, not just AI output to approve. That's how you learnt.
 
-**Get better at it:** offer to pair with someone once a week. *The Coaching Habit* by Michael Bungay Stanier teaches you to ask more and advise less, and there's more on [mentorship](mastery.md#mentorship) here.
+**Get better at it:** pair with someone once a week, and read up on [growing engineers](../senior/leadership/growing-engineers.md).
 
 </Expectation>
 
@@ -245,24 +222,9 @@ If you're the only person who can fix it, that isn't job security. That's a canc
 Leading means making it easier for the group to do good work. No cape or direct reports required.
 
 - You help a stuck discussion reach a decision, even if it isn't your favourite one.
-- You raise problems with a suggestion attached, and speak up when someone is being talked over.
 - You share the credit, own your mistakes and pick up some of the dull jobs.
 
-**Get better at it:** run the next retro or design discussion. Read [Being Glue](https://noidea.dog/glue) by Tanya Reilly too: it's about valuable work that goes unnoticed, and why you shouldn't be the only one doing it.
-
-</Expectation>
-
-<Expectation id="ex-legacy" name="Respect what came before">
-
-### Respect what came before
-
-Legacy code is code that survived. Somebody made the best call they could with a deadline and half the facts.
-
-- You find out why something is there before you delete it.
-- You improve things in small, safe steps and save the big rewrite for when you can prove it's needed.
-- You run `git blame` for context, and accept with grace when it turns out to be you.
-
-**Get better at it:** ask the longest-serving person on your team for the story behind the strangest part of the code. Then look up [Chesterton's Fence](https://fs.blog/chestertons-fence/) and see how to [work with legacy code](../senior/evolving-systems/legacy-code.md).
+**Get better at it:** run the next retro or design discussion. Then read [Being Glue](https://noidea.dog/glue), on valuable work that goes unnoticed.
 
 </Expectation>
 
@@ -274,13 +236,12 @@ This one rarely makes it into the job description. It should.
 
 ### Work at a pace you can keep
 
-You can't do any of the above if you're running on fumes. Your habits also set the tone: when you answer messages at midnight, others think they should too.
+You can't do any of the above on fumes. And when you answer messages at midnight, others think they should too.
 
 - You say what will have to wait when something new lands on your plate.
-- You take proper time off, and leave things so that nobody needs to call you.
-- You ask for help before it's an emergency.
+- You take proper time off, and ask for help before it's an emergency.
 
-**Get better at it:** choose one [self-care skill](introduction.md#self-care-skills) and start there. If you're already exhausted, talk to someone you trust or a professional. That comes before any promotion.
+**Get better at it:** choose one [self-care skill](introduction.md#self-care-skills). If you're already exhausted, talk to someone you trust or a professional. That comes before any promotion.
 
 </Expectation>
 
@@ -295,7 +256,8 @@ You can't do any of the above if you're running on fumes. Your habits also set t
 Some expectations deserve a polite "no". You can be an excellent senior without:
 
 - **Knowing everything.** Knowing how to find out is enough. So is "I don't know, let me check."
-- **Being the fastest typist.** Some of your best days will end with less code than they started with.
+- **Being ten times faster because of AI.** Drafts are quicker. Understanding, reviewing and agreeing still take as long as they take.
+- **Producing the most code.** Some of your best days will end with less code than they started with.
 - **Always being available.** On-call should have a rota, and it shouldn't be a list with only your name on it.
 - **Never being wrong.** You'll be wrong with more context, and you'll recover faster.
 - **Becoming a manager.** It's a different job, not the next level. Many companies have a technical path beyond senior.
@@ -311,6 +273,8 @@ What people want from you depends a lot on where you work.
 | Agency or consultancy | Handling clients, deadlines and new codebases | Moving on before you see how it turned out |
 | Small team, only senior | Setting the standards and answering all the questions | Having nobody to learn from, so find a mentor elsewhere |
 
+Ask how each place uses AI, too. The answers run from "it's banned" to "it has its own desk".
+
 When you start a new job, don't guess. Ask your manager: **"What would make you say, six months from now, that hiring me was a great decision?"**
 Then spend the first few weeks listening before you suggest rewriting anything.
 
@@ -318,9 +282,10 @@ Then spend the first few weeks listening before you suggest rewriting anything.
 
 1. **Get the real list.** Ask for your company's career ladder. If there isn't one, ask your manager to describe a senior they rate highly.
 2. **Compare notes.** Share [yours](#your-notes) and ask, "Where do you see it differently?"
-3. **Ask for the missing experience.** Be specific: "I'd like to lead the next incident review" is easier to say yes to than "I'd like to grow."
-4. **Agree on what counts.** Find out what evidence is needed, who decides and when.
-5. **Check in regularly.** Once a month beats one nervous conversation a year.
+3. **Show what changed.** Fewer incidents, a quicker checkout, a teammate who can now do it alone. Anyone can generate output.
+4. **Ask for the missing experience.** Be specific: "I'd like to lead the next incident review" is easier to say yes to than "I'd like to grow."
+5. **Agree on what counts.** Find out what evidence is needed, who decides and when.
+6. **Check in regularly.** Once a month beats one nervous conversation a year.
 
 Many companies want to see you working at the next level for a while before they change your title. That's common, but it shouldn't go on forever.
 If you keep meeting the bar and the bar keeps moving, it's fair to take your notes and talk to someone else.

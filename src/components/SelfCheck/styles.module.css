@@ -35,6 +35,7 @@
 }
 
 .skill button,
+.add,
 .chosen li > button {
   flex: none;
   padding: 0.3rem 0.7rem;
@@ -53,6 +54,7 @@
 }
 
 .skill button:hover,
+.add:hover,
 .chosen li > button:hover {
   border-color: var(--heat-deep);
 }

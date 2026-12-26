@@ -205,21 +205,36 @@ export function Examples({ children }) {
 
 /** Something people expect, with room for the reader's own example of it. */
 export function Expectation({ id, name, children }) {
-  const answers = useAnswers();
+  const text = useAnswers()[id] ?? '';
+  const [open, setOpen] = useState(false);
   useItem(id, name);
 
   return (
     <div className={styles.expectation} id={`skill-${id}`} tabIndex={-1}>
       {children}
-      <label className={styles.example}>
-        <span>Your recent example</span>
-        <textarea
-          rows={2}
-          value={answers[id] ?? ''}
-          placeholder="What you did, and what changed because of it"
-          onChange={(event) => answer(id, event.target.value)}
-        />
-      </label>
+      {open || text ? (
+        <label className={styles.example}>
+          <span>Your example</span>
+          <textarea
+            rows={2}
+            autoFocus={open}
+            value={text}
+            placeholder="What you did, and what changed because of it"
+            // Stays open if the reader empties it while typing.
+            onFocus={() => setOpen(true)}
+            onChange={(event) => answer(id, event.target.value)}
+          />
+        </label>
+      ) : (
+        <button
+          type="button"
+          className={styles.add}
+          aria-label={`Add my example: ${name}`}
+          onClick={() => setOpen(true)}
+        >
+          Add my example
+        </button>
+      )}
     </div>
   );
 }
