@@ -60,7 +60,7 @@ const config = {
     './src/lib/analytics.js',
   ],
   customFields: {
-    // Only used on the production hostname, see src/lib/analytics.js
+    // Only used on the production hostname and with consent, see src/lib/analytics.js
     analyticsId: 'G-Z376J20RNJ',
   },
 
@@ -167,6 +167,14 @@ const config = {
               {
                 label: 'Resources',
                 to: '/docs/resources/introduction',
+              },
+              {
+                label: 'Privacy policy',
+                to: '/privacy',
+              },
+              {
+                label: 'Cookie choices',
+                to: '/privacy#cookie-choices',
               },
             ],
           },

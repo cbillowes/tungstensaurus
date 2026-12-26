@@ -1,0 +1,54 @@
+.banner {
+  position: fixed;
+  z-index: var(--ifm-z-index-fixed);
+  right: 1rem;
+  bottom: 1rem;
+  width: min(26rem, calc(100vw - 2rem));
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--ifm-background-color);
+  font-size: 0.925rem;
+}
+
+.banner p,
+.choice p {
+  margin-bottom: 0.75rem;
+}
+
+.banner a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.choice {
+  margin-bottom: var(--ifm-leading);
+}
+
+/* Both answers look the same on purpose, so neither is nudged. */
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.buttons button {
+  min-width: 6rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.buttons button:hover {
+  border-color: var(--heat-deep);
+}
+
+@media print {
+  .banner {
+    display: none;
+  }
+}

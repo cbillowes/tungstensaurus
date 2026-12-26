@@ -42,5 +42,5 @@ export function createStored(key, empty, isValid) {
 
   const useStored = () => useSyncExternalStore(subscribe, read, () => empty);
 
-  return { read, write, useStored };
+  return { read, write, subscribe, useStored };
 }
