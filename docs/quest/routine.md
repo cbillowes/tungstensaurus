@@ -141,10 +141,6 @@ Step back and look at the whole tree. Tick these off as you go, then clear them 
 
 </Checklist>
 
-## That's the quest
+## Next up
 
-You know [what a senior does](introduction.md) and [what people expect](expectations.md). You've seen how to [design a system](design-systems.md), [keep it running](production.md), [lead the work](lead-a-project.md) and [get the title](land-the-role.md) to go with it. The rest is doing it, a little at a time.
-
-When you want something to practise on, try the judgement calls in [Senior](../senior/introduction.md) or fill a gap in [system design](../skills/system-design/introduction.md).
-
-Now close this tab and do your ten minutes. The tree is thirsty.
+You have a plan, and it fits in a normal week. There's nothing left to learn here, so come and [celebrate](thats-the-quest.md).

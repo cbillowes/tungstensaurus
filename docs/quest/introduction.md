@@ -50,6 +50,8 @@ Ten stops, in an order that makes sense if you're starting out. If you're not, j
 
 Stops 3 to 5 make you a strong engineer. Stops 6 to 8 are where most of the jump to senior happens, and they're the hardest to learn from a book. Do them at work if you possibly can.
 
+After the last stop, there's [somebody waiting to congratulate you](thats-the-quest.md).
+
 ## What AI changes
 
 Typing was never the hard part of the job, and now it's the cheap part. The work hasn't disappeared. It has moved.
