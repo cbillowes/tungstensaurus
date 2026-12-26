@@ -1,7 +1,10 @@
 {
   "label": "Scalability",
-  "position": 1,
+  "position": 3,
+  "description": "More people, more data, more requests, and roughly the same number of you.",
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/scalability",
+    "description": "More people, more data, more requests, and roughly the same number of you."
   }
 }

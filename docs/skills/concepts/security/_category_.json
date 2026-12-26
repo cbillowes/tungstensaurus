@@ -1,6 +1,10 @@
 {
   "label": "Security",
+  "position": 4,
+  "description": "How to keep people out, and how to have a boring day when one gets in.",
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/security",
+    "description": "How to keep people out, and how to have a boring day when one gets in."
   }
 }

@@ -1,7 +1,10 @@
 {
   "label": "Key concepts",
   "position": 1,
+  "description": "Five ideas that turn up in every system, usually at the worst possible moment.",
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/key-concepts",
+    "description": "Five ideas that turn up in every system, usually at the worst possible moment."
   }
 }

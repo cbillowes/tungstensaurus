@@ -1,6 +1,10 @@
 {
   "label": "Web technologies",
+  "position": 2,
+  "description": "What happens between typing an address and complaining that it's slow.",
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/web-technologies",
+    "description": "What happens between typing an address and complaining that it's slow."
   }
 }

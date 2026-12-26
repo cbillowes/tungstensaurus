@@ -41,6 +41,7 @@ const TABLE_ORDER = [
 const FOLDER_ORDER = [
   'creational-patterns', 'structural-patterns', 'behavioral-patterns',
   'data-structures', 'algorithms',
+  'key-concepts', 'web', 'scalability', 'security', 'concepts', 'practices',
 ];
 const folderOrder = (dir) => FOLDER_ORDER.indexOf(path.posix.basename(dir));
 

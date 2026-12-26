@@ -1,33 +1,84 @@
+---
+sidebar_position: 2
+description: Remember an answer so you don't have to work it out again. Ask for a price, change it and catch your cache telling a fib.
+cover: /img/concepts/caching.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { shelf } from '@site/src/components/Concepts/everyday';
+
 # Caching
 
-## Definition
+Keep an answer nearby, so that you don't have to fetch it or work it out again.
 
-Caching is a technique used in computing to store and retrieve frequently accessed or computed data in a way that allows faster access when the same data is needed again. The primary goal of caching is to improve system performance by reducing the time and resources required to fetch or compute data.
-Imagine you have a bookshelf, and every time you want to read a specific book, you go to the library to get it. Caching is like having a small shelf next to your favorite reading spot where you keep the books you read most often. This way, you don't need to go all the way to the library every time you want to read one of those books because they are already nearby.
-In summary, caching is a strategy to make data access faster by keeping a copy of frequently used data in a faster storage location, reducing the need to fetch it from slower storage every time it's needed.
+![A hamster with enormous cheeks, holding one more biscuit](/img/concepts/caching.webp)
 
-## Types
+## The idea
 
-- **Cache:** It's a small, high-speed storage area that stores a copy of data that is frequently accessed or computed.
-- **Main Memory (RAM):** This is like the larger library where all the books (data) are stored. Accessing data from main memory is faster than fetching it from slower storage like a hard drive.
-- **Storage (Hard Drive, Database):** This is like the library where all the books (data) are kept. Accessing data from storage is slower compared to accessing it from the cache or main memory.
+A hamster doesn't walk to the shop for every seed. It keeps some in its cheeks. That's a cache: small, close and fast.
 
-## Functionality
+It works because people ask for the same things over and over. It goes wrong because things change, and the copy doesn't know. So every cache needs an answer to one question: **how wrong may it be, and for how long?**
 
-1. **First Access:**
-   - When you first access data, it's fetched from the slower storage (library) and placed in the cache.
-2. **Subsequent Access:**
-   - If you need the same data again, instead of going back to the slower storage, the system checks the cache first.
-   - If the data is in the cache (on your small shelf), it's retrieved quickly.
+<Demo {...shelf} />
 
-### Benefits
+## It's everywhere already
 
-1. **Faster Access:** Caching reduces the time it takes to access frequently used data since it's stored in a faster, closer location.
-2. **Improved Performance:** Systems can respond more quickly to user requests, leading to better overall performance.
-3. **Reduced Load on Resources:** Caching helps reduce the load on slower storage systems, like databases or hard drives, by serving frequently requested data from a faster cache.
+| Where | What it remembers |
+| --- | --- |
+| Your processor | The memory you just used |
+| Your browser | Images, scripts and fonts |
+| A **CDN** | Your files, in a building near your user |
+| Your application | Answers from other services |
+| A shared cache, such as Redis | Answers for all your servers |
+| Your database | The pages it reads most |
 
-## Examples
+So when something looks old, ask *which* cache. There's always another one.
 
-1. **Web Browsers:** Cached images, scripts, and stylesheets from websites are stored locally to speed up page loading on subsequent visits.
-2. **Databases:** Frequently accessed database query results can be cached to avoid repeating the same expensive queries.
-3. **Content Delivery Networks (CDNs):** CDNs cache static content (like images and videos) closer to users, reducing the load time for websites.
+## How to keep it honest
+
+- **Let it expire.** Keep it for a minute, an hour or a day. It's simple, and it fixes itself. Start here.
+- **Clear it when something changes.** You get fresher answers, if you remember every place that changes it.
+- **Give each version its own name.** `app.3f9a1c.js` never changes, so it can be kept forever. New version, new name, no problem.
+
+## Example
+
+```js
+const cache = new Map();
+
+async function cached(key, seconds, load) {
+  const hit = cache.get(key);
+  if (hit && hit.expires > Date.now()) return hit.value;
+
+  const value = await load();
+  cache.set(key, { value, expires: Date.now() + seconds * 1000 });
+  return value;
+}
+
+let trips = 0;
+const price = async () => { trips += 1; return 3; };
+
+await cached('coffee', 60, price);
+await cached('coffee', 60, price);
+console.log(trips); // 1
+```
+
+This is called **cache-aside**: look in the cache, and if it isn't there, get it and keep a copy. In real life, use a library that also limits the size. This one only grows, a bit like the hamster.
+
+## Watch out for
+
+- **Showing one person's page to another.** If the answer depends on who's asking, that has to be in the key. This one makes the news.
+- **Caching a mistake.** If you save "not found" for a day, it's not found for a day.
+- **Hiding a slow query.** It's still slow, and the first person each time finds out. Fix it first, then see if you need the cache.
+- **Caching things that must be right.** Use the real balance before you take the money.
+
+## With AI
+
+"Add a cache" is a favourite suggestion, because it's nearly always a plausible one. Ask for the numbers first, and then ask what happens when the data changes. If the answer skips that part, so did the code.
+
+Model providers use caching as well. If your prompts start with the same long instructions every time, many of them charge less for the repeated part. Put what never changes first, and what changes last.
+
+## Try it
+
+Open the network tab in your browser, reload a page and see what came from the cache. Then find out how long one of those files may stay there. Did somebody choose that?
+
+Next, [caching at scale](../scalability/caching.md), where the cache is holding up the building.

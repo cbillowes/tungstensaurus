@@ -1,15 +1,71 @@
+---
+sidebar_position: 2
+description: A phone book for stolen passwords, and how a pinch of salt ruins it. Store two passwords and see what a thief learns.
+cover: /img/concepts/rainbow-tables.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { lookup } from '@site/src/components/Concepts/everyday';
+
 # Rainbow tables
 
-A rainbow table is a precomputed table containing the hash values of a large set of possible plaintexts, usually passwords, for specific hash functions. The purpose of a rainbow table is to accelerate password cracking by enabling attackers to look up hashed values and find corresponding plaintext passwords quickly.
+A big list of passwords that somebody has already worked out, so that a stolen hash can simply be looked up.
 
-Here's how rainbow tables work:
+![A raccoon in a striped jumper, searching through a huge book with rainbow-coloured pages by torchlight](/img/concepts/rainbow-tables.webp)
 
-1. **Hash Functions:** When passwords are stored in databases, they are typically hashed using cryptographic hash functions. Hashing converts the plaintext password into a fixed-length string of characters, making it difficult to reverse the process and obtain the original password.
+## The idea
 
-2. **Pre-computation:** Rainbow tables are precomputed offline by hashing a vast number of possible passwords and storing the resulting hash values along with their corresponding plaintexts in a table. This process is time-consuming but only needs to be done once.
+You never store a password. You store its [hash](../../fundamentals/algorithms/hashing.md), which can't be turned back. When somebody logs in, you hash what they typed and compare.
 
-3. **Attack:** When an attacker gains access to a hashed password in a database, instead of brute-forcing by trying various plaintext passwords and hashing them, they can consult the rainbow table. If the hash value matches one in the table, the corresponding plaintext password is retrieved.
+A thief who steals the hashes can't reverse them either. But they can hash every likely password *in advance*, and look yours up. (A real rainbow table is a clever way to keep such a list small. The idea's the same.)
 
-To counteract rainbow table attacks, various techniques are employed, such as salting. Salting involves adding random data to each password before hashing, making precomputed tables ineffective because each password has a unique salt.
+The answer is **salt**: some random text for each person, mixed in before you hash. It isn't secret. It only has to be different for everyone, so that a list made in advance is useless.
 
-In summary, rainbow tables are a type of attack strategy that uses precomputed tables of hash values to quickly crack hashed passwords, emphasizing the importance of using additional security measures like salting to enhance password protection.
+<Demo {...lookup} />
+
+## What you need
+
+| Ingredient | What it stops |
+| --- | --- |
+| **A hash** | Reading the passwords |
+| **A salt for each person** | Lists made in advance, and seeing who has the same password |
+| **A slow hash:** Argon2id, scrypt or bcrypt | Guessing billions of times a second |
+| **A check against leaked passwords** | `123456`, which no recipe can save |
+
+## Example
+
+Any decent library does all of it, including the salt:
+
+```js
+import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
+
+const hash = (password, salt = randomBytes(16)) => ({ salt, key: scryptSync(password, salt, 64) });
+
+const matches = (password, { salt, key }) => timingSafeEqual(hash(password, salt).key, key);
+
+const stored = hash('purple otter sings at noon');
+
+console.log(matches('purple otter sings at noon', stored)); // true
+console.log(matches('123456', stored)); // false
+```
+
+It's here to show you how it works. For a real product, use the login that comes with your framework, or a service. [OWASP's password advice](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) has the current settings.
+
+## Watch out for
+
+- **One salt for everybody.** Then a thief only has to make one new list.
+- **MD5, SHA-1 or plain SHA-256 for passwords.** They're fast, and here that's the problem.
+- **Rules such as "one capital and one symbol".** You'll get `Password1!`. Ask for length, and allow spaces.
+- **An email with your password in it.** If a site can send you your password, it hasn't been hashed. Leave.
+
+Better still, store no passwords at all. With a **passkey**, there's nothing on your server worth stealing.
+
+## With AI
+
+Old tutorials are still in there, so you may be offered `md5(password)` with a straight face. Name the algorithm you want, and read the login code twice.
+
+Guessing has got better as well. Tools learn from real leaks how people think, and your clever trick with the `3` instead of the `e` was one of the first things they noticed.
+
+## Try it
+
+Look up your own email address on [Have I Been Pwned](https://haveibeenpwned.com/). Then get a password manager, if you haven't already.

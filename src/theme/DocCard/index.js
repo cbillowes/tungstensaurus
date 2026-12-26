@@ -60,7 +60,7 @@ function GroupCard({ category, sections }) {
         <Heading as="h2" className={styles.name}>
           <Link to={category.href}>{category.label}</Link>
         </Heading>
-        <p className={styles.description}>{first.description}</p>
+        <p className={styles.description}>{category.description ?? first.description}</p>
         {sections.map(({ label, href, elements }) => (
           <div key={href} className={styles.section}>
             {label !== category.label && (

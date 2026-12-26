@@ -1,46 +1,81 @@
+---
+sidebar_position: 2
+description: How browsers and servers talk. Send a request, send it again and find out which methods are safe to repeat.
+cover: /img/concepts/http.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { sendTwice } from '@site/src/components/Concepts/everyday';
+
 # HTTP
 
-## Definition
+A polite conversation: you ask for something, and you get an answer with a number on it.
 
-Hypertext Transfer Protocol (HTTP) is a standardized protocol that defines how information is transmitted and exchanged on the World Wide Web. It serves as the foundation for data communication on the internet, enabling the transfer of various types of data such as text, images, and multimedia. HTTP operates as a request-response protocol, where clients (such as web browsers) send requests to servers to retrieve or send information.
+![A dutiful pigeon in a postal cap saluting and handing over a glowing letter](/img/concepts/http.webp)
 
-## Verbs/Methods
+## The idea
 
-![Top 9 HTTP Request Methods](./img/http.gif)\
-A [bytebytego](https://bytebytego.com/) interpretation of this concept
+Every page, app and API you use runs on this. The client sends a **request**, the server sends a **response**, and then the server forgets you ever met. That's called **stateless**. If it needs to know who you are, you have to tell it every time, usually with a cookie or a token.
 
-### HTTP GET
+```http
+GET /orders/7 HTTP/1.1
+Host: shop.example
+Accept: application/json
 
-Retrieve information from a server. It is a simple and stateless request where the client sends a request to the server to retrieve a specified resource, typically indicated by a URL. It is idempotent as multiple identical requests return the same result.
+HTTP/1.1 200 OK
+Content-Type: application/json
+Cache-Control: private, max-age=60
 
-### HTTP PUT
+{ "id": 7, "item": "tea" }
+```
 
-This updates or creates a resource. It involves sending data to the server to replace or create the resource at the specified URL. It is expected to be idempotent as it will keep updating the same resource.
+It's that readable. Newer versions pack it more tightly and travel faster, but the ideas haven't changed.
 
-### HTTP POST
+## Methods
 
-Clients submit data to be processed to a specified resource on the server. It is commonly used for creating new resources or submitting information, such as form data, to be processed by the server. It is not expected to be idempotent as new resources could be created on each POST.
+The method says what you'd like to happen. The interesting part is what happens the second time:
 
-### HTTP DELETE
+<Demo {...sendTwice} />
 
-Request the removal of a resource identified by a specific URI (Uniform Resource Identifier) on the server. It is a way to instruct the server to delete the resource associated with the provided URL. It is expected to be idempotent.
+| Method | Means | Safe to repeat? |
+| --- | --- | --- |
+| **GET** | Show me | Yes, and it shouldn't change anything |
+| **POST** | Here's a new one, or please do this | No, unless you [make it so](../key-concepts/idempotency.md) |
+| **PUT** | Replace it with this | Yes |
+| **PATCH** | Change these parts | It depends |
+| **DELETE** | Remove it | Yes |
+| **HEAD** | Only the headers, please | Yes |
+| **OPTIONS** | What may I do here? | Yes |
 
-### HTTP PATCH
+There are also CONNECT and TRACE, which you'll meet mostly in quizzes.
 
-Apply partial modifications to a resource on the server. Instead of replacing the entire resource, a PATCH request typically includes only the changes to be applied, making it a more efficient method for updating resources.
+## Status codes
 
-### HTTP HEAD
+The first digit tells you whose problem it is:
 
-Request only the headers of a resource, without requesting the actual content. It is often used to retrieve metadata, such as information about the last modification time or content type, without downloading the full resource.
+| Code | In short | You'll meet |
+| --- | --- | --- |
+| **2xx** | Here you go | 200 OK, 201 Created, 204 nothing to add |
+| **3xx** | It's over there | 301 moved for good, 304 your copy's still fine |
+| **4xx** | You did something wrong | 400 can't read that, 401 who are you?, 403 I know who you are, and no, 404 not here, 409 conflict, 429 slow down |
+| **5xx** | We did something wrong | 500 oops, 502 and 504 the server behind me is having a day, 503 come back later |
 
-### HTTP CONNECT
+And 418 means "I'm a teapot". It began as an April Fools' joke in 1998, and the internet has [refused to let it go](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/418).
 
-Establish a tunnel to the server identified by a given URI, typically for the purpose of secure communication through proxies. It is commonly associated with the establishment of SSL/TLS connections, allowing clients to connect to servers securely via an intermediary proxy.
+## Watch out for
 
-### HTTP OPTIONS
+- **`200 OK` with an error inside.** Every monitor, cache and client believes the number.
+- **A GET that changes something.** A crawler will visit `/delete?id=7`, and it'll be very thorough.
+- **401 and 403.** The first means "log in", the second means "logging in won't help".
+- **CORS.** It decides which *websites* may read your answers in a browser. It doesn't protect your API from anybody with a terminal.
+- **Plain HTTP.** Without the S, everyone on the way can read it and change it.
 
-Inquire about the communication options available for a particular resource on the server. It is often used to retrieve information about the allowed methods, supported authentication methods, or other capabilities of a server without actually requesting the resource's content.
+## With AI
 
-### HTTP TRACE
+AI writes the call and forgets the bad day. Ask it what happens with a timeout, a 429 and a 500, and whether it's safe to try again.
 
-Typically used for diagnostic purposes. When a client sends a TRACE request to a server, the server echoes back (loop-back) the received request, allowing the client to see how the request is modified as it travels through various proxies or intermediaries. TRACE is not often used in regular application scenarios but can be helpful in debugging and understanding the path of an HTTP request.
+If your service answers with clear codes and helpful errors, agents get along with it, too. "400: `date` must look like 2026-03-01" gets fixed on the next try. "Something went wrong" gets tried eleven more times.
+
+## Try it
+
+Run `curl -i https://example.com` and read the headers. Then do the same with a page you built, and look up the one you don't recognise. [MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP) knows them all.
