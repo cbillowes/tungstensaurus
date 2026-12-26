@@ -1,12 +1,17 @@
 ---
 title: Logic
 sidebar_position: 8
-description: Logic programming explained with a Prolog example, covering facts, rules, queries and where the ideas show up today.
+description: State some facts and rules, then ask questions. One rule can answer many of them, as you'll see when you try.
+cover: /img/paradigms/logic.webp
 ---
+
+import AskProlog from '@site/src/components/Paradigms/AskProlog';
 
 # Logic programming
 
 State what's true and ask questions. The computer looks for answers that fit.
+
+![A detective with a magnifying glass, holding a board of glowing clues joined with string](/img/paradigms/logic.webp)
 
 ## The idea
 
@@ -51,7 +56,9 @@ Total = 120.
 Who = ben.
 ```
 
-Look at the last two. The same rule answers "how much did Ada pay?" and "who paid 80?". You'd need a separate function for each in most other paradigms.
+Look at the last two. The same rule answers "how much did Ada pay?" and "who paid 80?". You'd need a separate function for each in most other paradigms. Try a few:
+
+<AskProlog />
 
 ## Good for
 
@@ -68,6 +75,10 @@ Look at the last two. The same rule answers "how much did Ada pay?" and "who pai
 ## Where you'll meet it
 
 Prolog and Datalog, plus some places you may not expect: Datomic uses Datalog for queries, and Open Policy Agent's language, Rego, was inspired by it.
+
+## With AI
+
+Logic programming was a big part of AI long before chatbots. The two make a good pair, because they fail in opposite ways. A language model copes with messy questions and sometimes makes things up. A logic program can't cope with mess at all, but it follows its rules exactly. For something like permissions, let AI help you write the rules, and let a rules engine make the decision.
 
 ## Try it
 

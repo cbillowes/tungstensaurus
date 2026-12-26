@@ -1,12 +1,17 @@
 ---
 title: Event-driven
 sidebar_position: 6
-description: Event-driven programming explained with an example, covering events, handlers, decoupling and the problems with ordering and tracing.
+description: Something happens and code reacts. Plug listeners in and out, and see why this is so flexible and so hard to trace.
+cover: /img/paradigms/event-driven.webp
 ---
+
+import Listeners from '@site/src/components/Paradigms/Listeners';
 
 # Event-driven programming
 
 Your code doesn't run from top to bottom. It waits for something to happen and then reacts.
+
+![A hotel bellhop ringing a glowing brass bell, with one hand cupped to his ear](/img/paradigms/event-driven.webp)
 
 ## The idea
 
@@ -38,7 +43,9 @@ for (const order of orders) {
 console.log(sum); // 400
 ```
 
-You can add a third reaction, such as updating the stock, without touching the code that takes the payment.
+You can add a third reaction, such as updating the stock, without touching the code that takes the payment. Try it, then see what happens when nobody's listening:
+
+<Listeners />
 
 ## Inside one program or between many
 
@@ -60,6 +67,12 @@ The same idea works at two scales, and they fail in different ways. In the examp
 ## Where you'll meet it
 
 Browsers, Node.js, mobile and desktop apps, game engines, webhooks and serverless functions.
+
+## With AI
+
+Events are where AI most easily misses half the story. It reads the code that sends `order-paid`, changes what's in it, and never finds the listener in another repository that has just stopped working. Keep that list of events somewhere it can read, and ask it to find every listener before it changes anything.
+
+AI agents are often event-driven themselves: a message arrives, and they react. Give them the same protection as any other handler, so that a repeated message doesn't send the same email twice.
 
 ## Try it
 

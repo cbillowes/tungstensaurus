@@ -1,12 +1,17 @@
 ---
 title: Functional
 sidebar_position: 4
-description: Functional programming explained with an example, covering pure functions, immutability, higher-order functions and composition.
+description: Small functions that take a value and return a new one, joined in a line. Pull one out and see what happens to the rest.
+cover: /img/paradigms/functional.webp
 ---
+
+import Pipeline from '@site/src/components/Paradigms/Pipeline';
 
 # Functional programming
 
 Build programs from functions that take values and return new ones, without changing anything behind your back.
+
+![An inventor holding a brass and glass machine: a teal marble goes in and an orange one comes out](/img/paradigms/functional.webp)
 
 ## The idea
 
@@ -27,7 +32,9 @@ const sumPaid = (orders) => orders.filter(isPaid).map(getTotal).reduce(add, 0);
 console.log(sumPaid(orders)); // 400
 ```
 
-Read it from left to right: keep the paid ones, take their totals, add them up. The original list is untouched, and each piece can be tested on its own.
+Read it from left to right: keep the paid ones, take their totals, add them up. The original list is untouched, and each piece can be tested on its own. What happens if one goes missing?
+
+<Pipeline />
 
 Changing something means making a copy with the difference:
 
@@ -59,6 +66,10 @@ A program that never saves, sends or prints anything is very pure and not very u
 ## Where you'll meet it
 
 Haskell, Clojure, Elixir, F#, Scala and Elm. You'll also find the ideas in JavaScript, Python, Java streams, C# LINQ and React.
+
+## With AI
+
+Pure functions and AI get on well. Everything the function needs is in its arguments, so there's less to explain and less for it to guess. You can also check the result without setting up half your system: give it a few inputs, compare the outputs. Do have a look for changes hiding inside, though. A `.sort()` in the middle of a "pure" function quietly reorders the original list.
 
 ## Try it
 

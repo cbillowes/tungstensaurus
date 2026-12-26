@@ -1,12 +1,17 @@
 ---
 title: Declarative
 sidebar_position: 5
-description: Declarative programming explained with SQL, how it differs from imperative code and what to do when the abstraction leaks.
+description: Say what you want and let something else work out how. Build a query, then find out what to do when it's slow.
+cover: /img/paradigms/declarative.webp
 ---
+
+import Query from '@site/src/components/Paradigms/Query';
 
 # Declarative programming
 
 Describe the result you want, and let something else work out how to get there.
+
+![A traveller in a yellow coat holding up a large glowing map pin](/img/paradigms/declarative.webp)
 
 ## The idea
 
@@ -24,6 +29,10 @@ WHERE paid = TRUE;
 
 There's no loop, no running total and no order of events. The database can scan the table, use an index or split the work between several processes. If someone adds an index next year, this query can get faster without changing.
 
+Now ask for something else:
+
+<Query />
+
 ## Good for
 
 - Querying data
@@ -40,6 +49,12 @@ There's no loop, no running total and no order of events. The database can scan 
 ## Where you'll meet it
 
 SQL, HTML, CSS, regular expressions, Terraform, Kubernetes manifests, GraphQL queries and React components.
+
+## With AI
+
+A prompt feels declarative: you describe the result and something else works out the steps. The difference is that a database gives you the same answer every time, and a mistake in your SQL is still your mistake. A model may understand you differently on Tuesday.
+
+So let AI write the query, then read it. It can easily join two tables in a way that counts some orders twice, and the total will look perfectly believable. Try it on a few rows where you already know the answer.
 
 ## Try it
 

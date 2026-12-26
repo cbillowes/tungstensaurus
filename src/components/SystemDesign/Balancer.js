@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import Choices from './Choices';
+import Choices from '@site/src/components/Choices';
 import { balance } from './sums';
 import styles from './styles.module.css';
 

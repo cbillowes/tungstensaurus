@@ -1,12 +1,17 @@
 ---
 title: Concurrent
 sidebar_position: 7
-description: Concurrent and parallel programming explained with an example, including race conditions, deadlocks and how to choose an approach.
+description: Several things at once, without a mess. Cause a race condition on purpose, then learn how to stop them.
+cover: /img/paradigms/concurrent.webp
 ---
+
+import Race from '@site/src/components/Paradigms/Race';
 
 # Concurrent programming
 
 Deal with several things that overlap in time, without them tripping over each other.
+
+![A cheerful octopus holding a mug, a spanner, a book and a glowing clock in different arms](/img/paradigms/concurrent.webp)
 
 ## The idea
 
@@ -49,14 +54,28 @@ The four requests wait together instead of in a queue. Four is fine. With 40,000
 | Channels | Tasks pass messages to each other | Go, Clojure's core.async |
 | Actors | Each one has its own state and inbox | Erlang, Elixir, Akka |
 
+## Cause some trouble
+
+The hard part isn't running things together. It's what they share. Have a go:
+
+<Race />
+
+In real code nobody chooses the order. It works a thousand times, and then two people press the button in the same instant.
+
 ## Watch out for
 
-- **Race conditions.** Two tasks read a balance of 100, both take off 80 and both succeed. The result depends on timing, so it'll work on your machine. This can happen with a single thread too, if there's an `await` between the read and the write.
+- **Race conditions.** Two tasks use the same thing at the same time, like your two withdrawals. The result depends on timing, so it'll work on your machine. This can happen with a single thread too, if there's an `await` between the read and the write.
 - **Deadlocks.** Two tasks each hold what the other one needs. Always taking locks in the same order prevents a common kind.
 - **Too much at once.** Unlimited tasks can exhaust memory, connections or the service you're calling.
 - **Adding it too early.** Measure first. Simple code that's fast enough is a fine place to stop.
 
 The safest shared data is data nobody changes, which is one reason [functional programming](functional.md) works well here.
+
+## With AI
+
+This is the code to read most carefully. A race condition looks fine on the page and passes its tests, and AI will happily hand you one. Ask what happens if two requests arrive together, and look for anything that reads a value, waits and then writes it back. The best fix is often to let the database do the check and the change in one step.
+
+You may also have several agents working at once. The same rule applies to them: give each one its own copy of the code, or they'll overwrite each other's work.
 
 ## Try it
 

@@ -1,12 +1,17 @@
 ---
 title: Object-oriented
 sidebar_position: 3
-description: Object-oriented programming (OOP) explained with an example, covering encapsulation, abstraction, inheritance and polymorphism.
+description: Objects that look after their own data and rules. Try to make one break its rules, and learn when all that code pays off.
+cover: /img/paradigms/object-oriented.webp
 ---
+
+import OrderObject from '@site/src/components/Paradigms/OrderObject';
 
 # Object-oriented programming (OOP)
 
 Put data and the behaviour that belongs to it in the same place, then let that place protect its own rules.
+
+![A castle guard hugging a glowing treasure chest, holding up a hand to say stop](/img/paradigms/object-oriented.webp)
 
 ## The idea
 
@@ -62,7 +67,9 @@ book.add(new Order('Ben', 80));
 console.log(book.sumPaid); // 120, because Ben hasn't paid
 ```
 
-That's a lot of code for a sum, and for a sum it's too much. What you gain is the rule: nobody can pay for an order twice, because the only way to pay is through `pay()`.
+That's a lot of code for a sum, and for a sum it's too much. What you gain is the rule: nobody can pay for an order twice, because the only way to pay is through `pay()`. See for yourself:
+
+<OrderObject />
 
 ## Good for
 
@@ -80,6 +87,10 @@ That's a lot of code for a sum, and for a sum it's too much. What you gain is th
 ## Where you'll meet it
 
 Java, C#, C++, Ruby, Python, PHP, Swift and Smalltalk, which shaped much of how we think about it.
+
+## With AI
+
+Ask AI for a class and you'll often get one with a getter and a setter for everything, plus an interface with a single implementation "for flexibility". Tell it the rule you want to protect instead, such as "an order can't be paid twice", and ask for the smallest class that protects it. Then try to break that rule yourself.
 
 ## Try it
 

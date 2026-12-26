@@ -1,0 +1,192 @@
+.card {
+  max-width: 72ch;
+  margin-bottom: var(--ifm-leading);
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.card p {
+  margin-bottom: 0.75rem;
+}
+
+.card > :last-child,
+.result > :last-child {
+  margin-bottom: 0;
+}
+
+.card .heading {
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.card .label {
+  margin-bottom: 0.35rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.875rem;
+}
+
+.card .row {
+  margin-bottom: 0.35rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.card .result {
+  margin: 1rem 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.card .result:last-child {
+  margin-bottom: 0;
+}
+
+/* One line of code or output per span, with the current one lit up. */
+.code {
+  margin-bottom: 1rem;
+  padding: 0.75rem 0;
+  border: 1px solid var(--line);
+  background: var(--ifm-background-color);
+  font-size: 0.85rem;
+  line-height: 1.7;
+}
+
+.code span {
+  display: block;
+  padding: 0 1rem;
+  white-space: pre-wrap;
+}
+
+.code [data-current='true'] {
+  background: var(--heat-white);
+  color: var(--heat-ink);
+}
+
+.values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.values div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.values dt {
+  color: var(--ifm-color-content-secondary);
+  font-weight: 400;
+}
+
+.values dd {
+  min-width: 5rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.card button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.card button code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.card button:hover:enabled {
+  border-color: var(--heat-deep);
+}
+
+.card button:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ifm-color-content-secondary);
+  cursor: not-allowed;
+}
+
+.card .primary {
+  border-color: var(--heat);
+  background: var(--heat);
+  color: var(--heat-ink);
+  font-weight: 700;
+}
+
+.card .pipeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pipeline li {
+  margin: 0;
+  padding: 0.6rem 0;
+}
+
+.pipeline li + li {
+  border-top: 1px solid var(--line);
+}
+
+.pipeline label,
+.checks label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+}
+
+.card input[type='checkbox'] {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--heat);
+  cursor: pointer;
+}
+
+.pipeline output {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.pipeline [data-off='true'] code {
+  text-decoration: line-through;
+}
+
+.pipeline [data-off='true'] output {
+  color: var(--ifm-color-content-secondary);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.tasks button {
+  width: 100%;
+}
