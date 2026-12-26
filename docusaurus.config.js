@@ -161,7 +161,7 @@ const config = {
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} Curious Programmer - Tungstensaurus. Built with ❤ by Clarice Bouwer using Docusaurus and Chat GPT pleb 3.5.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Curious Programmer - Tungstensaurus. Built with ❤ by Clarice Bouwer using Docusaurus.`,
       },
       prism: {
         theme: prismThemes.oneLight,
