@@ -207,7 +207,7 @@ const config = {
       prism: {
         theme: prismThemes.oneLight,
         darkTheme: prismThemes.oneDark,
-        additionalLanguages: ['clojure', 'csharp', 'java', 'php', 'ruby', 'sql', 'bash', 'prolog'],
+        additionalLanguages: ['clojure', 'csharp', 'java', 'php', 'ruby', 'sql', 'bash', 'prolog', 'hcl'],
       },
     }),
 };

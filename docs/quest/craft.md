@@ -63,10 +63,10 @@ Write code as if the next reader is tired, new and slightly annoyed. It might be
 
 "It works on my machine" is a fine start. Sadly, we don't ship your machine.
 
-- Use many fast tests for the logic, some for how the parts fit together and a few for the whole journey. Here's [a practical guide](https://martinfowler.com/articles/practical-test-pyramid.html).
+- Use many fast tests for the logic, some for how the parts fit together and a few for the whole journey. There's more in [testing](../skills/practices/testing.md).
 - Test what would hurt: money, permissions, lost data and the empty list everyone forgets.
 - Break the code on purpose. If the tests stay green, they're decoration.
-- [Review](https://google.github.io/eng-practices/review/) the design and the risks first. Let a tool argue about the commas.
+- [Review](../skills/practices/code-review.md) the design and the risks first. Let a tool argue about the commas.
 
 **AI can** write tests and catch slips in review. **You still** decide what "correct" means. Tests written from the code will happily agree with its bugs.
 
@@ -74,7 +74,7 @@ Write code as if the next reader is tired, new and slightly annoyed. It might be
 
 Releases should be boring. If yours need a countdown and a group chat, there's work to do.
 
-- Automate the build, the tests and the deployment, so that releasing is one button.
+- [Automate](../skills/practices/continuous-delivery.md) the build, the tests and the deployment, so that releasing is one button.
 - Keep your [infrastructure in code](../skills/practices/iac.md), not in the memory of someone called Dave.
 - Release to a few people first, perhaps behind a [feature flag](https://martinfowler.com/articles/feature-toggles.html).
 - Know how to undo it before you do it, especially with [database changes](../senior/evolving-systems/zero-downtime-migrations.md).
@@ -86,7 +86,7 @@ Releases should be boring. If yours need a countdown and a group chat, there's w
 Congratulations, it's live. You now have a pet.
 
 - Check that it solved the problem from step 1. This is the step everyone forgets.
-- Use logs, metrics and traces to see what's going on, and [only wake people](https://sre.google/sre-book/monitoring-distributed-systems/) for things they can fix.
+- Use [logs, metrics and traces](../skills/practices/observability.md) to see what's going on, and [only wake people](https://sre.google/sre-book/monitoring-distributed-systems/) for things they can fix.
 - When it's slow, measure before you optimise. The culprit is rarely the one you suspected.
 - Pay off [technical debt](../senior/evolving-systems/technical-debt.md) where you work most, and delete what nobody uses.
 

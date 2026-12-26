@@ -36,7 +36,7 @@ You can't add a log line to last night. Before you launch, make sure you can ans
 
 - **Is it working for customers?** Watch the indicator you chose above.
 - **What changed?** Put deployments and configuration changes on the same graph. It's usually the answer.
-- **What happened to this one person?** Give each request an ID and carry it through your [logs, metrics and traces](https://opentelemetry.io/docs/concepts/observability-primer/).
+- **What happened to this one person?** Give each request an ID and carry it through your [logs, metrics and traces](../skills/practices/observability.md).
 - **What's about to run out?** Disk space, connections, certificates and patience.
 
 Keep personal details, passwords and tokens out of the logs. They get copied to more places than you'd think.
