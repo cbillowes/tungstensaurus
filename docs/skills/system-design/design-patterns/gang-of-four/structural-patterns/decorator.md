@@ -1,60 +1,66 @@
-# Decorator Pattern
+---
+description: Add something extra without changing what's inside, in as many layers as you like. The order matters, so try it.
+cover: /img/patterns/decorator.webp
+---
 
-The Decorator Pattern is like adding customizable accessories to your smartphone. You can choose to enhance its features by attaching different decorations, such as a new camera lens or a stylish cover, without altering the phone's core structure. It allows you to dynamically add new functionalities to objects without changing their original structure.
+import Demo from '@site/src/components/Patterns/Demo';
+import { decorator } from '@site/src/components/Patterns/structural';
 
-## Definition
+# Decorator
 
-The Decorator Pattern is a structural design pattern that lets you attach new behaviors to objects by placing these objects inside special wrapper classes that contain the desired behaviors. It allows the addition of new features to individual objects without altering their structure. This pattern involves a set of decorator classes that are used to wrap concrete components, dynamically extending their functionalities. Clients can compose objects with different decorators, creating combinations of features tailored to their needs.
+Add behaviour by **wrapping** something, while keeping it the same shape on the outside.
 
-## Considerations
+![A penguin wearing three jumpers, two scarves and a hat on a hat](/img/patterns/decorator.webp)
 
-Considerations for the Decorator Pattern include designing clear and distinct interfaces for both the base components and the decorators. It's crucial to maintain a balance between the simplicity of individual components and the flexibility of adding new features dynamically. Care should be taken to avoid over-complicating the system with too many decorator classes, and proper ordering of decorators is essential to ensure the desired behavior.
+## The idea
 
-## Benefits
+You're cold, so you put on a jumper. You're still you, only warmer. Still cold? Another jumper. You can add layers, remove them and change the order, and nobody has to operate on the penguin.
 
-The Decorator Pattern enhances code flexibility by allowing the addition of new functionalities to objects without altering their original structure. It promotes the open-closed principle, enabling the extension of classes without modifying their code. The pattern supports the creation of versatile and customizable objects by combining different decorators, providing a modular and reusable approach.
+## Example
 
-## Trade-offs
+A decorator doesn't need a class. A function that takes a function and returns a similar one will do:
 
-While the Decorator Pattern promotes flexibility, it may introduce a potentially large number of decorator classes, which could lead to increased complexity. Careful consideration is required when selecting and ordering decorators to achieve the desired behavior. Developers should balance the benefits of dynamic feature addition with the challenge of managing the interactions between different decorators.
+```js
+const withLog = (fn) => async (...args) => {
+  console.log('log: calling');
+  return fn(...args);
+};
 
-## Practical Use Case
+const withRetry = (fn) => async (...args) => {
+  try {
+    return await fn(...args);
+  } catch {
+    return fn(...args); // one more go
+  }
+};
 
-**Input/Output Streams:**\
-In programming languages, input and output streams are often enhanced using the Decorator Pattern. Different decorators can be applied to add functionalities like buffering, encryption, or compression without modifying the core stream classes.
-
-## Code Example
-
-```python
-# Component: Coffee
-class Coffee:
-    def cost(self):
-        return 5
-
-# Decorator: Milk
-class MilkDecorator:
-    def __init__(self, coffee):
-        self._coffee = coffee
-
-    def cost(self):
-        return self._coffee.cost() + 2
-
-# Decorator: Sugar
-class SugarDecorator:
-    def __init__(self, coffee):
-        self._coffee = coffee
-
-    def cost(self):
-        return self._coffee.cost() + 1
-
-# Example usage
-simple_coffee = Coffee()
-milk_coffee = MilkDecorator(simple_coffee)
-sweet_coffee = SugarDecorator(milk_coffee)
-
-print(simple_coffee.cost())  # Output: 5
-print(milk_coffee.cost())    # Output: 7
-print(sweet_coffee.cost())   # Output: 8
+const fetchUser = async (id) => `user ${id}`;
+const safeFetchUser = withLog(withRetry(fetchUser));
 ```
 
-In this example, the Decorator Pattern allows the dynamic addition of features to a base object (Coffee) by wrapping it with decorator classes (MilkDecorator, SugarDecorator). The client can create different combinations of features by composing the base component with various decorators, resulting in a modular and customizable approach to object behavior.
+`safeFetchUser` is used exactly like `fetchUser`. In the demo, the first call always fails:
+
+<Demo {...decorator} />
+
+## Good for
+
+- Extras that have nothing to do with the main job: logging, timing, retries, caching, permission checks
+- Combining a few small extras in different ways, instead of one class for every combination
+
+## Watch out for
+
+- **The order.** Is the retry logged once or twice? Does the cache come before or after the permission check? One of those is a security bug.
+- **Too many layers.** Nobody enjoys a stack trace that's 40 wrappers deep.
+- **Retrying things that shouldn't be repeated,** such as taking payment.
+
+## Where you'll meet it
+
+`@decorators` in Python and TypeScript, middleware in web frameworks, streams in Java, and higher-order components in older React code.
+
+## With AI
+
+Wrapping is a safe way to have AI add something to code you don't want touched. Review two things: the order of the layers, and what happens when the inner function fails. Generated wrappers have a habit of swallowing errors, so everything looks fine, and nothing works.
+
+## Try it
+
+Find a function where the interesting two lines are buried in logging and error handling. Move the wrapping paper to a wrapper.

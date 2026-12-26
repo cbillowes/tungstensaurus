@@ -1,76 +1,73 @@
-# Visitor Pattern
+---
+description: Give a structure new abilities without changing its classes. Send two visitors through a document, then break them.
+cover: /img/patterns/visitor.webp
+---
 
-The Visitor Pattern is like having a guest who can perform different tasks in each room of your house without you changing anything about the rooms themselves. It allows you to define operations on elements of a complex structure without altering their classes. With this pattern, you can visit different parts of a structure with a visitor object and perform specific actions, promoting flexibility and maintainability.
+import Demo from '@site/src/components/Patterns/Demo';
+import { visitor } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Visitor
 
-The Visitor Pattern is a behavioral design pattern that lets you define a new operation without changing the classes of the elements on which it operates. It involves two main components: elements (representing the structure) and visitors (representing operations). The pattern decouples the structure from the operations, allowing new operations to be added easily. It involves creating an abstract visitor class with visit methods for each element type and concrete visitor classes providing specific implementations.
+Add **new jobs** to a set of objects, without changing the objects.
 
-## Considerations
+![A travelling vet examining a tortoise, while a goat waits its turn](/img/patterns/visitor.webp)
 
-Considerations for the Visitor Pattern include designing the element classes with accept methods to allow visitors to access them. It's essential to define a clear and stable hierarchy of element classes to support different visitor implementations. Developers need to consider the potential impact on extensibility and the addition of new elements or operations. Care should be taken to ensure that each element accepts the appropriate visitor type.
+## The idea
 
-## Benefits
+The vet comes to the farm and knows what to do for each animal: one thing for a tortoise, another for a goat. Next week a photographer comes, and does something entirely different with the same animals. The tortoise didn't have to learn anything. It only had to say, "I'm a tortoise."
 
-The Visitor Pattern promotes the separation of concerns by keeping operations in separate visitor classes. It allows the addition of new operations without modifying existing element classes, supporting extensibility. This pattern simplifies the implementation of operations that require traversing complex structures. It enhances the maintainability of code by centralizing related operations in visitor classes.
+## Example
 
-## Trade-offs
+```js
+const page = [
+  { type: 'heading', text: 'Teapots' },
+  { type: 'paragraph', text: 'They pour. Usually.' },
+  { type: 'image', alt: 'A teapot, pouring' },
+];
 
-While the Visitor Pattern provides flexibility, it may introduce more classes, potentially increasing the initial complexity. Developers need to carefully manage the relationship between elements and visitors, ensuring a proper hierarchy. Changes to the structure may require modifications to all visitor implementations, potentially impacting code maintenance. Striking a balance between flexibility and simplicity is crucial.
+const words = (text) => text.split(' ').length;
 
-## Practical Use-Case
+// Each visitor is one job, with an answer for every type
+const countWords = {
+  heading: (node) => words(node.text),
+  paragraph: (node) => words(node.text),
+  image: (node) => words(node.alt),
+};
 
-**Document Processing:**\
-In a document processing system, the Visitor Pattern can be applied to perform various operations on different document elements. For example, a visitor class could be created to count the number of words in a document, while another visitor calculates the document's overall readability score. This allows the system to support different operations without modifying the document element classes.
+const toHtml = {
+  heading: (node) => `<h1>${node.text}</h1>`,
+  paragraph: (node) => `<p>${node.text}</p>`,
+  image: (node) => `<img alt="${node.alt}">`,
+};
 
-## Code Example
+const visit = (nodes, visitor) => nodes.map((node) => visitor[node.type](node));
 
-```python
-# Element: Element
-class Element:
-    def accept(self, visitor):
-        pass
-
-# Concrete Element: ConcreteElementA
-class ConcreteElementA(Element):
-    def accept(self, visitor):
-        visitor.visit_element_a(self)
-
-# Concrete Element: ConcreteElementB
-class ConcreteElementB(Element):
-    def accept(self, visitor):
-        visitor.visit_element_b(self)
-
-# Visitor: Visitor
-class Visitor:
-    def visit_element_a(self, element_a):
-        pass
-
-    def visit_element_b(self, element_b):
-        pass
-
-# Concrete Visitor: WordCountVisitor
-class WordCountVisitor(Visitor):
-    def __init__(self):
-        self.word_count = 0
-
-    def visit_element_a(self, element_a):
-        # Count words in ConcreteElementA
-        self.word_count += len(element_a.get_text().split())
-
-    def visit_element_b(self, element_b):
-        # Count words in ConcreteElementB
-        self.word_count += len(element_b.get_text().split())
-
-# Client Code
-elements = [ConcreteElementA(), ConcreteElementB()]
-
-word_count_visitor = WordCountVisitor()
-
-for element in elements:
-    element.accept(word_count_visitor)
-
-print(f"Total word count: {word_count_visitor.word_count}")
+console.log(visit(page, countWords)); // [ 1, 3, 3 ]
 ```
 
-In this example, the Visitor Pattern is demonstrated with `Element` as the element, `ConcreteElementA` and `ConcreteElementB` as concrete elements, `Visitor` as the abstract visitor, and `WordCountVisitor` as a concrete visitor. The client code creates elements and applies a `WordCountVisitor` to count the words in each element. This allows for adding new operations (visitors) without modifying the element classes.
+In Java or C#, each class gets an `accept(visitor)` method that calls the right one. It's the same idea with more paperwork.
+
+<Demo {...visitor} />
+
+## Good for
+
+- Structures that hardly ever change, with jobs that keep coming
+- Documents, tax rules, and code itself. Compilers and linters work like this.
+
+## Watch out for
+
+- **New types.** Every visitor has to learn about the new animal. If your types change more often than your jobs, put the jobs in the types instead.
+- **Using it because it's clever.** It's the hardest of the 23 to explain, and somebody will have to explain it.
+- **Languages with something better.** Pattern matching, as in Rust, Kotlin, Python or modern Java, often does the same in fewer lines. Some of them even warn you when you forget a type.
+
+## Where you'll meet it
+
+ESLint rules and Babel plugins. If you've ever written a rule for `CallExpression`, you were the vet.
+
+## With AI
+
+You'll seldom need to write a visitor by hand now, but they're a great thing to ask for. "Write a codemod that renames `getUser` to `fetchUser` everywhere" gets you a visitor that walks through your code, which is far more reliable than having AI edit 200 files one at a time. You can review the visitor, run it, and run it again.
+
+## Try it
+
+Look inside an ESLint plugin that you use. Find a rule you understand. Now you've read a visitor.

@@ -1,68 +1,65 @@
-# Bridge Pattern
+---
+description: When two things vary, keep them apart so you add classes instead of multiplying them. Count them for yourself.
+cover: /img/patterns/bridge.webp
+---
 
-The Bridge Pattern is like having two sets of LEGO pieces—one for the structure and another for the color. It separates the abstraction (structure) from the implementation (color), allowing you to build various structures with different colors without changing the fundamental building blocks.
+import Demo from '@site/src/components/Patterns/Demo';
+import { bridge } from '@site/src/components/Patterns/structural';
 
-## Definition
+# Bridge
 
-The Bridge Pattern is a structural design pattern that separates the abstraction from its implementation so that both can evolve independently. It involves creating two independent class hierarchies—one for abstraction and another for implementation. This separation allows changes in one hierarchy to occur without affecting the other, promoting flexibility and avoiding a rigid coupling between abstraction and implementation.
+When something varies in **two directions**, split it in two and connect the halves.
 
-## Considerations
+![A friendly troll standing on a small stone bridge with open arms](/img/patterns/bridge.webp)
 
-Considerations for the Bridge Pattern include designing clear and stable interfaces for both abstraction and implementation. It's crucial to maintain a balance between abstraction and implementation hierarchies to prevent unnecessary complexities and ensure the ease of extending or modifying the system.
+## The idea
 
-## Benefits
+You have reminders and alarms. You send them by email, text or chat. With a class for each combination you get `EmailReminder`, `TextReminder`, `ChatReminder`, `EmailAlarm`... and then somebody asks for push notifications.
 
-The Bridge Pattern enhances flexibility by allowing the abstraction and implementation to vary independently. It simplifies the system structure by breaking it down into two hierarchies, making it easier to manage and understand. The pattern promotes code reusability since you can combine different abstractions with various implementations.
+Instead, keep a list of **kinds** and a list of **channels**, and let a kind hold on to a channel. That connection is the bridge.
 
-## Trade-offs
+## Example
 
-While the Bridge Pattern promotes flexibility, it may introduce additional complexity due to the separation of hierarchies. Designers must carefully consider the granularity of abstractions and implementations to avoid an excessive number of classes. Proper documentation and clear naming conventions are crucial to maintaining a comprehensible and maintainable codebase.
+```js
+// One side: how it's sent
+const email = { send: (text) => `email: ${text}` };
+const chat = { send: (text) => `chat: ${text}` };
 
-## Practical Use Case
+// The other side: what it is
+class Reminder {
+  constructor(channel) { this.channel = channel; }
+  notify(what) { return this.channel.send(`Don't forget: ${what}`); }
+}
 
-**Database Abstraction Layers:**\
-In database systems, the Bridge Pattern can be used to separate the abstraction (how data is accessed) from the implementation (specific database technology). This allows the same abstraction to work with different databases.
+class Alarm {
+  constructor(channel) { this.channel = channel; }
+  notify(what) { return this.channel.send(`${what.toUpperCase()}!!!`); }
+}
 
-## Code Example
-
-```python
-# Abstraction: Shape
-class Shape:
-    def __init__(self, color):
-        self.color = color
-
-    def draw(self):
-        pass
-
-# Implementor: Color
-class Color:
-    def paint(self):
-        pass
-
-# Concrete Implementors: RedColor, GreenColor
-class RedColor(Color):
-    def paint(self):
-        return "Red"
-
-class GreenColor(Color):
-    def paint(self):
-        return "Green"
-
-# Refined Abstractions: Circle, Square
-class Circle(Shape):
-    def draw(self):
-        return f"Drawing a {self.color.paint()} circle."
-
-class Square(Shape):
-    def draw(self):
-        return f"Drawing a {self.color.paint()} square."
-
-# Example usage
-red_circle = Circle(RedColor())
-green_square = Square(GreenColor())
-
-print(red_circle.draw())    # Output: Drawing a Red circle.
-print(green_square.draw())  # Output: Drawing a Green square.
+console.log(new Alarm(chat).notify('the oven')); // chat: THE OVEN!!!
 ```
 
-In this example, the Bridge Pattern separates the abstraction (Shape) from the implementation (Color). Different shapes can be created with various colors without modifying the core structure, demonstrating the flexibility provided by the Bridge Pattern.
+<Demo {...bridge} />
+
+## Good for
+
+- Class names made of two ideas, such as `PdfInvoice`, `HtmlInvoice` and `PdfReceipt`
+- Two parts that change at different speeds, or belong to different teams
+- Drivers: one way of talking to a database, and many databases
+
+## Watch out for
+
+- **Building it before there are two directions.** One kind and three channels is a [strategy](../behavioral-patterns/strategy.md), and it's simpler.
+- **Combinations that don't make sense.** An alarm by post, perhaps. Decide what happens.
+
+## Not to be confused with
+
+An [adapter](adapter.md) joins two things **after** they turn out not to fit. A bridge is planned, so that they always do.
+
+## With AI
+
+AI is happy to generate all 48 combinations, and it never gets bored, so you no longer have the early warning of being annoyed by typing. Watch for names that repeat in a pattern. If a request ends in "...and the same for all the others", stop and look for the two lists.
+
+## Try it
+
+Look for classes whose names share a beginning and an ending. Write down the two lists. Is the table full?

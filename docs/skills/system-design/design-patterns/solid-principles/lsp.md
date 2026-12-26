@@ -1,88 +1,70 @@
 ---
 title: Liskov Substitution
-sidebar_position: 3
+sidebar_position: 4
+description: A subclass has to keep its parent's promises. Send four birds across a river and see which ones let you down.
+cover: /img/patterns/lsp.webp
 ---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { liskov } from '@site/src/components/Patterns/principles';
 
 # Liskov Substitution Principle (LSP)
 
-> Objects of a superclass should be replaceable with objects of a subclass without affecting the correctness of the program.
+> You should be able to use a subclass anywhere its parent is expected, and nothing should break.
 
-If you have a class and you create a new class that inherits from it, you should be able to use objects of the new class wherever you use objects of the original class without causing unexpected issues.
+![A duck squinting suspiciously at a wind-up toy duck](/img/patterns/lsp.webp)
 
-## Guidelines
+## The idea
 
-- **Inheritance is Meaningful:**\
-  Use LSP when inheritance is meaningful and represents an "is-a" relationship between the base class and its subclasses.
+If it looks like a duck and quacks like a duck, but needs batteries, you have the wrong abstraction.
 
-- **Subclasses Enhance, Not Restrict:**\
-  Apply LSP when subclasses enhance the behavior of the base class, rather than restricting or altering it.
+Barbara Liskov described this in 1987. A class makes promises to the code that uses it. A subclass can do the job differently, but it has to **keep every promise its parent made**. The compiler checks the method names. It doesn't check the promises.
 
-- **Consistent Behavior:**\
-  Use LSP when you want consistent behavior across different subclasses, ensuring that clients can rely on a common interface.
+## Example
 
-- **Polymorphism is Desired:**\
-  Apply LSP when you want to leverage polymorphism, allowing different objects to be used interchangeably based on a shared interface.
+```js
+class Bird {
+  fly() { return 'the other side'; }
+}
 
-## Considerations
+class Sparrow extends Bird {}
 
-- **Behavior Preservation:**
-  Subclasses should preserve the behavior of the superclass, ensuring that clients relying on the superclass's interface won't be surprised by unexpected changes.
+class Penguin extends Bird {
+  fly() { throw new Error('I swim'); } // a penguin is a bird, but not a Bird
+}
 
-- **Avoiding Violations:**
-  Be cautious about violating the LSP, which could lead to incorrect program behavior. Be especially mindful of overriding methods in subclasses.
-
-- **Design with Care:**
-  Design class hierarchies with care, considering whether inheritance truly represents an "is-a" relationship and whether subclasses adhere to the behavior of the superclass.
-
-## Benefits
-
-- **Interchangeability:**
-  LSP ensures that objects of different classes can be used interchangeably, promoting flexibility in the design.
-
-- **Ease of Maintenance:**
-  By adhering to LSP, the behavior of the program is more predictable, making it easier to maintain and extend the code.
-
-- **Polymorphism and Extensibility:**
-  LSP supports polymorphism, allowing for the creation of new subclasses that can be easily integrated into existing code without unexpected side effects.
-
-## Trade-offs
-
-- **Design Complexity:**
-  Implementing LSP may introduce design complexities, especially when dealing with complex class hierarchies. Striking the right balance is essential.
-
-- **Overhead of Polymorphism:**
-  In some scenarios, the overhead of polymorphism introduced by LSP may impact performance. Evaluate whether the benefits of polymorphism outweigh the performance considerations.
-
-- **Understanding Inheritance:**
-  Developers need a solid understanding of inheritance and the specific requirements of LSP to effectively apply the principle. This could be a potential trade-off in terms of learning curve and development time.
-
-## Code Example
-
-```python
-# Base class adhering to LSP
-class Bird:
-    def fly(self):
-        print("Flying")
-
-# Subclass enhancing behavior
-class Penguin(Bird):
-    def swim(self):
-        print("Swimming")
-
-# Subclass adhering to LSP
-class Sparrow(Bird):
-    pass  # Sparrow inherits the fly method from the Bird class
-
-# Function using LSP-compliant objects
-def make_bird_fly(bird):
-    bird.fly()
-
-# Usage of LSP
-penguin = Penguin()
-sparrow = Sparrow()
-
-make_bird_fly(penguin)  # Works as expected
-make_bird_fly(sparrow)  # Works as expected
+const crossRiver = (bird) => bird.fly();
 ```
 
-In this example, both `Penguin` and `Sparrow` are subclasses of `Bird`, and they can be used interchangeably where a `Bird` is expected, adhering to the Liskov Substitution Principle.
+<Demo {...liskov} />
+
+In real life a penguin is a bird. In code, what matters is what callers rely on, and here they rely on getting across. So promise that instead:
+
+```js
+class Sparrow { cross() { return 'flew over'; } }
+class Penguin { cross() { return 'swam across'; } }
+
+const crossRiver = (animal) => animal.cross();
+
+console.log(crossRiver(new Penguin())); // 'swam across'
+```
+
+## How promises get broken
+
+- **Refusing:** the method throws "not supported".
+- **Demanding more:** the parent took any number, and the child only takes positive ones.
+- **Delivering less:** the parent always returned a list, and the child sometimes returns `null`.
+- **Surprising side effects:** the parent only read the data, and the child also changes it.
+
+## Watch out for
+
+- **`if (bird instanceof Penguin)`** in the calling code. That's somebody working around a broken promise.
+- **Inheriting to borrow code.** If you only want two of its methods, keep one as a part instead of becoming it.
+
+## With AI
+
+Ask AI to make a class fit an interface and it will, even when it can't. The method that doesn't make sense gets an empty body, or returns `null`, and everything compiles. Search generated code for "not implemented" and for suspiciously short methods. One good trick is to write a single set of tests for the parent's promises, then run it against every subclass.
+
+## Try it
+
+Search your codebase for `not supported` or `NotImplemented`. Behind each one is a duck with batteries.

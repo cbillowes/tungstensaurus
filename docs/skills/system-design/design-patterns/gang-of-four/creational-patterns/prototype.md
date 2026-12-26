@@ -1,57 +1,62 @@
+---
+description: Make a new object by copying one you already have. Then find out why the original changed too.
+cover: /img/patterns/prototype.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { prototype } from '@site/src/components/Patterns/creational';
+
 # Prototype
 
-The Prototype Pattern is like making photocopies of something, where you create a copy of an existing object to save time and effort.
-It allows you to create new objects by duplicating existing ones, avoiding the need to start from scratch each time.
-It's like using a template to quickly make many identical items.
+Make a new object by **copying one that already exists**, instead of starting from nothing.
 
-## Definition
+![A sheep in a lab coat, with two identical lambs](/img/patterns/prototype.webp)
 
-Enables the creation of objects by copying an existing object, known as the prototype.
-It involves creating new objects by duplicating the state of an existing object, providing a convenient way to
-produce multiple instances with similar characteristics.
+## The idea
 
-## Considerations
+Sometimes the easiest way to describe what you want is "like that one, but blue". Setting it up from scratch might be slow or fiddly, and the finished example is right there.
 
-Ensure that the prototype object is in a consistent state, and be cautious about sharing mutable objects
-between instances to prevent unintended side effects.
+## Example
 
-## Benefits
+```js
+const invoice = {
+  lines: [{ item: 'teapot', price: 20 }],
+  address: { city: 'Oslo' },
+};
 
-Facilitates the creation of new objects without specifying their exact classes, simplifying the process of generating copies.
-Efficiently handles the creation of similar objects, reducing the need for repetitive initialization code.
+const copy = structuredClone(invoice);
+copy.address.city = 'Rome';
 
-## Tradeoffs
-
-Requires careful management of object state to prevent unintended side effects.
-Depending on the programming language or framework, cloning mechanisms might not always be straightforward or efficient.
-
-## Practical Use Case
-
-**Object Cloning:**\
-In scenarios where creating an object is resource-intensive, such as database connections or large configuration setups, the Prototype Pattern can be employed for object cloning. Instead of creating new instances from scratch, existing objects are cloned to save time and resources.
-
-## Code Example
-
-```python
-import copy
-
-class Prototype:
-    def clone(self):
-        pass
-
-class ConcretePrototype(Prototype):
-    def __init__(self, data):
-        self.data = data
-
-    def clone(self):
-        return copy.deepcopy(self)
-
-# Example usage
-original_object = ConcretePrototype("Initial data")
-copied_object = original_object.clone()
-
-print(f"Original object data: {original_object.data}")
-print(f"Copied object data: {copied_object.data}")
+console.log(invoice.address.city); // Oslo
 ```
 
-In this example, `ConcretePrototype` is a prototype class with a `clone` method that creates a deep copy of the object. You can then use this prototype to efficiently create new instances with the same initial data.
+The hard part is in one word: *copy*. How deep does it go?
+
+<Demo {...prototype} />
+
+- A **shallow copy** copies the outside. Anything nested is still shared.
+- A **deep copy** copies everything, all the way down.
+
+## Good for
+
+- "Duplicate this" buttons, and templates that people fill in
+- Objects that are expensive to set up, such as a level in a game
+- Changing something without touching the original, as you do in React
+
+## Watch out for
+
+- **Shallow copies that look deep.** This is one of the most common bugs in JavaScript. You may have shipped it this week.
+- **Things that shouldn't be copied:** open connections, files, and above all IDs. Two invoices with the same number is a different kind of problem.
+- **Copying huge objects in a loop.** Deep copies take time.
+
+## JavaScript has its own meaning
+
+In JavaScript, a prototype is an object that others look things up in. It's related, but nothing gets copied: they share it. If somebody says "prototype" in an interview, ask which one. It makes you look good, too.
+
+## With AI
+
+AI spreads objects with `...` all the time, including nested ones, and it looks right in review. When you see a spread followed by a change two levels down, stop and check. Better still, ask for a test which proves that the original stays the same.
+
+## Try it
+
+Find a `{ ...something }` in your code. Is anything inside it nested? Who else is holding on to that?

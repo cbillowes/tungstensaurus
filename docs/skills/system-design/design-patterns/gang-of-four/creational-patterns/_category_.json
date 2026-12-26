@@ -1,7 +1,9 @@
 {
-  "label": "Creational Patterns",
+  "label": "Creational patterns",
   "position": 2,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/creational-patterns",
+    "description": "How things get made."
   }
 }

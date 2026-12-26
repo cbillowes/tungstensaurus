@@ -1,2 +1,4 @@
 # These pages are now listed on the System design page.
 /docs/category/fundamentals /docs/category/system-design/ 301
+# Visitor was listed under two families.
+/docs/skills/system-design/design-patterns/gang-of-four/structural-patterns/visitor /docs/skills/system-design/design-patterns/gang-of-four/behavioral-patterns/visitor/ 301

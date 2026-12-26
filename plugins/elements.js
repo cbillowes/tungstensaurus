@@ -12,7 +12,13 @@ const WORDS_PER_MINUTE = 220;
 const GROUPS = [
   { id: 'quest', label: 'Quest', prefixes: ['quest'] },
   { id: 'paradigms', label: 'Paradigms', prefixes: ['skills/paradigms'] },
-  { id: 'principles', label: 'Principles', prefixes: ['skills/system-design/design-patterns/solid-principles'] },
+  {
+    id: 'principles',
+    label: 'Principles',
+    // The introduction covers both principles and patterns, so it opens the first of the two.
+    only: 'skills/system-design/design-patterns',
+    prefixes: ['skills/system-design/design-patterns/solid-principles'],
+  },
   { id: 'patterns', label: 'Design patterns', prefixes: ['skills/system-design/design-patterns'] },
   { id: 'system', label: 'System design', prefixes: ['skills/system-design'] },
   { id: 'fundamentals', label: 'Algorithms & data', prefixes: ['skills/fundamentals'] },
@@ -31,8 +37,12 @@ const TABLE_ORDER = [
   'senior', 'architecture', 'evolving', 'leadership',
 ];
 
+/** Folders that don't follow the alphabet. Matches the positions in the sidebar. */
+const FOLDER_ORDER = ['creational-patterns', 'structural-patterns', 'behavioral-patterns'];
+const folderOrder = (dir) => FOLDER_ORDER.indexOf(path.posix.basename(dir));
+
 const groupOf = (dir) =>
-  GROUPS.find((g) => g.prefixes.some((p) => dir === p || dir.startsWith(`${p}/`))) ?? GROUPS.find((g) => g.id === 'concepts');
+  GROUPS.find((g) => dir === g.only || g.prefixes.some((p) => dir === p || dir.startsWith(`${p}/`))) ?? GROUPS.find((g) => g.id === 'concepts');
 
 const sentence = (slug) => {
   const text = slug.replace(/-/g, ' ');
@@ -90,6 +100,7 @@ export default function elementsPlugin(context) {
       entries.sort(
         (a, b) =>
           TABLE_ORDER.indexOf(a.group) - TABLE_ORDER.indexOf(b.group) ||
+          folderOrder(a.dir) - folderOrder(b.dir) ||
           a.dir.localeCompare(b.dir) ||
           a.position - b.position ||
           a.name.localeCompare(b.name),

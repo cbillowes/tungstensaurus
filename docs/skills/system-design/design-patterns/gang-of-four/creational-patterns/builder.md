@@ -1,75 +1,71 @@
+---
+description: Put something complicated together step by step, and check it once at the end. Includes a sandwich.
+cover: /img/patterns/builder.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { builder } from '@site/src/components/Patterns/creational';
+
 # Builder
 
-The Builder pattern is like customizing your dream sandwich at a deli.
-You choose each ingredient step by step, building a personalized sandwich without worrying about all the details upfront.
-It gives you the freedom to create different sandwiches without having a fixed menu, making it like a DIY sandwich assembly line.
+Put a complicated object together **step by step**, and only hand it over when it's finished.
 
-## Definition
+![A boy placing the last slice of bread on an absurdly tall sandwich](/img/patterns/builder.webp)
 
-Separates the construction of a complex object from its representation, allowing the same construction process to create different representations.
-It involves a director class that orchestrates the construction through a builder interface, which defines the construction steps.
-The Builder Pattern enables the construction of complex objects step by step, keeping the construction process separate from the actual
-representation, and allowing the same construction process to produce different representations of the object.
+## The idea
 
-## Considerations
+At a deli you don't shout all eleven ingredients in a fixed order, with "nothing" for the ones you don't want. You say what you'd like, one thing at a time, and get a sandwich at the end.
 
-Ensure the building steps are clear and easy to follow, making the customization process straightforward for users.
+## Example
 
-## Benefits
+```js
+class SandwichBuilder {
+  #bread = null;
+  #fillings = [];
 
-It provides flexibility, allowing users to create various combinations without the need for a predefined set of options, much like choosing ingredients for a sandwich.
+  bread(type) {
+    this.#bread = type;
+    return this; // so that calls can be chained
+  }
 
-## Tradeoffs
+  add(filling) {
+    this.#fillings.push(filling);
+    return this;
+  }
 
-While offering flexibility, it might feel more involved for simpler objects, and the process of specifying each detail can add complexity.
+  build() {
+    if (!this.#bread) throw new Error('A sandwich needs bread');
+    return { bread: this.#bread, fillings: [...this.#fillings] };
+  }
+}
 
-## Practical Use Case
-
-**Document Builders:**\
-When constructing complex documents with various elements (headings, paragraphs, images), a document builder can use the Builder Pattern. Clients can specify the content and structure of the document step by step, allowing for the creation of different types of documents.
-
-## Code Example
-
-```python
-class SandwichBuilder:
-    def __init__(self):
-        self.sandwich = Sandwich()
-
-    def add_bread(self, bread):
-        self.sandwich.set_bread(bread)
-
-    def add_protein(self, protein):
-        self.sandwich.set_protein(protein)
-
-    def add_vegetables(self, vegetables):
-        self.sandwich.set_vegetables(vegetables)
-
-    def get_sandwich(self):
-        return self.sandwich
-
-class Sandwich:
-    def __init__(self):
-        self.bread = None
-        self.protein = None
-        self.vegetables = None
-
-    def set_bread(self, bread):
-        self.bread = bread
-
-    def set_protein(self, protein):
-        self.protein = protein
-
-    def set_vegetables(self, vegetables):
-        self.vegetables = vegetables
-
-# Example usage
-builder = SandwichBuilder()
-builder.add_bread("Whole Grain")
-builder.add_protein("Turkey")
-builder.add_vegetables(["Lettuce", "Tomato", "Onion"])
-
-sandwich = builder.get_sandwich()
-print(f"My sandwich: {sandwich.bread}, {sandwich.protein}, {sandwich.vegetables}")
+const lunch = new SandwichBuilder().bread('rye').add('cheese').build();
+console.log(lunch); // { bread: 'rye', fillings: [ 'cheese' ] }
 ```
 
-In this example, the `SandwichBuilder` helps construct a sandwich with different components, providing a flexible way to customize sandwiches.
+<Demo {...builder} />
+
+## Good for
+
+- Objects with many optional parts
+- Rules that involve several parts at once, checked in one place
+- Things you put together bit by bit: database queries, HTTP requests, documents
+- Test data. `anOrder().paid().build()` reads better than thirty lines of JSON.
+
+## Watch out for
+
+- **Languages with named arguments.** `makeSandwich({ bread: 'rye', cheese: true })` often does the job with no builder at all.
+- **Reusing a builder.** Leftovers from the last sandwich may still be in there.
+- **Builders for small things.** Two fields don't need a construction crew.
+
+## Where you'll meet it
+
+Query builders such as Knex, `StringBuilder` in Java and C#, and most test data libraries.
+
+## With AI
+
+Test data builders are a good thing to have AI write, and then a good thing for AI to use. Generated tests get much shorter when `anOrder().paid()` exists, and you can see at a glance what each test is about. Mention the builder in your instructions, or you'll get the thirty lines of JSON.
+
+## Try it
+
+Find the longest constructor call in your tests. How would you like to be able to write it?

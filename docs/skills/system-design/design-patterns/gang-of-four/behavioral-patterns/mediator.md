@@ -1,68 +1,71 @@
-# Mediator Pattern
+---
+description: Let everybody talk to one coordinator instead of to each other. You're the control tower, and three planes want to land.
+cover: /img/patterns/mediator.webp
+---
 
-The Mediator Pattern is like having a central coordinator at a party who helps guests communicate without directly talking to each other. It provides a way for objects to interact through a mediator, making complex systems more organized. Instead of every object communicating with every other object, they go through the mediator, simplifying the communication flow.
+import Demo from '@site/src/components/Patterns/Demo';
+import { mediator } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Mediator
 
-The Mediator Pattern is a behavioral design pattern that defines an object (the mediator) that centralizes communication between a group of objects (colleagues). It promotes loose coupling by allowing objects to communicate without knowing each other's details. The mediator facilitates interactions, ensuring that changes in one object do not directly affect others, promoting a more maintainable and modular design.
+When lots of objects need to coordinate, let them all **talk to one coordinator** instead of to each other.
 
-## Considerations
+![A ground marshaller with glowing wands and three small planes looking up at her](/img/patterns/mediator.webp)
 
-Considerations for the Mediator Pattern include designing a clear protocol for communication between colleagues and ensuring that the mediator does not become a monolithic controller. It's essential to strike a balance between the centralization of communication and maintaining the autonomy of individual objects. Developers should be cautious not to over-complicate the mediator, as too much responsibility in one place can lead to a single point of failure.
+## The idea
 
-## Benefits
+Planes don't call each other to agree on who lands first. They all call the tower. Five planes that talk to each other need ten connections, and twenty need 190. With a tower, twenty planes need twenty, and only one place knows the rules.
 
-The Mediator Pattern reduces the dependencies between objects by centralizing communication through the mediator, making the system more modular. It simplifies the maintenance of code by decoupling the interacting components, allowing changes in one part of the system without affecting others. This pattern enhances the flexibility of the system, as new objects can easily be added without altering existing code.
+## Example
 
-## Trade-offs
+```js
+class Tower {
+  #runway = null;
+  #waiting = [];
 
-While the Mediator Pattern promotes loose coupling, it may introduce complexity in managing the mediator and coordinating communication. Overuse of the mediator can lead to a highly interconnected system, diminishing the benefits of loose coupling. Developers need to carefully design the mediator and ensure that its responsibilities align with the goals of the system.
+  askToLand(plane) {
+    if (this.#runway) {
+      this.#waiting.push(plane);
+      return `${plane}, please wait`;
+    }
+    this.#runway = plane;
+    return `${plane}, go ahead`;
+  }
 
-## Practical Use-Case
+  runwayClear() {
+    this.#runway = this.#waiting.shift() ?? null;
+    return this.#runway ? `${this.#runway}, go ahead` : 'Quiet, isn’t it?';
+  }
+}
 
-**Air Traffic Control System:**\
-In an air traffic control system, the Mediator Pattern can be applied to manage communication between various elements such as aircraft, ground control, and weather monitoring. The mediator (air traffic controller) centralizes communication, ensuring that changes in one area, like a change in flight path, are coordinated with other relevant entities.
-
-## Code Example
-
-```python
-from abc import ABC, abstractmethod
-
-# Mediator: Mediator
-class Mediator(ABC):
-    @abstractmethod
-    def notify(self, colleague, event):
-        pass
-
-# Colleague: Colleague
-class Colleague:
-    def __init__(self, mediator):
-        self.mediator = mediator
-
-# Concrete Mediator: ConcreteMediator
-class ConcreteMediator(Mediator):
-    def __init__(self):
-        self.colleague1 = Colleague(self)
-        self.colleague2 = Colleague(self)
-
-    def notify(self, colleague, event):
-        if colleague == self.colleague1:
-            print(f"Colleague1 receives event: {event}")
-        elif colleague == self.colleague2:
-            print(f"Colleague2 receives event: {event}")
-
-# Concrete Colleague: ConcreteColleague
-class ConcreteColleague(Colleague):
-    def send_event(self, event):
-        self.mediator.notify(self, event)
-
-# Client Code
-mediator = ConcreteMediator()
-colleague1 = ConcreteColleague(mediator)
-colleague2 = ConcreteColleague(mediator)
-
-colleague1.send_event("Aircraft approaching")
-colleague2.send_event("Weather alert")
+const tower = new Tower();
+console.log(tower.askToLand('Red')); // Red, go ahead
+console.log(tower.askToLand('Blue')); // Blue, please wait
+console.log(tower.runwayClear()); // Blue, go ahead
 ```
 
-In this example, the Mediator Pattern is demonstrated with `Mediator` as the abstract mediator, `ConcreteMediator` as the concrete mediator, `Colleague` as the abstract colleague, and `ConcreteColleague` as the concrete colleague. The client code uses the mediator to coordinate communication between colleagues, allowing them to interact without directly knowing each other.
+<Demo {...mediator} />
+
+## Good for
+
+- Forms where one field affects three others
+- Chat rooms, games and anything with turns
+- Processes that involve several services, where somebody has to keep an overview
+
+## Watch out for
+
+- **The coordinator that knows too much.** All the complexity you removed went somewhere, and it's here now. If it gets big, split it by topic.
+- **One place that can fail.** If the tower goes quiet, so does the airport.
+- **Two objects that only talk to each other.** Let them. They're getting along fine.
+
+## Not to be confused with
+
+An [observer](observer.md) announces something and moves on. A mediator listens, decides and tells others what to do.
+
+## With AI
+
+If you have several AI agents working together, one of them (or, better, some ordinary code) usually acts as the tower: it hands out work, collects results and decides what's next. Agents that all chat with each other freely are entertaining, slow, and surprisingly good at agreeing on something wrong.
+
+## Try it
+
+Draw one of your more complicated screens, with an arrow whenever one part changes another. If it looks like a plate of spaghetti, put a tower in the middle.

@@ -1,79 +1,54 @@
+---
+description: One object, shared by everybody. Handy, famous and a common reason for tests that fail on Thursdays. See it happen.
+cover: /img/patterns/singleton.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { singleton } from '@site/src/components/Patterns/creational';
+
 # Singleton
 
-The Factory Pattern is like ordering a customizable pizza from your favorite pizza place,
-where you get to pick the toppings without worrying about how the pizza is actually made.
-It simplifies the process of creating different types of objects by providing a central way to order them,
-much like placing an order at a restaurant.
+Make sure there's **only one** of something, and let everybody reach it.
 
-## Definition
+![A smug ginger cat with a crown and a cape, on a throne](/img/patterns/singleton.webp)
 
-The Factory Pattern is a design pattern that provides an interface for creating objects but
-lets subclasses alter the type of objects that will be created.
-It involves defining an interface (usually in an abstract class) with a method that creates objects,
-and the specific classes (subclasses) implement this method to produce objects with varying behaviors.
-This pattern promotes loose coupling between client code and the actual classes being
-instantiated, allowing flexibility in object creation.
+## The idea
 
-## Considerations
+It makes two promises: there's exactly one, and you can get to it from anywhere. The first is often useful. The second is where the trouble starts, because "from anywhere" is a polite way to say **global variable**.
 
-Ensure the factory method or interface is appropriately designed to handle various object creation scenarios,
-making it versatile for different use cases.
+## Example
 
-## Benefits
+In JavaScript, a module is only loaded once, so this is all it takes:
 
-The Factory Pattern simplifies object creation by centralizing the process and allowing flexibility in choosing object types.
-It promotes a clean separation between client code and object creation, making the code more maintainable.
-The pattern is particularly useful when you need to delegate the responsibility of object instantiation to subclasses.
-
-## Tradeoffs
-
-While providing flexibility, the Factory Pattern may introduce additional classes, leading to a more extensive class hierarchy.
-This could potentially complicate the overall system design.
-Additionally, modifying or extending the factory hierarchy might require changes in the client code.
-
-## Practical Use Case
-
-**Logger Instance:**\
-In a logging system, using the Singleton Pattern ensures that there is only one instance of the logger throughout the application. This centralizes logging functionality and provides a single point of control for managing log entries.
-
-## Code Example
-
-```python
-from abc import ABC, abstractmethod
-
-# Factory interface
-class AnimalFactory(ABC):
-    @abstractmethod
-    def create_animal(self):
-        pass
-
-# Concrete factories
-class DogFactory(AnimalFactory):
-    def create_animal(self):
-        return Dog()
-
-class CatFactory(AnimalFactory):
-    def create_animal(self):
-        return Cat()
-
-# Products
-class Dog:
-    def speak(self):
-        return "Woof!"
-
-class Cat:
-    def speak(self):
-        return "Meow!"
-
-# Example usage
-dog_factory = DogFactory()
-cat_factory = CatFactory()
-
-dog = dog_factory.create_animal()
-cat = cat_factory.create_animal()
-
-print(dog.speak())  # Output: Woof!
-print(cat.speak())  # Output: Meow!
+```js
+// settings.js
+export const settings = { currency: 'EUR' };
 ```
 
-In this example, the `AnimalFactory` is the factory interface, and `DogFactory` and `CatFactory` are concrete factories. The client code can create different animals using these factories without knowing the specifics of the `Dog` or `Cat` classes.
+Everyone who imports it gets the same object. Other languages need more ceremony, usually a private constructor and a `getInstance()` method.
+
+<Demo {...singleton} />
+
+## Good for
+
+- Things with no state to argue about, such as a logger
+- Things that really are expensive or limited, such as a pool of database connections
+
+## Watch out for
+
+- **Hidden dependencies.** A function that quietly uses a singleton looks as if it needs nothing.
+- **Tests that affect each other.** They pass alone and fail together, or only when the wind is from the east.
+- **"Only one" that isn't.** Run your app on three servers and you have three. If there must truly be one of something, that's a job for a database.
+- **Creating it twice.** If two threads ask for the first time at the same moment, each may get its own. Languages with threads need extra care here.
+
+## What to do instead
+
+Make one when the app starts, and pass it to whoever needs it. You still have one. You can also see who uses it, and a test can bring its own. That's [dependency inversion](../../solid-principles/dip.md).
+
+## With AI
+
+AI reaches for a shared object because it makes the code in front of it short. It can't see the test that will fail next month. If you keep global state out of your codebase, write that down in its instructions, because it's a hard habit to spot one small pull request at a time.
+
+## Try it
+
+Run your tests in a random order. Most test runners have a setting for it. If something breaks, somebody left the lights on.

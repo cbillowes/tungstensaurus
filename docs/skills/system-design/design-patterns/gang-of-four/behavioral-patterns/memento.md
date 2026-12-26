@@ -1,78 +1,68 @@
-# Memento Pattern
+---
+description: Take a snapshot so you can go back later, without anybody looking inside. Write a risky letter and restore it.
+cover: /img/patterns/memento.webp
+---
 
-The Memento Pattern is like taking a snapshot of a document while you're editing it so that you can revert to that state later if needed. It allows objects to capture their internal state and store it externally, preserving a moment in time. It's like having a "save" option for your objects, enabling you to undo changes or restore them to a previous state.
+import Demo from '@site/src/components/Patterns/Demo';
+import { memento } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Memento
 
-The Memento Pattern is a behavioral design pattern that allows an object's internal state to be captured and externalized without exposing its structure. It involves three main components: the originator (object whose state needs to be saved), the memento (object that stores the state of the originator), and the caretaker (object that keeps track of and manages mementos). This pattern provides the ability to undo and redo operations, as well as maintain a history of states.
+Take a **snapshot** of an object, so that you can put it back later.
 
-## Considerations
+![A photographer smiling at a freshly printed photo of a sunset](/img/patterns/memento.webp)
 
-Considerations for the Memento Pattern include designing mementos to be immutable to ensure the preservation of state. Care should be taken to manage the storage of mementos, especially in scenarios with limited memory. Developers need to define a clear interface for originators and mementos, promoting consistency in state management. It's important to decide how often to create mementos, balancing the need for history with the potential impact on memory.
+## The idea
 
-## Benefits
+You save your game before the big fight. You don't know what's in the save file, and you don't need to. You only need it to work when it all goes wrong in about forty seconds.
 
-The Memento Pattern provides a convenient way to capture and restore an object's state, enabling undo and redo functionalities. It promotes encapsulation by keeping the internal state of an object private. This pattern supports the ability to maintain a history of states, facilitating the implementation of features like versioning or rollback.
+There are two roles. The object makes its own snapshots and knows how to restore them. Somebody else keeps them, **without looking inside**.
 
-## Trade-offs
+## Example
 
-While the Memento Pattern offers flexibility in managing object state, it may increase memory usage, especially if many mementos need to be stored. Developers need to carefully manage the creation and storage of mementos to avoid unnecessary memory overhead. Additionally, creating mementos for large objects might impact performance, requiring a balance between memory usage and system responsiveness.
+```js
+class Editor {
+  #text = '';
 
-## Practical Use-Case
+  type(words) { this.#text += words; }
+  save() { return Object.freeze({ text: this.#text }); }
+  restore(snapshot) { this.#text = snapshot.text; }
+  get text() { return this.#text; }
+}
 
-**Text Editors with Undo/Redo Functionality:**\
-In a text editor application, the Memento Pattern can be applied to implement undo and redo functionalities. Each time a user makes changes, a memento is created to store the document's state. If the user decides to undo or redo, the application can restore the document to a previous state using the stored mementos.
+const editor = new Editor();
+editor.type('Dear boss, ');
+const snapshot = editor.save();
 
-## Code Example
+editor.type('I quit');
+editor.restore(snapshot);
 
-```python
-# Memento: Memento
-class Memento:
-    def __init__(self, state):
-        self.state = state
-
-# Originator: Originator
-class Originator:
-    def __init__(self):
-        self.state = ""
-
-    def set_state(self, state):
-        self.state = state
-
-    def create_memento(self):
-        return Memento(self.state)
-
-    def restore_state(self, memento):
-        self.state = memento.state
-
-# Caretaker: Caretaker
-class Caretaker:
-    def __init__(self):
-        self.mementos = []
-
-    def add_memento(self, memento):
-        self.mementos.append(memento)
-
-    def get_memento(self, index):
-        return self.mementos[index]
-
-# Client Code
-originator = Originator()
-caretaker = Caretaker()
-
-originator.set_state("State 1")
-caretaker.add_memento(originator.create_memento())
-
-originator.set_state("State 2")
-caretaker.add_memento(originator.create_memento())
-
-originator.set_state("State 3")
-
-# Restoring to previous state
-memento = caretaker.get_memento(1)
-originator.restore_state(memento)
-
-print(originator.state)  # Output: State 2 (restored from memento)
+console.log(editor.text); // Dear boss,
 ```
 
-In this example, the Memento Pattern is demonstrated with `Memento` as the memento, `Originator` as the originator, and `Caretaker` as the caretaker. The client code uses the originator to set and change states, create mementos, and the caretaker to manage and retrieve mementos. The application can then restore the state of the originator to a previous point using stored mementos.
+<Demo {...memento} />
+
+## Good for
+
+- Undo, when reversing each step would be difficult
+- Drafts and autosave
+- Trying something risky, and going back if it fails
+
+## Watch out for
+
+- **Size.** A full copy after every key press adds up. Save less often, or store only the differences.
+- **Snapshots that aren't.** If the copy shares nested data with the original, it changes along with it. See [prototype](../creational-patterns/prototype.md) for the trap.
+- **Old snapshots, new code.** A save from last year may not fit today's version. Store a version number with it.
+- **The world outside.** Restoring the editor doesn't bring back the email you sent.
+
+## Where you'll meet it
+
+Save files, database transactions that roll back, and Git, which is a very large album of snapshots with a very difficult photographer.
+
+## With AI
+
+Take a snapshot before you let an agent loose on your code. Commit first, then ask. Going back to a clean state takes a second, and it's often quicker than getting the agent to repair its own repair. The same goes for data: no backup, no bulk update.
+
+## Try it
+
+What's the scariest button in your product? What would you have to save, just before the click, to make it boring?

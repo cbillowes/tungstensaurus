@@ -1,69 +1,59 @@
-# Interpreter Pattern
+---
+description: Build a tiny language out of small pieces that each know their own meaning. Decide who gets free delivery.
+cover: /img/patterns/interpreter.webp
+---
 
-The Interpreter Pattern is like having a language translator that helps you understand a language you're not familiar with. It allows you to define a grammar for interpreting expressions and provides a way to evaluate these expressions. It's a way of building a language interpreter for specific tasks, making it easier to work with complex rules or conditions.
+import Demo from '@site/src/components/Patterns/Demo';
+import { interpreter } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Interpreter
 
-The Interpreter Pattern is a behavioral design pattern that defines a grammar for interpreting language expressions and provides an interpreter to evaluate these expressions. It involves representing grammar rules as classes, where each class interprets a specific part of the language. Clients create an abstract syntax tree using these interpreters to interpret expressions and achieve certain behaviors.
+Give a **small language** its meaning, by letting each piece of a sentence know how to work itself out.
 
-## Considerations
+![An archaeologist studying a stone tablet carved with a bird, a sun and a fish](/img/patterns/interpreter.webp)
 
-Considerations for the Interpreter Pattern include designing clear and modular grammar rules, ensuring that the interpreters effectively interpret expressions, and managing the complexity introduced by multiple interpreters. It's crucial to balance the granularity of the interpreter classes to maintain a flexible and extensible system. Developers need to carefully define the language being interpreted and consider how changes to the language's grammar will impact the interpreters.
+## The idea
 
-## Benefits
+Marketing wants free delivery for "orders over €100 by members". Next week it's "over €100, or members, but not in December". You could release a new version every time. Or you could write the few small pieces such rules are made of (*over*, *and*, *or*, *not*) and let the rules be data.
 
-The Interpreter Pattern allows the definition of custom languages for specific tasks, making it suitable for domain-specific languages. It simplifies complex rule evaluation by representing them as interpreters, promoting ease of understanding. This pattern supports the addition of new language constructs without modifying existing code, enhancing the extensibility of the system.
+## Example
 
-## Trade-offs
+```js
+const over = (amount) => (order) => order.total > amount;
+const member = (order) => order.member;
+const and = (a, b) => (order) => a(order) && b(order);
+const not = (a) => (order) => !a(order);
 
-While the Interpreter Pattern provides flexibility for defining languages, it may introduce a large number of interpreter classes, potentially leading to increased complexity. The design of interpreters needs to be well-thought-out to avoid creating an intricate hierarchy. Developers should carefully balance the benefits of language flexibility with the potential drawbacks of managing a diverse set of interpreters.
+const freeDelivery = and(over(100), member);
 
-## Practical Use-Case
-
-**SQL Query Parsing:**\
-In database systems, the Interpreter Pattern can be applied to parse and evaluate SQL queries. Each component of the query, such as SELECT, FROM, and WHERE clauses, can be represented by individual interpreters. Combining these interpreters allows the system to evaluate and execute complex SQL queries.
-
-## Code Example
-
-```python
-from abc import ABC, abstractmethod
-
-# Abstract Expression: Expression
-class Expression(ABC):
-    @abstractmethod
-    def interpret(self, context):
-        pass
-
-# Terminal Expression: Number
-class Number(Expression):
-    def __init__(self, value):
-        self.value = value
-
-    def interpret(self, context):
-        return self.value
-
-# Non-terminal Expression: Add
-class Add(Expression):
-    def __init__(self, left, right):
-        self.left = left
-        self.right = right
-
-    def interpret(self, context):
-        return self.left.interpret(context) + self.right.interpret(context)
-
-# Context
-class Context:
-    def __init__(self):
-        self.variables = {}
-
-# Client Code
-context = Context()
-context.variables['x'] = Number(5)
-context.variables['y'] = Number(10)
-
-expression = Add(Number(2), Number(3))
-result = expression.interpret(context)
-print(result)  # Output: 5 (2 + 3)
+console.log(freeDelivery({ total: 120, member: true })); // true
+console.log(freeDelivery({ total: 120, member: false })); // false
 ```
 
-In this example, the Interpreter Pattern is demonstrated with `Expression` as the abstract expression, `Number` as a terminal expression, and `Add` as a non-terminal expression. The client code creates a context with variable values, and an expression (Addition) is interpreted within that context to produce a result.
+Pieces fit inside pieces, so a rule is a little tree. If that sounds familiar, it's a [composite](../structural-patterns/composite.md) with opinions.
+
+<Demo {...interpreter} />
+
+## Good for
+
+- Rules that change more often than you release: discounts, filters, permissions, alerts
+- Search boxes that understand `status:open author:ada`
+
+## Watch out for
+
+- **Growing a programming language by accident.** First it needs *and*. Then variables. Then somebody asks for loops, and you're maintaining a bad copy of JavaScript.
+- **Rules nobody can test.** If people can edit rules, let them try one on a few examples first.
+- **`eval()`.** Never run text from users as code, however convenient it looks.
+- **Building it at all.** There are good libraries for expressions, templates and parsing.
+
+## Where you'll meet it
+
+SQL, regular expressions, spreadsheet formulas and template languages. You've used a lot more of them than you'll ever write.
+
+## With AI
+
+"Let people describe the rule in plain English" is suddenly possible, and a small language makes it safe. Have AI translate the sentence into your handful of pieces, show the result to a person, and let your interpreter run it. The model writes the rule once. It doesn't get to make up a different answer for every order.
+
+## Try it
+
+Which `if` in your code gets changed because somebody outside the team asked? Which three or four pieces would they need to change it themselves?

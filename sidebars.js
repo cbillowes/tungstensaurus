@@ -58,6 +58,8 @@ const sidebars = {
       label: 'Patterns & Principles',
       slug: 'patterns--principles',
       dirName: `${SYSTEM_DESIGN}/design-patterns`,
+      description:
+        'Good habits, and arrangements of code that people kept inventing until somebody gave them names.',
     }),
     folder({ label: 'Fundamentals', slug: 'fundamentals-1', dirName: 'skills/fundamentals' }),
     folder({ label: 'Concepts', slug: 'concepts', dirName: 'skills/concepts' }),

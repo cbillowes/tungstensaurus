@@ -1,6 +1,9 @@
 {
   "label": "Gang of Four",
+  "position": 3,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/gang-of-four",
+    "description": "The 23 patterns from the 1994 book, in three families."
   }
 }

@@ -1,66 +1,61 @@
-# Strategy Pattern
+---
+description: Swap one way of doing something for another. Often it's just a function you pass along. Pick a way to deliver.
+cover: /img/patterns/strategy.webp
+---
 
-The Strategy Pattern is like having different strategies for playing a game – you can choose the best strategy based on the situation. It allows you to define a family of algorithms, encapsulate each one, and make them interchangeable. This pattern lets you choose the appropriate strategy at runtime, making your code more flexible and adaptable to different scenarios.
+import Demo from '@site/src/components/Patterns/Demo';
+import { strategy } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Strategy
 
-The Strategy Pattern is a behavioral design pattern that defines a family of algorithms, encapsulates each algorithm, and makes them interchangeable. It allows a client to choose a strategy from a family of strategies at runtime, promoting flexibility and modularity. The pattern consists of three main components: the context (uses a strategy), the strategy interface (defines a common interface for all concrete strategies), and concrete strategies (implement specific algorithms). The client code can switch between different strategies without altering the context.
+Put each way of doing something in its own place, so you can **swap one for another**.
 
-## Considerations
+![A girl at a chessboard, smiling because she's just found the winning move](/img/patterns/strategy.webp)
 
-Considerations for the Strategy Pattern include designing a clear strategy interface to ensure consistency among concrete strategies. It's crucial to choose an appropriate level of granularity for strategies, avoiding excessive complexity or too much simplicity. Developers need to be mindful of potential performance implications when frequently switching between strategies. The Strategy Pattern is most beneficial in scenarios where algorithms vary and need to be decoupled from the context.
+## The idea
 
-## Benefits
+You want to get to work. You can walk, cycle or take the train. The goal stays the same and only the *how* changes, depending on the weather and how late you are. If your code has several ways to reach one goal, give each its own function, and pass in the one you want.
 
-The Strategy Pattern promotes code reuse by encapsulating algorithms in separate strategy classes. It allows for easy addition of new strategies without modifying existing code, supporting extensibility. This pattern improves the maintainability of code by reducing the impact of changes in algorithms on the overall system. It facilitates a clean separation of concerns, with the context focusing on its primary responsibility while strategies handle the algorithms.
+## Example
 
-## Trade-offs
+```js
+const options = [
+  { name: 'bike', price: 3, days: 5, co2: 1 },
+  { name: 'plane', price: 19, days: 1, co2: 90 },
+  { name: 'train', price: 6, days: 3, co2: 0.5 },
+];
 
-While the Strategy Pattern provides flexibility, it may introduce additional classes, potentially increasing the initial complexity of the code. Developers need to carefully design the strategy interface to accommodate various algorithms effectively. Overusing the Strategy Pattern for simple scenarios might lead to unnecessary abstraction. Striking a balance between encapsulation and simplicity is essential.
+// Three strategies, one shape
+const cheapest = (a, b) => a.price - b.price;
+const fastest = (a, b) => a.days - b.days;
+const greenest = (a, b) => a.co2 - b.co2;
 
-## Practical Use-Case
+const deliver = (strategy) => options.toSorted(strategy)[0].name;
 
-**Payment Processing System:**\
-In a payment processing system, the Strategy Pattern can be applied to handle different payment methods (strategies), such as credit card, PayPal, or cryptocurrency. The context (payment processor) can switch between strategies based on the user's chosen payment method, allowing for easy integration of new payment options without modifying the core payment processing logic.
-
-## Code Example
-
-```python
-# Strategy: PaymentStrategy
-class PaymentStrategy:
-    def process_payment(self, amount):
-        pass
-
-# Concrete Strategy: CreditCardPayment
-class CreditCardPayment(PaymentStrategy):
-    def process_payment(self, amount):
-        return f"Processing credit card payment of ${amount}"
-
-# Concrete Strategy: PayPalPayment
-class PayPalPayment(PaymentStrategy):
-    def process_payment(self, amount):
-        return f"Processing PayPal payment of ${amount}"
-
-# Context: PaymentProcessor
-class PaymentProcessor:
-    def __init__(self, payment_strategy):
-        self._payment_strategy = payment_strategy
-
-    def set_payment_strategy(self, payment_strategy):
-        self._payment_strategy = payment_strategy
-
-    def process_payment(self, amount):
-        return self._payment_strategy.process_payment(amount)
-
-# Client Code
-credit_card_strategy = CreditCardPayment()
-paypal_strategy = PayPalPayment()
-
-payment_processor = PaymentProcessor(credit_card_strategy)
-print(payment_processor.process_payment(50))  # Output: Processing credit card payment of $50
-
-payment_processor.set_payment_strategy(paypal_strategy)
-print(payment_processor.process_payment(30))  # Output: Processing PayPal payment of $30
+console.log(deliver(fastest)); // plane
+console.log(deliver(greenest)); // train
 ```
 
-In this example, the Strategy Pattern is demonstrated with `PaymentStrategy` as the strategy, `CreditCardPayment` and `PayPalPayment` as concrete strategies, and `PaymentProcessor` as the context. The client code creates different payment strategies, sets them in the payment processor, and processes payments using the selected strategy. This allows for easy interchangeability of payment strategies without modifying the payment processing logic.
+In 1994 this needed an interface and three classes. In most languages today it's a function you pass along. If you've ever given `sort()` a function, you've used this pattern.
+
+<Demo {...strategy} />
+
+## Good for
+
+- Prices, sorting, routes, recommendations: one goal, several ways
+- Choices that depend on the customer, the country or an experiment
+- Testing each way by itself, with no setup
+
+## Watch out for
+
+- **Strategies that need different things.** If one wants a map and another wants a credit card, they may not be the same kind of thing.
+- **Moving the `if` instead of removing it.** Somebody still has to choose. Do it once, in one place.
+- **Two options that never change.** An `if` with two branches is a perfectly good strategy.
+
+## With AI
+
+This shape is ideal for comparing things, and that includes AI. Put your old rules, a new model and a cheaper model behind the same function, run all three on the same examples, and look at the numbers. When a better model comes out (it will, probably on a Friday), swapping it in is one line.
+
+## Try it
+
+Find a function with a parameter called `type` or `mode`, and a switch inside. What would it look like if the caller passed in the function instead?

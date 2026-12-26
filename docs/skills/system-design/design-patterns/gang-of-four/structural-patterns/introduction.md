@@ -1,67 +1,72 @@
 ---
 sidebar_position: 1
+description: Seven ways to fit things together. Four of them are wrappers that look alike, so here's how to tell them apart.
+cover: /img/patterns/structural.webp
 ---
 
+import Scenarios from '@site/src/components/Scenarios';
 
 # Introduction
 
-Structural design patterns help organize and structure classes and objects to create a well-organized system. They are like blueprints that define how different parts of a system interact, ensuring clarity and efficiency in the overall design.
+Structural patterns are about fitting pieces together, especially pieces that weren't made for each other.
 
-### Official Definition
+![A builder steadying a tower of wooden blocks](/img/patterns/structural.webp)
 
-Structural design patterns are concerned with composing classes and objects to create larger structures, making it easier to understand and manage complex systems. They provide different ways to build relationships between objects, emphasizing the composition of classes and objects to form larger structures. These patterns promote flexibility, reusability, and a clear organization of components within a software system.
+These are the most useful family for everyday work, because most of the job is connecting things that already exist.
 
-## Considerations
+| Pattern | In one line | You'll meet it |
+| --- | --- | --- |
+| [Adapter](adapter.md) | Make one thing fit where another is expected | Often |
+| [Decorator](decorator.md) | Add something extra, without changing what's inside | Often |
+| [Facade](facade.md) | One simple door in front of something complicated | Often |
+| [Proxy](proxy.md) | A stand-in that decides what gets through | Often |
+| [Composite](composite.md) | Treat one thing and a group of things the same way | Often, in anything shaped like a tree |
+| [Bridge](bridge.md) | Let two things vary without multiplying them | Sometimes |
+| [Flyweight](flyweight.md) | Share what's the same between thousands of objects | Rarely |
 
-Considerations in structural design patterns involve ensuring that the relationships between objects are appropriately defined and maintained. It's essential to strike a balance between flexibility and simplicity while avoiding overly complex hierarchies or dependencies.
+## The four that look alike
 
-## Objectives
+Four of them wrap something else. In code they can look identical, and the difference is **why**:
 
-### Adapter Pattern
+| | Same interface as what it wraps? | It's there to |
+| --- | --- | --- |
+| **Adapter** | No, and that's the point | Translate |
+| **Decorator** | Yes | Add behaviour, often in layers |
+| **Proxy** | Yes | Control access: whether, when and how |
+| **Facade** | No, it's a smaller one | Simplify a whole group of things |
 
-- **Objective:**\
-  Enable the interaction between incompatible interfaces by introducing a wrapper that translates one interface into another.
-- **Summary:**\
-  The Adapter Pattern allows objects with incompatible interfaces to work together by providing a wrapper (adapter) that translates the interface of one class into the interface expected by the client.
+## Which wrapper is it?
 
-### Bridge Pattern
+<Scenarios
+  done="If you mixed up decorator and proxy, you’re in good company. Say what it’s for and nobody will mind."
+  items={[
+    {
+      question: 'The new mapping library wants (lng, lat). All your code says (lat, lng).',
+      options: [
+        { answer: 'An adapter', senior: true, reply: 'Swap them in one place. Otherwise somebody will forget, and a customer’s parcel goes to the sea near Somalia.' },
+        { answer: 'A facade', reply: 'The library isn’t complicated, it just speaks a different dialect. You need a translator.' },
+        { answer: 'Search and replace', reply: 'In 140 files. Before lunch. Good luck.' },
+      ],
+    },
+    {
+      question: 'Sending an invoice means calling five services in the right order, and three teams get it wrong.',
+      options: [
+        { answer: 'A decorator', reply: 'That adds something to one thing. You want to hide five things.' },
+        { answer: 'A facade', senior: true, reply: 'One sendInvoice(), written once by somebody who knows the order.' },
+        { answer: 'Better documentation', reply: 'It would help! But a function gets read more often than a wiki.' },
+      ],
+    },
+    {
+      question: 'You want to load the big image only when somebody scrolls to it.',
+      options: [
+        { answer: 'A proxy', senior: true, reply: 'It stands in for the image and decides when the real one is needed. That’s about access, not extras.' },
+        { answer: 'A flyweight', reply: 'That’s for sharing one image between many objects. This one has only one owner, and it’s in no hurry.' },
+        { answer: 'An adapter', reply: 'Nothing needs translating. It’s the same image, later.' },
+      ],
+    },
+  ]}
+/>
 
-- **Objective:**\
-  Separate abstraction from implementation to allow both to evolve independently.
-- **Summary:**\
-  The Bridge Pattern involves creating two independent hierarchies—one for abstraction and another for implementation—allowing changes in one to occur without affecting the other.
+## With AI
 
-### Composite Pattern
-
-- **Objective:**\
-  Compose objects into tree structures to represent part-whole hierarchies, treating individual objects and compositions of objects uniformly.
-- **Summary:**\
-  The Composite Pattern allows clients to treat individual objects and compositions of objects uniformly by organizing them into tree structures, making it easier to work with both individual and composite elements.
-
-### Decorator Pattern
-
-- **Objective:**\
-  Attach additional responsibilities to objects dynamically, extending functionality without altering their structure.
-- **Summary:**\
-  The Decorator Pattern involves attaching new behaviors to objects by wrapping them with decorator classes. This allows for dynamic extension of an object's functionality without altering its structure.
-
-### Facade Pattern
-
-- **Objective:**\
-  Provide a simplified interface to a set of interfaces in a subsystem, making it easier to use.
-- **Summary:**\
-  The Facade Pattern involves creating a simplified interface that wraps a set of interfaces in a subsystem, providing a higher-level and more user-friendly interface for the client.
-
-### Flyweight Pattern
-
-- **Objective:**\
-  Minimize memory usage or computational expenses by sharing objects that are used repeatedly.
-- **Summary:**\
-  The Flyweight Pattern aims to reduce memory usage by sharing common parts of objects between multiple instances, effectively minimizing the storage needed for similar objects.
-
-### Proxy Pattern
-
-- **Objective:**\
-  Control access to an object by acting as a surrogate, adding a level of indirection.
-- **Summary:**\
-  The Proxy Pattern involves creating a surrogate or placeholder for another object to control access, acting as an intermediary to manage interactions with the actual object.
+Wrappers are a tidy way to work with AI, because the old code stays as it is and the new code is small and easy to check. "Don't change `checkout`, write an adapter" is about as clear as an instruction gets.

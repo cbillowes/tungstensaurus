@@ -1,85 +1,63 @@
+---
+description: Make a whole set of things that belong together, without mixing them up. Then watch what one shortcut does.
+cover: /img/patterns/abstract-factory.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { abstractFactory } from '@site/src/components/Patterns/creational';
+
 # Abstract Factory
 
-The Abstract Factory pattern is like going to a restaurant that serves meals from different cuisines,
-and each cuisine has its own chef and menu.
-You don't worry about how each dish is made; you just order from the chef of the cuisine you want,
-ensuring that all the dishes you get are from the same style.
+Make a **family of things that match**, without the rest of the code knowing which family it is.
 
-## Definition
+![An interior decorator showing off a matching armchair, footstool and lamp](/img/patterns/abstract-factory.webp)
 
-Provides an interface for creating families of related or dependent objects without specifying their concrete classes.
-It defines a set of interfaces for creating various distinct but related products, such as objects belonging to the same product family.
-The Abstract Factory Pattern allows a client to create objects without specifying their concrete classes, ensuring that the created
-objects are compatible and work together.
-This pattern facilitates the creation of entire families of objects while promoting consistency and avoiding the need to specify
-individual class names.
+## The idea
 
-## Considerations
+You choose a style once, and everything that arrives is in that style. The person placing the furniture doesn't need to know about styles. They only need a chair, a footstool and a lamp.
 
-Make sure each cuisine (concrete factory) creates dishes (concrete products) that work well together,
-maintaining a consistent style across the entire meal.
+## Example
 
-## Benefits
+Your app needs storage and a queue. On AWS they're cloud services. On your laptop they're a folder and an array.
 
-It allows you to easily switch between different sets of related objects, ensuring they are compatible and follow the same theme,
-just like ordering from a specific cuisine in the restaurant.
+```js
+class S3Storage {}
+class SqsQueue {}
+class FolderStorage {}
+class ArrayQueue {}
 
-## Tradeoffs
+const aws = { storage: () => new S3Storage(), queue: () => new SqsQueue() };
+const local = { storage: () => new FolderStorage(), queue: () => new ArrayQueue() };
 
-While providing a convenient way to switch between families of objects, adding a new cuisine (introducing a new concrete factory) may require changing the client code, potentially adding complexity.
+// Only knows that there is storage and a queue
+function createApp(services) {
+  return { storage: services.storage(), queue: services.queue() };
+}
 
-## Practical Use Case
-
-**GUI Frameworks:**\
-In graphical user interface (GUI) frameworks, different platforms (Windows, Linux, macOS) may require unique implementations for buttons, windows, and other UI components. The Abstract Factory Pattern can be used to create families of related UI components that are tailored to each platform.
-
-## Code Example
-
-```python
-# Abstract Factory interface
-class CuisineFactory:
-    def create_appetizer(self):
-        pass
-
-    def create_main_course(self):
-        pass
-
-    def create_dessert(self):
-        pass
-
-# Concrete factory for Italian cuisine
-class ItalianCuisineFactory(CuisineFactory):
-    def create_appetizer(self):
-        return Bruschetta()
-
-    def create_main_course(self):
-        return Pasta()
-
-    def create_dessert(self):
-        return Tiramisu()
-
-# Concrete products for Italian cuisine
-class Bruschetta:
-    def serve(self):
-        print("Bruschetta is served.")
-
-class Pasta:
-    def serve(self):
-        print("Pasta is served.")
-
-class Tiramisu:
-    def serve(self):
-        print("Tiramisu is served.")
-
-# Example usage
-italian_factory = ItalianCuisineFactory()
-appetizer = italian_factory.create_appetizer()
-main_course = italian_factory.create_main_course()
-dessert = italian_factory.create_dessert()
-
-appetizer.serve()
-main_course.serve()
-dessert.serve()
+console.log(createApp(local)); // { storage: FolderStorage {}, queue: ArrayQueue {} }
 ```
 
-In this example, the `CuisineFactory` is the abstract factory, `ItalianCuisineFactory` is the concrete factory for Italian cuisine, and `Bruschetta`, `Pasta`, and `Tiramisu` are concrete products representing dishes. The client can easily switch between different cuisines without worrying about the specific details of each dish.
+<Demo {...abstractFactory} />
+
+## Good for
+
+- Running the same app in different places: cloud, laptop, tests
+- Themes and design systems, where a dark button next to a light menu looks like a mistake
+- Supporting several databases or platforms, each with its own set of parts
+
+## Watch out for
+
+- **Adding a new kind of part.** A `cache()` has to be added to every family, including the ones that don't want it.
+- **Having only one family.** Then it isn't a family, it's a detour.
+
+## Not to be confused with
+
+[Factory method](factory-method.md) makes **one** thing. An abstract factory makes a **matching set**, often using several factory methods.
+
+## With AI
+
+Asking AI for the `local` version of a set is a quick win. It's boring code with a clear shape to follow, and once you have it you (and the AI) can run the whole app without an internet connection or a bill.
+
+## Try it
+
+Which parts of your app have to change together when you move it somewhere else? That's your family.

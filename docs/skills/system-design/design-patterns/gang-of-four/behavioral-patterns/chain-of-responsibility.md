@@ -1,64 +1,67 @@
-# Chain of Responsibility Pattern
+---
+description: Pass a request down a line until somebody deals with it. Send one through and see where it stops.
+cover: /img/patterns/chain-of-responsibility.webp
+---
 
-The Chain of Responsibility Pattern is like passing a request down a line of people, where each person decides whether to handle the request or pass it to the next person. It allows a chain of objects to process a request, and each object in the chain can choose to handle the request or pass it along. It's a way of organizing code to make it flexible and extensible, like a relay race for tasks.
+import Demo from '@site/src/components/Patterns/Demo';
+import { chain } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Chain of Responsibility
 
-The Chain of Responsibility Pattern is a behavioral design pattern where a request is passed along a chain of handlers. Each handler decides whether to handle the request or pass it to the next handler in the chain. This pattern decouples the sender and receiver of a request, allowing multiple objects to process the request independently.
+Pass a request along a line of handlers. Each one **deals with it or passes it on**.
 
-## Considerations
+![Three firefighters passing a bucket of water down the line](/img/patterns/chain-of-responsibility.webp)
 
-Considerations for the Chain of Responsibility Pattern include designing clear interfaces for handlers and ensuring that the chain is properly configured to handle various types of requests. It's crucial to prevent potential loops in the chain, where a request is endlessly passed between handlers. Care should be taken to maintain a balance between the flexibility of the chain and the complexity it may introduce.
+## The idea
 
-## Benefits
+You call the helpdesk. The first person asks if you've turned it off and on again. If that doesn't help, you go to somebody who knows more, and then to somebody who built the thing. Nobody in the line needs to know how long it is, and you only had to call once.
 
-The Chain of Responsibility Pattern promotes a flexible and extensible way to process requests by allowing multiple handlers to participate. It avoids coupling the sender of a request with its receivers, making it easier to add or remove handlers without affecting the client code. This pattern supports the principle of "loose coupling," enabling changes in one part of the chain without impacting the rest.
+## Example
 
-## Trade-offs
+You've probably used this one already, under the name **middleware**:
 
-While the Chain of Responsibility Pattern offers flexibility, it may lead to requests going unhandled if the chain is not properly configured. It could also introduce complexity if the chain becomes too long or if handlers are not appropriately designed. Developers need to strike a balance between a sufficiently long chain to handle diverse requests and maintaining a clear and manageable structure.
+```js
+const checkLogin = (request, next) =>
+  request.user ? next() : '401 Who are you?';
 
-## Practical Use-Case
+const checkOrder = (request, next) =>
+  request.items.length ? next() : '400 That order is empty';
 
-**Request Processing in Web Frameworks:**\
-In web frameworks, the Chain of Responsibility Pattern can be applied for handling HTTP requests. Each middleware component in the framework represents a handler in the chain, and these components can individually process or modify the request (e.g., authentication, logging) before passing it to the next middleware or the final request handler.
+const placeOrder = () => '201 Ordered';
 
-## Code Example
+function run(handlers, request) {
+  const [first, ...rest] = handlers;
+  return first(request, () => run(rest, request));
+}
 
-```python
-# Handler: Handler
-class Handler:
-    def set_successor(self, successor):
-        self.successor = successor
+const handlers = [checkLogin, checkOrder, placeOrder];
 
-    def handle_request(self, request):
-        if self.successor:
-            self.successor.handle_request(request)
-
-# Concrete Handlers: ConcreteHandlerA, ConcreteHandlerB
-class ConcreteHandlerA(Handler):
-    def handle_request(self, request):
-        if request == "A":
-            print("Handled by ConcreteHandlerA")
-        elif self.successor:
-            self.successor.handle_request(request)
-
-class ConcreteHandlerB(Handler):
-    def handle_request(self, request):
-        if request == "B":
-            print("Handled by ConcreteHandlerB")
-        elif self.successor:
-            self.successor.handle_request(request)
-
-# Client Code
-handler_a = ConcreteHandlerA()
-handler_b = ConcreteHandlerB()
-
-handler_a.set_successor(handler_b)
-
-handler_a.handle_request("A")  # Output: Handled by ConcreteHandlerA
-handler_a.handle_request("B")  # Output: Handled by ConcreteHandlerB
-handler_a.handle_request("C")  # Output: (No handling, as no handler supports request "C")
+console.log(run(handlers, { user: 'Ada', items: ['teapot'] })); // 201 Ordered
+console.log(run(handlers, { items: ['teapot'] })); // 401 Who are you?
 ```
 
-In this example, the Chain of Responsibility Pattern is demonstrated with `Handler` as the abstract handler and `ConcreteHandlerA` and `ConcreteHandlerB` as concrete handlers. The client code configures a chain where `ConcreteHandlerA` handles requests of type "A," and `ConcreteHandlerB` handles requests of type "B." If no handler supports a particular request type, it goes unhandled.
+<Demo {...chain} />
+
+## Good for
+
+- Checks that happen before the real work: login, limits, validation
+- Approvals that go higher up when the amount does
+- Steps you want to add, remove or reorder without touching the others
+
+## Watch out for
+
+- **Falling off the end.** If nobody handles it, what happens? Put something at the end that always answers.
+- **The order.** Check who somebody is before you do anything expensive for them.
+- **Forgetting `next()`.** The request hangs, there's no error, and you'll be looking at this for an hour.
+
+## Where you'll meet it
+
+Express, Django and ASP.NET middleware, and events in the browser, which bubble up through the page until something handles them.
+
+## With AI
+
+AI writes good individual handlers, and it can't tell where in the line yours should go. The order usually lives in one short file that's easy to skip in a review. Don't skip it. A perfect permission check placed after the thing it protects is only decoration.
+
+## Try it
+
+Find the list of middleware in your application. Can you explain the order? Is there one that nobody dares to move?

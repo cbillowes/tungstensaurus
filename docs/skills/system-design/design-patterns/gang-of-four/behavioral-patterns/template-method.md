@@ -1,84 +1,73 @@
-# Template Method Pattern
+---
+description: Write the recipe once, and leave a step open for others to fill in. Import two kinds of file with the same recipe.
+cover: /img/patterns/template-method.webp
+---
 
-The Template Method Pattern is like following a recipe with some steps already decided but allowing variations in certain ingredients. It provides a skeleton for an algorithm but allows specific steps to be customized by subclasses. This way, you have a predefined structure, but the exact implementation can be adapted to fit different situations.
+import Demo from '@site/src/components/Patterns/Demo';
+import { templateMethod } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Template Method
 
-The Template Method Pattern is a behavioral design pattern that defines the skeleton of an algorithm in the superclass but lets subclasses override specific steps of the algorithm without changing its structure. It consists of two main components: an abstract class (providing the template method with predefined steps) and concrete subclasses (implementing specific steps). The template method defines the overall algorithm's structure, ensuring consistency, while allowing variations in certain steps.
+Write the **recipe once**, and let subclasses fill in a step.
 
-## Considerations
+![A baker with a gingerbread cutter and a tray of differently decorated gingerbread people](/img/patterns/template-method.webp)
 
-Considerations for the Template Method Pattern include carefully designing the template method to define the algorithm's core structure. It's crucial to identify and document the parts of the algorithm that subclasses can customize. Developers need to strike a balance between providing flexibility for customization and maintaining a clear structure in the template method. Careful consideration of potential variations in the algorithm is essential during the design phase.
+## The idea
 
-## Benefits
+The cutter gives every gingerbread person the same shape. The icing is up to you. The parent class decides which steps there are and in what order, and leaves gaps on purpose.
 
-The Template Method Pattern promotes code reuse by providing a common structure for algorithms. It allows for easy extension and modification of specific steps without affecting the overall algorithm. This pattern enhances code readability by centralizing the algorithm's structure in one place. It provides a framework for organizing and managing related algorithms while allowing for variations in specific parts.
+## Example
 
-## Trade-offs
+```js
+class Import {
+  // The template method. Subclasses don't touch this.
+  run(file) {
+    const rows = this.parse(file.trim());
+    console.log(`saved ${rows.length} rows`);
+    this.done();
+  }
 
-While the Template Method Pattern offers flexibility, it may introduce the risk of violating the Open/Closed Principle if not carefully designed. Subclasses must adhere to the structure defined by the template method, potentially limiting certain variations. Developers need to carefully document and communicate which parts of the template method can be customized. Striking a balance between a fixed structure and the ability to customize is crucial.
+  parse() { throw new Error('Tell me how to parse this'); }
+  done() {} // a hook: fill it in if you like
+}
 
-## Practical Use-Case
+class CsvImport extends Import {
+  parse(text) { return text.split('\n').map((line) => line.split(',')); }
+}
 
-**Document Conversion:**\
-In a document conversion tool, the Template Method Pattern can be applied to define a common structure for converting different document formats. The abstract class provides a template method with predefined steps, such as opening the source document, processing content, and saving the converted document. Concrete subclasses can then customize specific steps for handling various document formats, ensuring consistency in the overall conversion process.
+class JsonImport extends Import {
+  parse(text) { return JSON.parse(text); }
+}
 
-## Code Example
-
-```python
-# Abstract Class: DocumentConverter
-class DocumentConverter:
-    def convert_document(self):
-        self.open_document()
-        self.process_content()
-        self.save_document()
-
-    def open_document(self):
-        raise NotImplementedError("Subclasses must implement open_document.")
-
-    def process_content(self):
-        raise NotImplementedError("Subclasses must implement process_content.")
-
-    def save_document(self):
-        raise NotImplementedError("Subclasses must implement save_document.")
-
-# Concrete Class: PDFConverter
-class PDFConverter(DocumentConverter):
-    def open_document(self):
-        print("Opening PDF document")
-
-    def process_content(self):
-        print("Processing PDF content")
-
-    def save_document(self):
-        print("Saving PDF document")
-
-# Concrete Class: WordConverter
-class WordConverter(DocumentConverter):
-    def open_document(self):
-        print("Opening Word document")
-
-    def process_content(self):
-        print("Processing Word content")
-
-    def save_document(self):
-        print("Saving Word document")
-
-# Client Code
-pdf_converter = PDFConverter()
-word_converter = WordConverter()
-
-pdf_converter.convert_document()
-# Output:
-# Opening PDF document
-# Processing PDF content
-# Saving PDF document
-
-word_converter.convert_document()
-# Output:
-# Opening Word document
-# Processing Word content
-# Saving Word document
+new CsvImport().run('Ada,120\nBen,80'); // saved 2 rows
 ```
 
-In this example, the Template Method Pattern is demonstrated with `DocumentConverter` as the abstract class and `PDFConverter` and `WordConverter` as concrete subclasses. The abstract class provides a template method (`convert_document`) with predefined steps, while concrete subclasses customize specific steps for opening, processing, and saving documents. The client code can then use different converters with a consistent structure for document conversion.
+<Demo {...templateMethod} />
+
+## Good for
+
+- Several jobs with the same steps, where one or two are different
+- Steps that nobody should skip, such as checking, saving and cleaning up
+- Frameworks. You fill in the gaps, and the framework calls you.
+
+## Watch out for
+
+- **Too many gaps.** If a subclass fills in seven of eight steps, there's no recipe left.
+- **Reading it.** You keep jumping between parent and child to follow what's happening. Developers call this the yo-yo problem.
+- **Changing the recipe.** Move a step in the parent and you've changed all the children at once.
+
+## The lighter version
+
+Pass the step in: `runImport(file, parseCsv)`. There's no parent and no child, and it does the same job. That's a [strategy](strategy.md), and for one or two steps it's usually the better choice.
+
+## Where you'll meet it
+
+Test frameworks (`setUp`, your test, `tearDown`), React's older class components, and most things you `extend` from a framework.
+
+## With AI
+
+"Follow the same structure as `CsvImport`" is an instruction AI follows very well. Give it one good example and a parent class that enforces the steps, and the tenth importer will look like the first. Check that it only filled in the gap. Now and then it rewrites `run()` too, to be helpful.
+
+## Try it
+
+Do you have two scripts that began as a copy of each other? Put them side by side. The lines that match are your recipe.

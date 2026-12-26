@@ -1,58 +1,62 @@
-# Adapter Pattern
+---
+description: Make something fit where it wasn't designed to go. Swap a payment provider without touching the checkout.
+cover: /img/patterns/adapter.webp
+---
 
-The Adapter Pattern is like using a universal plug to connect your devices in a foreign country where the sockets are different. It helps make incompatible interfaces work together, acting as a translator between two components that wouldn't normally fit.
+import Demo from '@site/src/components/Patterns/Demo';
+import { adapter } from '@site/src/components/Patterns/structural';
 
-## Definition
+# Adapter
 
-The Adapter Pattern is a structural design pattern that allows incompatible interfaces to collaborate. It acts as a bridge between two incompatible interfaces by providing a wrapper (adapter) that translates the interface of one class into the interface expected by the client. This enables objects with different interfaces to work together seamlessly, enhancing reusability and promoting flexibility in system design.
+Wrap something so that it **fits where a different shape is expected**.
 
-## Considerations
+![A traveller staring at a plug, with a tangle of travel adapters in the other hand](/img/patterns/adapter.webp)
 
-Considerations for the Adapter Pattern involve ensuring that the adapter properly translates the interface of one class into another without losing functionality. It's essential to manage the trade-offs between making the system more flexible and introducing potential complexities in the form of adapters.
+## The idea
 
-## Benefits
+Your charger works, and so does the socket in the hotel. They just disagree about holes. You don't rewire the hotel, and you don't cut up the charger. You buy a small adapter at the airport, for the price of a car.
 
-The Adapter Pattern allows for the integration of existing code with new components that have different interfaces, promoting code reuse and system extensibility. It facilitates the collaboration between classes that wouldn't normally work together, enhancing the overall flexibility of the system.
+## Example
 
-## Trade-offs
+```js
+// The checkout expects pay(euros)
+const checkout = (provider) => provider.pay(49.5);
 
-While the Adapter Pattern improves system flexibility, it may introduce additional layers of abstraction and complexity. Designers must carefully balance the need for adaptability with the potential drawbacks of complicating the system architecture. Ensuring that adapters are well-designed and easy to maintain is crucial for long-term system sustainability.
+// The new bank wants charge({ cents, currency })
+const newBank = {
+  charge: ({ cents, currency }) => `charged ${cents} ${currency} cents`,
+};
 
-## Practical Use Case
+class NewBankAdapter {
+  constructor(bank) { this.bank = bank; }
 
-**Legacy System Integration:**\
-When integrating new software with existing legacy systems that use different interfaces, the Adapter Pattern can be applied. Adapters are created to bridge the gap between the old and new interfaces, allowing them to work together seamlessly.
+  pay(euros) {
+    return this.bank.charge({ cents: Math.round(euros * 100), currency: 'EUR' });
+  }
+}
 
-## Code Example
-
-```python
-# Adaptee: The device with an incompatible interface
-class EuropeanSocket:
-    def provide_electricity(self):
-        return "Providing electricity using European socket."
-
-# Target: The interface we want to use
-class USPlugInterface:
-    def provide_power(self):
-        pass
-
-# Adapter: Translates the EuropeanSocket interface to the USPlugInterface
-class Adapter(USPlugInterface):
-    def __init__(self, european_socket):
-        self.european_socket = european_socket
-
-    def provide_power(self):
-        return self.european_socket.provide_electricity()
-
-# Client: The code that expects the USPlugInterface
-def charge_device(device):
-    return device.provide_power()
-
-# Example usage
-european_socket = EuropeanSocket()
-adapter = Adapter(european_socket)
-result = charge_device(adapter)
-print(result)  # Output: Providing electricity using European socket.
+console.log(checkout(new NewBankAdapter(newBank))); // charged 4950 EUR cents
 ```
 
-In this example, the Adapter Pattern allows the EuropeanSocket (Adaptee) to work seamlessly with the USPlugInterface (Target) by introducing the Adapter class. The Adapter translates the EuropeanSocket interface into the expected USPlugInterface, enabling the charge_device function to work with the previously incompatible device.
+<Demo {...adapter} />
+
+## Good for
+
+- Libraries and APIs you can't change
+- Old code that works and that everybody is slightly afraid of
+- Moving from one supplier to another, one step at a time
+- Keeping a supplier's odd names out of the rest of your code
+
+## Watch out for
+
+- **Business rules sneaking in.** An adapter translates. If it starts deciding who gets a discount, it's got ideas above its station.
+- **Lost details.** The new bank reports five kinds of error, and your interface only knows one. Decide what to do with the others.
+- **Units.** Euros and cents, metres and feet, seconds and milliseconds. Expensive things have crashed over this, including a spacecraft.
+
+## With AI
+
+This is a perfect job for AI. There's a shape on each side, a small gap between them, and tests that are easy to write. Give it both interfaces and check the edges yourself: rounding, time zones, empty values and errors. It will translate the happy path beautifully and forget that the bank can say no.
+
+## Try it
+
+Pick a library you use in many files. If you had to replace it tomorrow, how many of them would change? An adapter makes the answer "one".

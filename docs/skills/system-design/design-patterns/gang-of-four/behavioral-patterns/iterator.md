@@ -1,87 +1,63 @@
-# Iterator Pattern
+---
+description: Go through things one at a time without caring where they come from. Ask for the next one and see what gets fetched.
+cover: /img/patterns/iterator.webp
+---
 
-The Iterator Pattern is like scrolling through a playlist on your music app – it provides a way to access elements of a collection one by one without needing to know the collection's internal structure. It allows you to move through items in a systematic manner, making it easier to iterate over various data structures like lists or arrays. It's a convenient tool for navigating and processing elements in a collection without worrying about the underlying details.
+import Demo from '@site/src/components/Patterns/Demo';
+import { iterator } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Iterator
 
-The Iterator Pattern is a behavioral design pattern that provides a way to sequentially access elements of a collection without exposing its underlying representation. It involves defining an interface for iterating over elements and implementing it in concrete iterator classes. Clients use an iterator to traverse the collection, abstracting away the complexities of the collection's structure and providing a uniform way to access its elements.
+Go through a collection **one item at a time**, without knowing how it's stored.
 
-## Considerations
+![A librarian taking the top book off a pile as tall as he is](/img/patterns/iterator.webp)
 
-Considerations for the Iterator Pattern include designing a clear and consistent iterator interface to work with different types of collections. It's essential to ensure that the iterators are synchronized with the state of the collection, especially in cases where the collection can change dynamically. Developers should pay attention to the performance implications of using iterators, considering factors like lazy versus eager loading of elements.
+## The idea
 
-## Benefits
+You only ever ask one question: *what's next?* The answer might come from a list, a tree, a file or a server on the other side of the world. The loop is the same.
 
-The Iterator Pattern promotes a separation of concerns by isolating the iteration logic from the collection, making both more flexible. It simplifies the client code by providing a common interface for traversing various collections. This pattern allows for the creation of multiple iterators for the same collection, each maintaining its own iteration state, enhancing versatility.
+This pattern won so completely that it's now part of nearly every language. Each `for...of` loop is an iterator at work.
 
-## Trade-offs
+## Example
 
-While the Iterator Pattern simplifies client code, it may introduce additional complexity in implementing iterators for different collection types. It might not be suitable for simple collections or cases where iterating over the entire collection is not a common use case. Developers need to weigh the benefits of abstraction and flexibility against the potential drawbacks of increased design complexity.
+You'll rarely write one by hand, but a **generator** is worth knowing. It hands out one value, then pauses until you ask again:
 
-## Practical Use-Case
+```js
+const pages = [['Ada', 'Ben'], ['Cleo', 'Dev'], ['Eve']];
+const fetchPage = (number) => pages[number]; // imagine that this is slow
 
-**Iterating Over a Database Result Set:**\
-In database systems, the Iterator Pattern can be applied to traverse rows in a result set. It allows clients to access database records one by one without needing to know the intricacies of the database structure or how the records are retrieved.
+function* customers() {
+  for (let number = 0; number < pages.length; number += 1) {
+    yield* fetchPage(number);
+  }
+}
 
-## Code Example
-
-```python
-from abc import ABC, abstractmethod
-
-# Iterator: Iterator
-class Iterator(ABC):
-    @abstractmethod
-    def has_next(self):
-        pass
-
-    @abstractmethod
-    def next(self):
-        pass
-
-# Concrete Iterator: ConcreteIterator
-class ConcreteIterator(Iterator):
-    def __init__(self, collection):
-        self.collection = collection
-        self.index = 0
-
-    def has_next(self):
-        return self.index < len(self.collection)
-
-    def next(self):
-        if self.has_next():
-            item = self.collection[self.index]
-            self.index += 1
-            return item
-        else:
-            raise StopIteration("End of collection reached")
-
-# Aggregate: Aggregate
-class Aggregate(ABC):
-    @abstractmethod
-    def create_iterator(self):
-        pass
-
-# Concrete Aggregate: ConcreteAggregate
-class ConcreteAggregate(Aggregate):
-    def __init__(self):
-        self.items = []
-
-    def add_item(self, item):
-        self.items.append(item)
-
-    def create_iterator(self):
-        return ConcreteIterator(self.items)
-
-# Client Code
-aggregate = ConcreteAggregate()
-aggregate.add_item("Item 1")
-aggregate.add_item("Item 2")
-aggregate.add_item("Item 3")
-
-iterator = aggregate.create_iterator()
-
-while iterator.has_next():
-    print(iterator.next())
+for (const name of customers()) {
+  console.log(name);
+  if (name === 'Ben') break; // pages 2 and 3 are never fetched
+}
 ```
 
-In this example, the Iterator Pattern is demonstrated with `Iterator` as the abstract iterator, `ConcreteIterator` as the concrete iterator, `Aggregate` as the abstract aggregate, and `ConcreteAggregate` as the concrete aggregate. The client code uses the iterator to traverse the elements of the aggregate, providing a uniform way to access them regardless of the underlying collection type.
+<Demo {...iterator} />
+
+## Good for
+
+- Anything too big to load at once: large files, long lists from an API, database results
+- Hiding pages, so the rest of your code never sees the word `offset`
+- Things that never end, as long as you do
+
+## Watch out for
+
+- **Changing a list while looping over it.** Items get skipped or show up twice. Loop over a copy, or collect the changes first.
+- **Going through it twice.** Many iterators can only be used once. The second loop does nothing, politely.
+- **A query for each item.** A loop that looks innocent can call the database a thousand times.
+
+## With AI
+
+Answers from AI models arrive piece by piece, and the code that reads them is an iterator: `for await (const chunk of stream)`. That's how text can appear while it's still being written.
+
+When AI writes a loop for you, ask where the data comes from. Loading everything into memory works beautifully with the ten rows in the example.
+
+## Try it
+
+Find a place where you load a whole list and use only the first few. What would change if you asked for one at a time?

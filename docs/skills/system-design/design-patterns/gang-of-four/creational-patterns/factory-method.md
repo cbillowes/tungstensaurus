@@ -1,66 +1,77 @@
+---
+description: The recipe stays the same, and one step decides what gets made. Order from two pizzerias and compare.
+cover: /img/patterns/factory-method.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { factoryMethod } from '@site/src/components/Patterns/creational';
+
 # Factory Method
 
-The Factory pattern is like ordering a pizza where you call the pizza place, choose your toppings,
-and get a customized pizza delivered to your door.
-Instead of making the pizza at home (complex object creation), you rely on the pizza place (factory) to handle the
-details and give you the specific pizza you want.
+Leave **one step** open for deciding what to make, and keep everything around it the same.
 
-## Definition
+![A pizza chef holding a pizza on a wooden peel, very pleased with it](/img/patterns/factory-method.webp)
 
-The Factory Method Pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows
-subclasses to alter the type of objects that will be created.
-It defines an interface for creating an object but leaves the choice of its type to the subclasses, thereby deferring instantiation to the subclasses. This pattern allows a class to delegate the responsibility of instantiating its objects to its subclasses,
-promoting loose coupling and adhering to the Dependency Inversion Principle.
+## The idea
 
-## Considerations
+Every pizzeria takes your order, makes a pizza, bakes it and slices it. Only the making is different. So write the process once, and let each place fill in `makePizza()`.
 
-Ensure the factory can handle various orders, and the process of ordering and receiving a pizza is clear for customers.
+## Example
 
-## Benefits
+```js
+class Pizzeria {
+  order() {
+    const pizza = this.makePizza(); // the factory method
+    return `${pizza}, baked and sliced`;
+  }
+}
 
-It simplifies the pizza ordering process by letting the pizza place handle the creation details, and you can easily get different pizzas without worrying about how they are made.
+class NaplesPizzeria extends Pizzeria {
+  makePizza() { return 'a thin one, with basil'; }
+}
 
-## Tradeoffs
+class ChicagoPizzeria extends Pizzeria {
+  makePizza() { return 'a deep one, with a fork'; }
+}
 
-While convenient for ordering pizzas, if you want to change the way a specific type of pizza is made, you may need to modify the pizza place's process (factory).
-
-## Code Example
-
-```python
-# Factory interface
-class PizzaFactory:
-    def create_pizza(self, toppings):
-        pass
-
-# Concrete factory for creating pizzas
-class SimplePizzaFactory(PizzaFactory):
-    def create_pizza(self, toppings):
-        return Pizza(toppings)
-
-# Product class
-class Pizza:
-    def __init__(self, toppings):
-        self.toppings = toppings
-
-    def bake(self):
-        print(f"Baking pizza with {', '.join(self.toppings)} toppings.")
-
-# Example usage
-pizza_factory = SimplePizzaFactory()
-custom_pizza = pizza_factory.create_pizza(["Pepperoni", "Mushrooms", "Cheese"])
-custom_pizza.bake()
+console.log(new NaplesPizzeria().order()); // a thin one, with basil, baked and sliced
 ```
 
-In this example, the `PizzaFactory` is the abstract factory, `SimplePizzaFactory` is the concrete factory, and `Pizza` is the product class. The client (customer) uses the factory to get a customized pizza without worrying about the pizza-making details.
+<Demo {...factoryMethod} />
 
-## Comparison to Abstract Factory
+## The everyday version
 
-The Factory Pattern focuses on creating individual objects without specifying their concrete classes.
-It serves as a centralized mechanism for object creation, providing a simple interface for creating instances.
+When people say "factory" at work, they usually mean something simpler: a function that picks what to make.
 
-In contrast, the Abstract Factory Pattern is designed to create families of related or dependent objects without specifying their concrete classes.
-It introduces an additional layer of abstraction, allowing the creation of entire families of objects that work together seamlessly.
+```js
+class CsvReader {}
+class JsonReader {}
 
-The Factory Pattern operates at a lower level, dealing with the creation of specific objects, while the Abstract Factory Pattern operates at a higher level, managing the creation of families of objects that share a common theme or purpose.
+function createReader(filename) {
+  if (filename.endsWith('.csv')) return new CsvReader();
+  if (filename.endsWith('.json')) return new JsonReader();
+  throw new Error(`Can't read ${filename}`);
+}
 
-The Factory Pattern simplifies object creation but may lack the ability to manage complex relationships between objects, a capability that the Abstract Factory Pattern provides.
+console.log(createReader('orders.csv')); // CsvReader {}
+```
+
+It isn't in the book, and it's the one you'll use most. The choice lives in one place, and nobody else has to know that there was one.
+
+## Good for
+
+- Frameworks, where you supply one piece and the framework does the rest
+- Keeping a messy "which one do I need?" decision out of the way
+
+## Watch out for
+
+- **Subclassing just to change one line.** Passing a function in is often lighter: `new Pizzeria(makeNaplesPizza)`.
+- **Factories that only call `new`.** If there's no decision, there's no need for one.
+
+## With AI
+
+Say "a function that returns the right reader for a filename", not "a factory". The first gets you eight lines. The second may get you an `AbstractReaderFactoryProvider`, and a feeling that you've been here before.
+
+## Try it
+
+Search for the same `if (type === ...)` in more than one file. Could one function make that decision for all of them?

@@ -1,84 +1,65 @@
-# Command Pattern
+---
+description: Turn an action into an object you can store, queue and undo. Fill a basket, then change your mind.
+cover: /img/patterns/command.webp
+---
 
-The Command Pattern is like giving your TV remote control to someone else to operate on your behalf. It allows you to encapsulate requests as objects, making it easy to send different commands without knowing the details of how they are executed. It's a way of turning actions into objects, providing flexibility and enabling features like undo/redo functionalities.
+import Demo from '@site/src/components/Patterns/Demo';
+import { command } from '@site/src/components/Patterns/behavioural';
 
-## Definition
+# Command
 
-The Command Pattern is a behavioral design pattern where an object represents a request, encapsulating all the information about the request, including the method call, the method arguments, and the receiver object. This pattern decouples the sender and receiver of a request, allowing command objects to be parameterized and queued for execution. It also provides support for undoable operations by storing the state necessary for reversal.
+Turn an action into an **object**, so you can keep it, send it somewhere, or undo it.
 
-## Considerations
+![A waitress holding up an order slip, with a silver cloche in the other hand](/img/patterns/command.webp)
 
-Considerations for the Command Pattern include designing clear interfaces for commands and ensuring that command objects have enough information to execute the request properly. It's crucial to manage the lifecycle of command objects, especially when implementing undo/redo functionality. Proper error handling and communication between the sender and receiver of commands are essential for maintaining a robust and reliable system.
+## The idea
 
-## Benefits
+In a diner you don't shout at the cook. Your order goes on a slip of paper. The slip can wait in a queue, be handed to any cook, be checked later when you're arguing about the bill, or be torn up. Calling a function can't do any of that. It just happens, and it's gone.
 
-The Command Pattern promotes flexibility by allowing the parameterization of objects with different requests. It supports undo/redo functionalities by encapsulating the necessary information to revert a command's effects. This pattern also enables the decoupling of the sender and receiver, making it easier to extend and maintain code by adding new commands without modifying existing code.
+## Example
 
-## Trade-offs
+```js
+const addItem = (basket, item) => ({
+  run: () => basket.push(item),
+  undo: () => basket.pop(),
+});
 
-While the Command Pattern provides flexibility, it may introduce a proliferation of command classes if there are numerous types of commands. It could also lead to increased memory usage due to the creation and retention of command objects. Developers need to balance the benefits of encapsulation and flexibility with the potential drawbacks of increased complexity.
+const basket = [];
+const history = [];
 
-## Practical Use-Case
+function run(command) {
+  command.run();
+  history.push(command);
+}
 
-**GUI Applications:**\
-In graphical user interface (GUI) applications, the Command Pattern can be employed to handle user interactions like button clicks and menu selections. Each command object encapsulates a specific action, allowing users to customize toolbar buttons and menu items. Undo/redo functionalities can be implemented by storing a history of executed commands.
+run(addItem(basket, 'teapot'));
+run(addItem(basket, 'cup'));
+history.pop().undo();
 
-## Code Example
-
-```python
-from abc import ABC, abstractmethod
-
-# Command: Command
-class Command(ABC):
-    @abstractmethod
-    def execute(self):
-        pass
-
-# Concrete Commands: LightOnCommand, LightOffCommand
-class LightOnCommand(Command):
-    def __init__(self, light):
-        self.light = light
-
-    def execute(self):
-        self.light.turn_on()
-
-class LightOffCommand(Command):
-    def __init__(self, light):
-        self.light = light
-
-    def execute(self):
-        self.light.turn_off()
-
-# Receiver: Light
-class Light:
-    def turn_on(self):
-        print("Light is ON")
-
-    def turn_off(self):
-        print("Light is OFF")
-
-# Invoker: RemoteControl
-class RemoteControl:
-    def __init__(self):
-        self.command = None
-
-    def set_command(self, command):
-        self.command = command
-
-    def press_button(self):
-        self.command.execute()
-
-# Client Code
-light = Light()
-light_on = LightOnCommand(light)
-light_off = LightOffCommand(light)
-
-remote = RemoteControl()
-remote.set_command(light_on)
-remote.press_button()  # Output: Light is ON
-
-remote.set_command(light_off)
-remote.press_button()  # Output: Light is OFF
+console.log(basket); // [ 'teapot' ]
 ```
 
-In this example, the Command Pattern is demonstrated with `Command` as the abstract command, `LightOnCommand` and `LightOffCommand` as concrete commands, `Light` as the receiver, and `RemoteControl` as the invoker. The client code configures the invoker with different commands, allowing the remote control to execute various actions on the light.
+The undo button only knows that commands have an `undo()`. It never learns what a teapot is.
+
+<Demo {...command} />
+
+## Good for
+
+- Undo and redo
+- Work that has to wait: job queues, retries, "send this at nine o'clock"
+- A record of who did what
+- One action with many buttons: a menu item, a toolbar icon and a keyboard shortcut
+
+## Watch out for
+
+- **Things you can't undo.** You can't un-send an email. The honest version is a new action that makes up for it, such as sending an apology.
+- **Undoing out of order.** Undo works backwards, one step at a time. Undoing only the third of seven is a much harder problem.
+- **Commands for everything.** If nobody needs to store, delay or undo it, call the function.
+
+## With AI
+
+When an AI agent wants to use a tool, it doesn't run anything itself. It writes a small message: this tool, with these arguments. Your code decides whether to run it. That's a command, and it's why you can show it to a person for approval, log it, or say no. If you build with agents, make as many of them undoable as you can.
+
+## Try it
+
+Think of a mistake your users make a lot. What would you need to have stored for "undo" to work?

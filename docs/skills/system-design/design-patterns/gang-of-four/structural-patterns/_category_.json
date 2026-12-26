@@ -1,7 +1,9 @@
 {
-  "label": "Structural Patterns",
+  "label": "Structural patterns",
   "position": 3,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/structural-patterns",
+    "description": "How things fit together."
   }
 }

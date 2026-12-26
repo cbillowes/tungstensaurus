@@ -1,58 +1,62 @@
-# Facade Pattern
+---
+description: Put one simple door in front of something complicated. First try to place an order without it.
+cover: /img/patterns/facade.webp
+---
 
-The Facade Pattern is like using a one-stop-shop service for various tasks, where you interact with a single simplified interface that takes care of complex operations behind the scenes. It provides a convenient way to access and manage different functionalities without dealing with the intricacies of each individual task. It's akin to pressing a button to start your car instead of manually engaging with all the internal mechanisms.
-
-## Definition
-
-The Facade Pattern is a structural design pattern that provides a simplified interface to a set of interfaces in a subsystem. It acts as a higher-level interface that makes it easier for clients to interact with a complex system by encapsulating the details of its components. This pattern involves a facade class that delegates tasks to various subsystem components, shielding clients from the complexities of the underlying system. Clients can access a unified interface provided by the facade, streamlining their interactions with the subsystem.
-
-## Considerations
-
-Considerations for the Facade Pattern include designing a clear and intuitive facade interface that hides the complexity of the subsystem. It's crucial to strike a balance between exposing enough functionality to clients and keeping the facade simple and easy to use. Proper documentation of the facade's interface is essential for client developers to understand how to interact with the subsystem effectively.
-
-## Benefits
-
-The Facade Pattern simplifies client code by providing a single entry point to a complex subsystem, reducing the learning curve for using the system. It shields clients from changes in the subsystem, allowing for easier maintenance and updates. The pattern enhances modularity by encapsulating subsystem components, promoting a more organized and manageable system architecture.
-
-## Trade-offs
-
-While the Facade Pattern simplifies client interactions, it may limit access to specific subsystem functionalities that clients might need. Developers should carefully design the facade to strike the right balance between simplicity and functionality. Overly complex facades could introduce a new layer of abstraction and potentially lead to maintenance challenges.
-
-## Real-World Example
-
-**Online Shopping Checkout:**\
-In an online shopping application, a checkout facade can simplify the process for customers. It provides a single interface for handling complex tasks such as processing payments, updating inventory, and generating order confirmations.
-
-## Code Example
-
-```python
-# Subsystem Components
-class Engine:
-    def start(self):
-        return "Engine started."
-
-class FuelInjector:
-    def inject_fuel(self):
-        return "Fuel injected."
-
-class IgnitionSystem:
-    def ignite(self):
-        return "Ignition system ignited."
+import Demo from '@site/src/components/Patterns/Demo';
+import { facade } from '@site/src/components/Patterns/structural';
 
 # Facade
-class CarFacade:
-    def __init__(self):
-        self.engine = Engine()
-        self.fuel_injector = FuelInjector()
-        self.ignition_system = IgnitionSystem()
 
-    def start_car(self):
-        return f"{self.engine.start()} {self.fuel_injector.inject_fuel()} {self.ignition_system.ignite()}"
+Put **one simple door** in front of something complicated.
 
-# Example usage
-car_facade = CarFacade()
-result = car_facade.start_car()
-print(result)  # Output: Engine started. Fuel injected. Ignition system ignited.
+![A calm receptionist behind a desk with one big button, and chaos spilling out at the back](/img/patterns/facade.webp)
+
+## The idea
+
+You ask the receptionist for a taxi. You don't want to hear about the phone system, the taxi company or the argument about the invoice. Behind the desk it's all still there. It just isn't your problem.
+
+## Example
+
+```js
+const stock = { reserve: (order) => console.log(`reserved ${order.item}`) };
+const payments = { charge: (order) => console.log(`charged €${order.total}`) };
+const shipping = { book: () => console.log('van booked') };
+
+const shop = {
+  placeOrder(order) {
+    stock.reserve(order);
+    payments.charge(order);
+    shipping.book(order);
+    return 'ordered';
+  },
+};
+
+console.log(shop.placeOrder({ item: 'teapot', total: 20 })); // ...ordered
 ```
 
-In this example, the Facade Pattern is demonstrated with a CarFacade class, providing a simplified interface to start a car by delegating tasks to the underlying subsystem components. Clients can interact with the CarFacade without needing to understand the complexities of the engine, fuel injector, and ignition system.
+<Demo {...facade} />
+
+## Good for
+
+- Steps that always go together, in an order that matters
+- Big libraries of which you need a tenth
+- Old systems. Put a clean door on the front, then tidy up behind it.
+
+## Watch out for
+
+- **A door that turns into the whole building.** If everything goes through `shop`, and `shop` does everything, you've built a very large class.
+- **Locking the back door.** Somebody will need a detail one day. Let them reach it, without making everyone else learn it.
+- **Hiding failures.** If payment works and shipping fails, what should `placeOrder` do? A simple door still has to give an honest answer.
+
+## Where you'll meet it
+
+Every library that's a pleasure to use. `fetch()` hides DNS, TCP, TLS and HTTP, and you have hardly thought about any of them today.
+
+## With AI
+
+A clear facade is one of the kindest things you can do for an AI assistant. It finds `shop.placeOrder()`, uses it, and never learns enough about the insides to get them wrong. Without one, it copies the steps from another file, or most of them.
+
+## Try it
+
+Which three or four calls always appear together in your code? Is there a file where somebody forgot one?

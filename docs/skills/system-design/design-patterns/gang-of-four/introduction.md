@@ -1,62 +1,48 @@
 ---
 sidebar_position: 1
+description: 23 famous patterns from 1994, which ones you'll really meet, and a way to find one by the problem you have.
+cover: /img/patterns/gang-of-four.webp
 ---
+
+import Finder from '@site/src/components/Patterns/Finder';
 
 # Introduction
 
-The Gang of Four (GoF) refers to a group of four software engineers who authored the influential book "Design Patterns: Elements of Reusable Object-Oriented Software."
+In 1994, Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides published *Design Patterns: Elements of Reusable Object-Oriented Software*. The title was a mouthful, so everyone called them the **Gang of Four**.
 
-Published in 1994, the book is a seminal work in the field of software engineering and design patterns. The Gang of Four consists of Erich Gamma, Richard Helm, Ralph Johnson, and John Vlissides.
+![Four raccoons in leather jackets, one of them holding a thick old book](/img/patterns/gang-of-four.webp)
 
-In their book, they systematically cataloged and described 23 design patterns that have since become fundamental concepts in object-oriented software design, providing a common language and set of solutions for recurring design problems.
-The Gang of Four's contributions have significantly influenced the development of software engineering principles and best practices.
+They didn't invent the 23 patterns. They noticed them, in code that already worked, and gave them names.
 
-![Gang of Four Book Cover](img/book-cover.jpg)
+## The three families
 
-<iframe style={{
-  width: "100%",
-  height: "500px",
-  maxWeight: "960px"
-}} src="https://www.youtube.com/embed/YMAwgRwjEOQ" title="5 Design Patterns That Are ACTUALLY Used By Developers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+- **[Creational](creational-patterns/introduction.md):** how things get made
+- **[Structural](structural-patterns/introduction.md):** how things fit together
+- **[Behavioural](behavioral-patterns/introduction.md):** how things talk to each other
 
-## Design Patterns
+## What's your problem?
 
-The Gang of Four design patterns can be categorized into three main groups: creational, structural, and behavioral. Here are the names of the 23 patterns in their respective categories:
+Start with the problem, because that's how it works on a Tuesday afternoon. Nobody has ever been asked to "add a flyweight".
 
-### Creational Patterns
+<Finder />
 
-1. Abstract Factory
-2. Builder
-3. Prototype
-4. Singleton
-5. Factory Method
+## Are they still worth learning?
 
-### Structural Patterns
+Yes, though not all of them, and not all in the same way.
 
-6. Adapter
-7. Bridge
-8. Composite
-9. Decorator
-10. Facade
-11. Flyweight
-12. Proxy
+- **Some disappeared into the languages.** Iterator is a `for` loop now. Strategy is often just a function you pass along.
+- **Some are everywhere.** Adapter, decorator, facade, observer and proxy turn up in nearly every codebase, usually without a name tag.
+- **Some are rare.** You could have a fine career without writing a visitor. It still helps to recognise one when it's walking towards you.
 
-### Behavioral Patterns
+So learn to **recognise** all 23, and get comfortable **using** about eight. The introduction to each family tells you which.
 
-13. Chain of Responsibility
-14. Command
-15. Interpreter
-16. Iterator
-17. Mediator
-18. Memento
-19. Observer
-20. State
-21. Strategy
-22. Template Method
-23. Visitor
+## With AI
 
-## Resources
+You don't have to memorise the class diagrams any more, because AI can produce any of these in seconds. What it can't tell is whether your team will be glad about it in a year. Use the names to be precise ("wrap this in an adapter, keep the interface as it is"), and ask for the version that suits your language. Many of the examples it learned from are Java from 2004.
 
-- [Design Patterns for Humans](https://roadmap.sh/guides/design-patterns-for-humans) - Roadmap.sh
-- [Gangs of Four (GoF) Design Patterns](https://www.digitalocean.com/community/tutorials/gangs-of-four-gof-design-patterns) - DigitalOcean
-- [Gang of Four (GOF) Design Patterns](https://www.geeksforgeeks.org/gang-of-four-gof-design-patterns/) - GeeksforGeeks
+## Read more
+
+- [Refactoring.Guru's catalogue](https://refactoring.guru/design-patterns/catalog), the friendliest reference there is
+- [Design Patterns for Humans](https://roadmap.sh/guides/design-patterns-for-humans) on roadmap.sh
+- [5 design patterns that are actually used by developers](https://www.youtube.com/watch?v=YMAwgRwjEOQ), a short video
+- The book itself. It's drier than this page, but it's honest about the downsides of every pattern.

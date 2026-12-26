@@ -1,66 +1,75 @@
 ---
 sidebar_position: 1
+description: Five principles for code that's easier to change, in one line each, plus when to leave them alone.
+cover: /img/patterns/solid.webp
 ---
+
+import Scenarios from '@site/src/components/Scenarios';
 
 # Introduction
 
-SOLID is an acronym that represents a set of design principles for writing maintainable and scalable software. These principles were introduced by Robert C. Martin and are widely used in object-oriented programming.
+SOLID is five principles for keeping code easy to change. Robert C. Martin collected them, and Michael Feathers noticed that they spelled something.
 
-<iframe style={{
-  width: "100%",
-  height: "500px",
-  maxWidth: "960px"
-}} src="https://www.youtube.com/embed/kF7rQmSRlq0" title="SOLID Principles: Do You Really Understand Them?" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+![A stonemason sitting proudly on a stack of stone blocks](/img/patterns/solid.webp)
 
-## Principles
+| | Principle | In one line |
+| --- | --- | --- |
+| **S** | [Single Responsibility](srp.md) | Answer to one group of people |
+| **O** | [Open/Closed](ocp.md) | Add new things without editing the old ones |
+| **L** | [Liskov Substitution](lsp.md) | If it claims to be a duck, it had better quack |
+| **I** | [Interface Segregation](isp.md) | Don't ask for more than you need |
+| **D** | [Dependency Inversion](dip.md) | Let the important code set the terms |
 
-### Single Responsibility Principle (SRP)
+They were written for classes, but the ideas fit functions, modules and whole services too. All five are really about the same question: **when something changes, how much else has to change with it?**
 
-A class should have only one reason to change, meaning that it should have only one responsibility or concern. Everything it does should be closely related to avoid bloated code.
+## They're advice, not law
 
-### Open/Closed Principle (OCP)
+Following all five everywhere gives you a hundred tiny files and a headache. They cost something, so spend them where change happens:
 
-Software entities (classes, modules, functions, etc.) should be open for extension but closed for modification. This means that you can add new functionality without changing existing code.
+- **A script you'll run twice?** Skip them.
+- **Code that changes every sprint?** This is what they're for.
+- **Old, ugly code nobody has touched since 2019?** It works. Walk away slowly.
 
-### Liskov Substitution Principle (LSP)
+## Which one is it?
 
-Subtypes must be substitutable for their base types without altering the correctness of the program. If a class is a subtype of another class, it should be able to replace the parent class without affecting the program's behavior.
+<Scenarios
+  done="In a real review, describe the problem and leave the letter out. “This breaks when tax changes” beats “this violates SRP”."
+  items={[
+    {
+      question: 'Every new country means editing the same 300-line switch statement.',
+      options: [
+        { answer: 'Open/Closed', senior: true, reply: 'Move each country into its own entry, so adding one doesn’t touch the others. It’s worth it because countries keep arriving.' },
+        { answer: 'Liskov Substitution', reply: 'That one is about subclasses that break promises. Nobody has promised anything here, and that may be the problem.' },
+        { answer: 'Interface Segregation', reply: 'That’s about asking for too much. This is about editing too much.' },
+      ],
+    },
+    {
+      question: 'You can’t test the order logic without a real email server.',
+      options: [
+        { answer: 'Single Responsibility', reply: 'Close. Splitting the class helps, but if the order code still creates the email client itself, you still need the server.' },
+        { answer: 'Dependency Inversion', senior: true, reply: 'Let the order code say what it needs, and hand it something that fits. In a test, that’s a fake.' },
+        { answer: 'Buy a real email server for the tests.', reply: 'And one day it will email 40,000 customers "asdf".' },
+      ],
+    },
+    {
+      question: 'ReadOnlyList extends List, and its add() throws an error.',
+      options: [
+        { answer: 'Liskov Substitution', senior: true, reply: 'It says it’s a List and doesn’t behave like one. Any code that takes a List now has a trap in it.' },
+        { answer: 'Open/Closed', reply: 'It did extend without modifying! Unfortunately it extended the class in the wrong direction.' },
+        { answer: 'It’s fine, the name says so.', reply: 'The code that receives it only sees "List". Nobody reads out the name.' },
+      ],
+    },
+  ]}
+/>
 
-### Interface Segregation Principle (ISP)
+## With AI
 
-A client should not be forced to implement interfaces it does not use. It is better to have several small, specific interfaces rather than a large, general one.
+Well-separated code matters more now, not less. An AI assistant works best when a change fits in a few small files with clear names, for the same reason you do. A 3,000-line class confuses both of you.
 
-### Dependency Inversion Principle (DIP)
+"Make this SOLID" is a poor prompt, though. You'll get every principle at once, applied with enthusiasm. Name the pain instead: "I can't test this without the database."
 
-High-level modules should not depend on low-level modules. Both should depend on abstractions, and abstractions should not depend on details; details should depend on abstractions.
+## Read more
 
-These principles aim to improve the design, flexibility, and maintainability of software by promoting modular, loosely coupled, and easily extendable code.
-
-## Considerations
-
-The SOLID principles are not a silver bullet. While they provide valuable guidelines for designing maintainable and scalable software, they are not universally applicable to every situation.
-The effectiveness of applying these principles depends on the context of the project, the specific requirements, and the overall goals.
-
-- **Contextual Dependence:**\
-  The suitability of SOLID principles varies based on the size, complexity, and nature of the project. What works well for a large enterprise application might not be necessary for a small, straightforward project.
-
-- **Trade-offs with Other Principles:**\
-  SOLID principles need to be balanced with other design principles, and there may be situations where a trade-off is necessary to meet specific project constraints or requirements.
-
-- **Learning Curve:**\
-  Implementing SOLID principles effectively requires a solid understanding of object-oriented design principles. Teams that are new to these concepts may face a learning curve, and overemphasizing SOLID principles without practical considerations can lead to code that is unnecessarily complex.
-
-- **Project Size and Scope:**\
-  For smaller projects, the overhead of strictly adhering to all SOLID principles may not be justified. There might be cases where simplicity and pragmatism are more important than strictly following every guideline.
-
-- **Domain-Specific Considerations:**\
-  The nature of the domain or industry may influence the relevance and applicability of SOLID principles. Some domains may have unique requirements that don't align perfectly with SOLID guidelines.
-
-While SOLID principles provide a valuable foundation for good software design, developers should view them as tools in a broader set of practices. Pragmatic application and consideration of the specific needs of a project are essential. It's advisable to adapt and customize these principles based on the unique challenges and requirements of each software development scenario.
-
-## Resources
-
-- [SOLID: The First 5 Principles of Object Oriented Design](https://www.digitalocean.com/community/conceptual-articles/s-o-l-i-d-the-first-five-principles-of-object-oriented-design) - DigitalOcean
-- [The SOLID Principles of Object-Oriented Programming Explained in Plain English](https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/) - freeCodeCamp
-- [SOLID Principle in Programming: Understand With Real Life Examples](https://www.geeksforgeeks.org/solid-principle-in-programming-understand-with-real-life-examples/) - GeeksforGeeks article
-- [What are the SOLID principles in Java?](https://www.educative.io/answers/what-are-the-solid-principles-in-java) - Educative.io
+- [SOLID Principles: Do You Really Understand Them?](https://www.youtube.com/watch?v=kF7rQmSRlq0), a short video
+- [The SOLID principles explained in plain English](https://www.freecodecamp.org/news/solid-principles-explained-in-plain-english/) on freeCodeCamp
+- [CUPID, for joyful coding](https://dannorth.net/cupid-for-joyful-coding/) by Dan North, who thinks we can do better
