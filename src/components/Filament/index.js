@@ -3,6 +3,7 @@ import clsx from 'clsx';
 import Heading from '@theme/Heading';
 import Link from '@docusaurus/Link';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import { withCampaign } from '@site/src/lib/campaign';
 import { coil } from './coil';
 import { heatAt, noteAt, MAX, MELTING, OPERATING, ROOM } from './heat';
 import styles from './styles.module.css';
@@ -99,7 +100,7 @@ export default function Filament() {
             <Link className={styles.primary} to="/docs/quest/introduction">
               Start the quest
             </Link>
-            <Link className={styles.secondary} href="https://roadmap.sh">
+            <Link className={styles.secondary} href={withCampaign('https://roadmap.sh', 'homepage')}>
               Not my career path
             </Link>
           </div>

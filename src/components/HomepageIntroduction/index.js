@@ -1,4 +1,5 @@
 import Heading from '@theme/Heading';
+import { withCampaign } from '@site/src/lib/campaign';
 import styles from './styles.module.css';
 
 const PROPERTIES = [
@@ -18,7 +19,7 @@ const QUESTIONS = [
           CoPilot being an 🍑 says that "if you are asking yourself this
           question, the answer is probably no. If you are not sure, you are not
           senior." I suppose it could be true to a degree, perhaps. Or{' '}
-          <a href="https://curiousprogrammer.dev/blog/the-imposter-within/">
+          <a href={withCampaign('https://curiousprogrammer.dev/blog/the-impostor-within/', 'homepage')}>
             maybe not
           </a>{' '}
           entirely. What are your thoughts?

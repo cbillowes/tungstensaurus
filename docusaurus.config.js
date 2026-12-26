@@ -4,7 +4,10 @@
 // There are various equivalent ways to declare your Docusaurus config.
 // See: https://docusaurus.io/docs/api/docusaurus-config
 
+import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
+import rehypeCampaigns from './plugins/rehypeCampaigns.js';
+import { withCampaign } from './src/lib/campaign.js';
 
 /** @type {import('@docusaurus/types').Config} */
 const config = {
@@ -60,6 +63,9 @@ const config = {
       ({
         docs: {
           sidebarPath: './sidebars.js',
+          rehypePlugins: [
+            [rehypeCampaigns, { docsDir: path.resolve('docs') }],
+          ],
         },
         blog: false,
         theme: {
@@ -103,12 +109,12 @@ const config = {
             label: 'Resources',
           },
           {
-            href: 'https://curiousprogrammer.dev',
+            href: withCampaign('https://curiousprogrammer.dev', 'navbar'),
             label: 'Blog',
             position: 'right',
           },
           {
-            href: 'https://github.com/cbillowes/tungstensaurus',
+            href: withCampaign('https://github.com/cbillowes/tungstensaurus', 'navbar'),
             label: 'GitHub',
             position: 'right',
           },
@@ -122,11 +128,11 @@ const config = {
             items: [
               {
                 label: 'Blog',
-                href: 'https://curiousprogrammer.dev',
+                href: withCampaign('https://curiousprogrammer.dev', 'footer'),
               },
               {
                 label: 'GitHub',
-                href: 'https://github.com/cbillowes',
+                href: withCampaign('https://github.com/cbillowes', 'footer'),
               },
             ],
           },
@@ -152,16 +158,16 @@ const config = {
             items: [
               {
                 label: 'ByteByteGo',
-                href: 'https://bytebytego.com/',
+                href: withCampaign('https://bytebytego.com/', 'footer'),
               },
               {
                 label: 'roadmap.sh',
-                href: 'https://roadmap.sh',
+                href: withCampaign('https://roadmap.sh', 'footer'),
               },
             ],
           },
         ],
-        copyright: `Copyright © ${new Date().getFullYear()} <a href="https://curiousprogrammer.dev">Curious Programmer</a> - Tungstensaurus. Built with ❤ by Clarice Bouwer using Docusaurus.`,
+        copyright: `Copyright © ${new Date().getFullYear()} <a href="${withCampaign('https://curiousprogrammer.dev', 'footer')}">Curious Programmer</a> - Tungstensaurus. Built with ❤ by Clarice Bouwer using Docusaurus.`,
       },
       prism: {
         theme: prismThemes.oneLight,
