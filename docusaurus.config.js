@@ -86,6 +86,15 @@ const config = {
       colorMode: {
         respectPrefersColorScheme: true,
       },
+      algolia: {
+        appId: '9C6KP9D9BA',
+        // Search-only key, safe to publish. Never put the admin key here.
+        apiKey: '0af424c16b41365f5fd6d7c99d14f7ce',
+        indexName: 'up',
+        // Filters results by language and docs version. This site has one of
+        // each, and records without those tags would never show up.
+        contextualSearch: false,
+      },
       navbar: {
         title: 'Tungstensaurus',
         logo: {

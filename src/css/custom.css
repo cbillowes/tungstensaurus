@@ -161,6 +161,40 @@ kbd {
   padding-inline: 0.25rem;
 }
 
+/* Search. DocSearch sets its dark colours on html[data-theme='dark'], so this
+   needs a stronger selector to apply in both modes. */
+html[data-theme]:root {
+  --docsearch-primary-color: var(--ifm-color-primary);
+  --docsearch-highlight-color: var(--ifm-color-primary);
+  --docsearch-focus-color: var(--ifm-color-primary);
+  --docsearch-soft-primary-color: var(--surface);
+  --docsearch-hit-highlight-color: var(--surface);
+  --docsearch-text-color: var(--ifm-font-color-base);
+  --docsearch-secondary-text-color: var(--ifm-color-content-secondary);
+  --docsearch-muted-color: var(--ifm-color-content-secondary);
+  --docsearch-icon-color: var(--ifm-color-content-secondary);
+  --docsearch-hit-color: var(--ifm-font-color-base);
+  --docsearch-subtle-color: var(--line);
+  --docsearch-background-color: var(--surface);
+  --docsearch-modal-background: var(--ifm-background-color);
+  --docsearch-searchbox-background: var(--ifm-background-color);
+  --docsearch-searchbox-focus-background: var(--ifm-background-color);
+  --docsearch-hit-background: var(--ifm-background-color);
+  --docsearch-footer-background: var(--surface);
+  --docsearch-footer-shadow: 0 -1px 0 0 var(--line);
+  --docsearch-key-background: var(--surface);
+  --docsearch-key-color: var(--ifm-color-content-secondary);
+  --docsearch-search-button-background: var(--surface);
+  --docsearch-search-button-text-color: var(--ifm-color-content-secondary);
+  --docsearch-border-radius: var(--ifm-global-radius);
+}
+
+/* The search box is the only field in the dialog and always has focus, so the
+   ring adds nothing and runs into the icon beside it. */
+.DocSearch-Input:focus-visible {
+  outline: none;
+}
+
 /* A filament under the navbar that heats up as you read down a page. */
 @supports (animation-timeline: scroll()) {
   .docs-doc-page .navbar::after {
