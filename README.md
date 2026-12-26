@@ -12,7 +12,7 @@ Being self-aware and open to growth opportunities can contribute positively to y
 
 ## Development
 
-You need Node.js 22 or newer and [pnpm](https://pnpm.io/installation).
+You need Node.js 26 or newer and [pnpm](https://pnpm.io/installation).
 
 ```sh
 pnpm install
