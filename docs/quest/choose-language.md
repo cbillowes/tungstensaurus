@@ -301,7 +301,7 @@ In the whimsical world of type systems, each group has its quirks and charms. Ch
 
 ## Paradigms
 
-Programming paradigms are like fashion styles for your code – each with its own flair, rules, and runway. Here's a glamorous showcase of major programming paradigms:
+Programming paradigms are like fashion styles for your code – each with its own flair, rules, and runway. Here's a glamorous showcase of major programming paradigms. For examples and trade-offs, see [Paradigms](../skills/paradigms/introduction.md):
 
 ### Imperative Programming
 

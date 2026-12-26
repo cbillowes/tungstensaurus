@@ -79,7 +79,8 @@
 
 [data-group='quest'] { --hue: 95; }
 [data-group='system'] { --hue: 245; }
-[data-group='solid'] { --hue: 290; }
+[data-group='paradigms'] { --hue: 122; }
+[data-group='principles'] { --hue: 290; }
 [data-group='patterns'] { --hue: 330; }
 [data-group='fundamentals'] { --hue: 195; }
 [data-group='concepts'] { --hue: 150; }

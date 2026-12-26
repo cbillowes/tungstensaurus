@@ -11,7 +11,8 @@ const WORDS_PER_MINUTE = 220;
 /** First matching prefix wins. The order here is also the order in the table. */
 const GROUPS = [
   { id: 'quest', label: 'Quest', prefixes: ['quest'] },
-  { id: 'solid', label: 'SOLID', prefixes: ['skills/system-design/design-patterns/solid-principles'] },
+  { id: 'paradigms', label: 'Paradigms', prefixes: ['skills/paradigms'] },
+  { id: 'principles', label: 'Principles', prefixes: ['skills/system-design/design-patterns/solid-principles'] },
   { id: 'patterns', label: 'Design patterns', prefixes: ['skills/system-design/design-patterns'] },
   { id: 'system', label: 'System design', prefixes: ['skills/system-design'] },
   { id: 'fundamentals', label: 'Algorithms & data', prefixes: ['skills/fundamentals'] },
@@ -26,12 +27,12 @@ const GROUPS = [
 // Senior topics come last: they're the heavy elements, and adding more
 // doesn't renumber anything else.
 const TABLE_ORDER = [
-  'quest', 'system', 'solid', 'patterns', 'fundamentals', 'concepts', 'resources',
+  'quest', 'system', 'paradigms', 'principles', 'patterns', 'fundamentals', 'concepts', 'resources',
   'senior', 'architecture', 'evolving', 'leadership',
 ];
 
 const groupOf = (dir) =>
-  GROUPS.find((g) => g.prefixes.some((p) => dir === p || dir.startsWith(`${p}/`))) ?? GROUPS[5];
+  GROUPS.find((g) => g.prefixes.some((p) => dir === p || dir.startsWith(`${p}/`))) ?? GROUPS.find((g) => g.id === 'concepts');
 
 const sentence = (slug) => {
   const text = slug.replace(/-/g, ' ');
