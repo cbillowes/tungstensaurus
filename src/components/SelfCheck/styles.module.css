@@ -229,3 +229,60 @@
   gap: 0.5rem 1rem;
   min-height: 2.4rem;
 }
+
+.expectation {
+  max-width: 72ch;
+  margin-bottom: 2.5rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+}
+
+.expectation:focus {
+  outline: none;
+}
+
+.expectation:focus h3 {
+  text-decoration: underline;
+  text-decoration-color: var(--heat-deep);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.25em;
+}
+
+.example > span {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.example textarea {
+  display: block;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.example textarea::placeholder {
+  color: var(--ifm-color-content-secondary);
+  opacity: 1;
+}
+
+.notes {
+  margin-bottom: 1rem;
+}
+
+.notes dd {
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.copied:empty {
+  display: none;
+}

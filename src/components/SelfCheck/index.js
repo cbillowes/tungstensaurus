@@ -205,3 +205,95 @@ export function Check({ id, children }) {
     </label>
   );
 }
+
+/** Wraps every <Expectation> and the <ExampleNotes> that gathers them up. */
+export function Examples({ children }) {
+  return <Group.Provider value={useGroup()}>{children}</Group.Provider>;
+}
+
+/** Something people expect, with room for the reader's own example of it. */
+export function Expectation({ id, name, children }) {
+  const answers = useAnswers();
+  useItem(id, name);
+
+  return (
+    <div className={styles.expectation} id={`skill-${id}`} tabIndex={-1}>
+      {children}
+      <label className={styles.example}>
+        <span>Your recent example</span>
+        <textarea
+          rows={2}
+          value={answers[id] ?? ''}
+          placeholder="What you did, and what changed because of it"
+          onChange={(event) => answer(id, event.target.value)}
+        />
+      </label>
+    </div>
+  );
+}
+
+export function ExampleNotes() {
+  const { items } = useContext(Group);
+  const answers = useAnswers();
+  const [copied, setCopied] = useState(null);
+
+  const textOf = ({ id }) => (answers[id] ?? '').trim();
+  const written = items.filter(textOf);
+  const missing = items.filter((item) => !textOf(item));
+  const notes = [
+    ...written.map((item) => `${item.name}\n${textOf(item)}`),
+    missing.length > 0 &&
+      `Where I'd like more experience\n${missing.map(({ name }) => `- ${name}`).join('\n')}`,
+  ].filter(Boolean).join('\n\n');
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(notes);
+      setCopied({ notes, message: 'Copied. Paste it into your next one-to-one.' });
+    } catch {
+      setCopied({ notes, message: 'Your browser blocked the copy. Select the notes above instead.' });
+    }
+  };
+
+  const clear = () => {
+    if (window.confirm('Delete all the examples you wrote on this page?')) {
+      clearAnswers(items.map(({ id }) => id));
+    }
+  };
+
+  return (
+    <div className={styles.results}>
+      {written.length === 0 ? (
+        <p>Nothing here yet. Add an example to any expectation above and it will show up.</p>
+      ) : (
+        <>
+          <p>
+            <strong>{written.length} of {items.length} have an example.</strong>{' '}
+            {missing.length > 0
+              ? 'The rest are your shopping list, not your failings.'
+              : 'That’s a very strong case. Go and have the conversation.'}
+          </p>
+          <dl className={styles.notes}>
+            {written.map((item) => (
+              <div key={item.id}>
+                <dt><SkillLink {...item} /></dt>
+                <dd>{textOf(item)}</dd>
+              </div>
+            ))}
+          </dl>
+          <SkillLinks title="Still looking for an example" skills={missing} />
+          <div className={styles.actions}>
+            <button type="button" className={styles.primary} onClick={copy}>
+              Copy my notes
+            </button>
+            <button type="button" onClick={clear}>Clear my examples</button>
+          </div>
+        </>
+      )}
+      <p role="status" className={styles.copied}>
+        {copied?.notes === notes && copied.message}
+      </p>
+      <p className={styles.note}>Your examples stay in this browser. Nobody else sees them.</p>
+    </div>
+  );
+}
