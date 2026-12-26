@@ -21,6 +21,9 @@ const config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/',
+  // Netlify redirects to URLs that end in a slash. Canonical URLs have to match,
+  // or crawlers such as Algolia's skip every page but the homepage.
+  trailingSlash: true,
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
