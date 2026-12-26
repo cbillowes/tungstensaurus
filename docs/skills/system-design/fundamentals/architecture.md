@@ -1,257 +1,140 @@
+---
+description: Monoliths, microservices, events and hexagons. What each shape is good at, what it costs and how to choose without following the crowd.
+cover: /img/system-design/architecture.webp
+---
+
+import Scenarios from '@site/src/components/Scenarios';
+import { Check, Checklist } from '@site/src/components/SelfCheck';
+
 # Architecture
 
-Scalability in the context of software and system architecture refers to the ability of a system to handle an increasing amount of workload or demand by adding resources or adapting to the growing needs efficiently.
-Achieving scalability is crucial for ensuring that a system can grow and perform well as user numbers, data, or transaction volumes increase.
+Architecture is the set of decisions that are annoying to change later. Everything else is just code.
 
-## Monolithic
+Most of it comes down to one question: **where do you draw the lines?** Draw them well and each team can work without tripping over the others. Draw them badly and changing a button takes three teams and a calendar invite.
 
-The entire application is designed as a single, tightly integrated unit.
+![A beekeeper holding a honeycomb made of large, separate, glowing rooms](/img/system-design/architecture.webp)
 
-### Considerations
+There are two kinds of line: between things you deploy, and inside the code. People mix them up all the time, so let's take them one by one.
 
-:::tip[Pros]
+## What do you deploy?
 
-- Simple to develop and deploy.
-- Easier to maintain in smaller applications.
+| Shape | What it is | Good when | The catch |
+| --- | --- | --- | --- |
+| **Monolith** | One application, deployed in one go | You're starting out, or your team is small | Without lines inside, everything ends up touching everything |
+| **Modular monolith** | One application with firm walls inside | Several people or teams share one codebase | Someone has to defend the walls |
+| **Microservices** | Many small applications that talk over a network | Teams need to release without waiting for each other | You've swapped function calls for a network, which fails |
+| **Serverless functions** | Small pieces of code that run when something happens | Work comes in bursts, or glues other things together | Harder to test, follow and move |
 
-:::
+The arrows between those boxes can be drawn in two ways. **Ask and wait** is simple to follow, but you're stuck if nobody answers. **Announce and move on**, or [event-driven](../../paradigms/event-driven.md), keeps things apart, but good luck finding out who's listening.
 
-:::danger[Trade-offs]
+### Start with one
 
-- Increased complexity.
-- Limited scalability and flexibility.
-- Difficult to maintain and scale.
-- A single point of failure can bring down the entire system.
+If you don't know which to choose, choose the monolith, with walls. You can [split it later](https://martinfowler.com/bliki/MonolithFirst.html), when you know where the lines belong. Shopify runs one of the largest Ruby on Rails applications around and [chose walls over splitting it up](https://shopify.engineering/shopify-monolith).
 
-:::
+Microservices mostly solve a people problem: too many teams, one release queue. If you've got one team, you'd be paying for [all the hard parts](https://martinfowler.com/articles/microservice-trade-offs.html) without the reason to have them.
 
-### Resources
+A warning sign is the **distributed monolith**: lots of services that all have to be released together. It has every disadvantage of both, and it's surprisingly easy to build.
 
-- [Pattern: Monolithic Architecture](https://microservices.io/patterns/monolithic.html)
+## What's inside?
 
-## Polylith
+These work in a monolith and in a microservice alike. The more rules your business has, the more they help.
 
-Polylith is a software architecture that applies functional thinking at the system scale.
-It helps us build simple, maintainable, testable, and scalable backend systems.
-It emphasizes building applications as a collection of independently deployable components.
+<details>
+<summary>**Layers:** each one only talks to the one below</summary>
 
-### Considerations
+Usually that's the screen, then the business rules, then the database. Everyone understands it on their first day.
 
-:::tip[Pros]
+**Watch out for** changes that touch every layer to add one field, and business rules that quietly slide down into the database code.
 
-- Improved scalability and flexibility.
-- Independent deployment of components.
-- Decentralized data management.
-- Promotes reusability and maintainability.
-- Components can be developed using different technologies.
+</details>
 
-:::
+<details>
+<summary>**MVC:** separate the data, the screen and the traffic control</summary>
 
-:::danger[Trade-offs]
+Models hold data and rules, views show it and controllers connect the two. Rails, Django (which uses different names), Laravel and Spring MVC all work roughly like this.
 
-- Increased complexity. The increased number of components and the need to define clear interfaces can introduce additional complexity, especially in large systems.
-- Learning curve. The adoption may require developers to learn new concepts and adapt to a different way of structuring applications, potentially leading to a steeper learning curve.
+**Watch out for** the controller that does everything. There's one in every codebase. You're probably thinking of it now.
 
-:::
+</details>
 
-### Resources
+<details>
+<summary>**Hexagonal or Clean Architecture:** keep the business rules in the middle</summary>
 
-<iframe style={{"width": "100%", "max-width": "960px", "height": "500px"}} src="https://www.youtube.com/embed/Xz8slbpGvnk" title="Polylith in a Nutshell" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+The rules in the middle know nothing about the database, the web framework or the payment provider. Those plug in from outside, so you can test the rules quickly and replace the rest. Alistair Cockburn's [original article](https://alistair.cockburn.us/hexagonal-architecture) is still a good read.
 
-<iframe style={{"width": "100%", "max-width": "960px", "height": "500px"}} src="https://www.youtube.com/embed/pebwHmibla4" title="Polylith - the last architecture you will ever need by Joakim Tengstrand and Furkan Bayraktar" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+**Watch out for** using it when there aren't any rules. If your application saves a form and shows it again, you'll write six files to move one name.
 
-## Clean Architecture
+</details>
 
-Clean Architecture is a software design concept that emphasizes organizing code in a way that prioritizes separation of concerns and maintainability.
+<details>
+<summary>**Slices:** one folder for each thing users can do</summary>
 
-It consists of concentric circles representing different layers, with the innermost circle containing the core business logic, surrounded by layers such as interfaces, controllers, and frameworks.
+Everything for "refund an order" lives together, instead of being spread over folders for controllers, services and helpers. A change usually stays in one place. That suits AI agents too, because they need to read less to be useful.
 
-This design allows the business logic to remain independent of external frameworks, making it more adaptable to changes.
+**Watch out for** copies of the same rule in several slices. Some repetition is fine. Two different ways to calculate tax isn't.
 
-For example, a web application following Clean Architecture might have a core business logic layer handling user interactions, which is shielded from the specifics of the web framework or database implementation, promoting a modular and testable codebase.
+</details>
 
-### Considerations
+<details>
+<summary>**Polylith:** small bricks, put together in different ways</summary>
 
-- Independence of frameworks and databases from the core.
-- Easily testable and maintainable.
-- Supports evolutionary design.
+You keep all the code in one place as small components, then choose which ones go into each thing you deploy. You can work as if it's one application and still release several. It started in Clojure, and there's a [short introduction](https://www.youtube.com/watch?v=Xz8slbpGvnk) and a [longer talk](https://www.youtube.com/watch?v=pebwHmibla4), as well as the [documentation](https://polylith.gitbook.io/polylith).
 
-:::tip[Pros]
+**Watch out for** the learning curve. New people won't have seen it before, so budget some time and a whiteboard.
 
-- Separation of concerns.
-- Modularity and reusability.
-- Well-suited for large-scale applications.
-- Promotes testability and maintainability.
-- Independent of external frameworks and databases.
-- Supports evolutionary design.
+</details>
 
-:::
+## What would you do?
 
-:::danger[Trade-offs]
+<Scenarios
+  done="The best shape is the one your team can explain, change and look after. Fashion comes last."
+  items={[
+    {
+      question: 'You’re starting a new product with three engineers. The CTO read an article about microservices.',
+      options: [
+        { answer: 'Build one application with clear modules, and say when you’d split it.', senior: true, reply: 'You’ve said yes to the idea and no to the bill. "When two teams keep blocking each other" is a much better trigger than an article.' },
+        { answer: 'Build eight services, so you’re ready to grow.', reply: 'That’s nearly three services each. You’ll be running infrastructure instead of finding out whether anyone wants the product.' },
+        { answer: 'Explain why the article is wrong.', reply: 'It may be right, for the company that wrote it. Talk about your three engineers instead.' },
+      ],
+    },
+    {
+      question: 'Two services always have to be deployed together, or something breaks.',
+      options: [
+        { answer: 'Write a script that deploys both.', reply: 'It works, and it hides the problem. You’re now maintaining a script that pretends two things are one thing.' },
+        { answer: 'Add a third service between them.', reply: 'Now you have to deploy three things together.' },
+        { answer: 'Ask whether they should be one service, or whether the line’s in the wrong place.', senior: true, reply: 'If they change together, they probably belong together. Merging services isn’t failure, it’s tidying up.' },
+      ],
+    },
+    {
+      question: 'An AI agent offers to restructure the whole codebase into Clean Architecture by tonight.',
+      options: [
+        { answer: 'Let it. When will you get another chance?', reply: 'Tomorrow you own 400 changed files that nobody has read, in a style nobody chose.' },
+        { answer: 'Pick the part that hurts most, and have it move just that.', senior: true, reply: 'You can review it, learn from it and stop if it doesn’t help. The agent makes the typing cheap. Understanding it still costs the same.' },
+        { answer: 'Refuse. Architecture is for humans.', reply: 'Humans should decide it, yes. But moving files about is a fine job for something that doesn’t get bored.' },
+      ],
+    },
+  ]}
+/>
 
-- Increased complexity. The increased number of layers and the need to define clear interfaces can introduce additional complexity, especially in large systems.
-- Learning curve. The adoption may require developers to learn new concepts and adapt to a different way of structuring applications, potentially leading to a steeper learning curve.
-- Over-engineering. The architecture may be overkill for smaller applications, potentially leading to unnecessary complexity.
-- Performance overhead. The need for inter-layer communication can introduce additional overhead, potentially impacting performance.
-- Testing. Testing applications following Clean Architecture can be challenging, especially when there are dependencies between layers.
-- Deployment. Deploying applications following Clean Architecture can be challenging, especially when there are dependencies between layers.
+## Keep the lines where you drew them
 
-:::
+An architecture that only exists on a diagram lasts about two sprints. Lines get crossed one reasonable shortcut at a time, and AI crosses them faster, because it copies whatever it finds nearby.
 
-### Resources
+- **Write the rules down,** in the repository, where people and agents both read them.
+- **Test the rules.** Tools such as ArchUnit or dependency-cruiser can fail the build when the billing code imports from the website.
+- **Give every part an owner.** "Everyone" is not an owner.
+- **Record the big choices,** with [the reasons](../../../senior/architecture/making-trade-offs.md#write-it-down). Otherwise someone will undo them, and it might be you.
 
-<iframe style={{"width": "100%", "max-width": "960px", "height": "500px"}} src="https://www.youtube.com/embed/1OLSE6tX71Y" title="Understand Clean Architecture in 7 Minutes" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+<Checklist counted="done" done="You may now own a hexagonal mug.">
 
-### Examples
+- <Check id="sd-arch-drawn">Drawn the system I work on, and had someone correct it</Check>
+- <Check id="sd-arch-line">Named one line that's in the wrong place</Check>
+- <Check id="sd-arch-monolith">Argued for the boring option, out loud</Check>
+- <Check id="sd-arch-trigger">Written down what would make us split something, or merge it</Check>
+- <Check id="sd-arch-rule">Turned one architecture rule into a test</Check>
 
-1. **Hexagonal Architecture (Ports and Adapters):**
-   A typical implementation of Clean Architecture involves using the Hexagonal Architecture pattern. Ports define interfaces for interacting with external elements, while Adapters implement these interfaces and connect the application to frameworks or databases. This structure is evident in many Clean Architecture implementations.
+</Checklist>
 
-2. **Android Architecture Components (Android):**
-   Android's Architecture Components, especially the combination of ViewModel, LiveData, and Room Database, align with Clean Architecture principles. The ViewModel serves as the presentation layer, LiveData as the data layer, and Room Database as the gateway to external data sources.
+## Next up
 
-3. **Spring Boot (Java):**
-   Spring Boot, a Java-based framework, allows developers to implement Clean Architecture principles. Controllers (inbound adapters) handle incoming requests, services encapsulate business logic (use cases), and repositories (outbound adapters) interact with databases or external systems.
-
-4. **.NET Core (C#):**
-   .NET Core applications, especially those using ASP.NET Core for web development, can be structured following Clean Architecture principles. Controllers handle HTTP requests, services contain business logic, and interfaces define boundaries between layers.
-
-5. **SwiftUI (Swift):**
-   SwiftUI, Apple's declarative UI framework for Swift, aligns well with Clean Architecture. Views represent the user interface, ViewModels encapsulate presentation logic, and data models serve as the application's core entities.
-
-6. **React + Redux (JavaScript/TypeScript):**
-   React applications combined with Redux state management can follow Clean Architecture principles. React components (views) are responsible for rendering, Redux manages the state (use cases), and external APIs or services act as data sources (gateways).
-
-7. **Ruby on Rails (Ruby):**
-   While Rails conventionally follows the MVC pattern, developers can apply Clean Architecture principles by separating concerns more explicitly. Controllers handle HTTP requests, services contain business logic, and models focus on representing core entities.
-
-8. **Clean Swift (Swift):**
-   Clean Swift, also known as VIP (View-Interactor-Presenter), is an architecture pattern designed with Clean Architecture principles in mind. It structures iOS applications in a way that promotes testability and separation of concerns.
-
-## Microservices
-
-The application is broken down into small, independent services that communicate through APIs.
-
-### Considerations
-
-:::tip[Pros]
-
-- Improved scalability and flexibility.
-- Independent deployment of services.
-- Decentralized data management.
-- Promotes reusability and maintainability.
-- Services can be developed using different technologies.
-- Communication through standardized protocols like SOAP or REST.
-- Enables independent scaling of services based on their specific requirements.
-- Facilitates fault isolation, allowing the failure of one service to not impact the entire system.
-
-:::
-
-:::danger[Trade-offs]
-
-- Increased complexity. The increased number of services and the need to define clear interfaces can introduce additional complexity, especially in large systems.
-- Learning curve. The adoption may require developers to learn new concepts and adapt to a different way of structuring applications, potentially leading to a steeper learning curve.
-- Increased overhead. The need for inter-service communication can introduce additional overhead, potentially impacting performance.
-- Testing. Testing microservices can be challenging, especially when there are dependencies between services.
-- Deployment. Deploying microservices can be challenging, especially when there are dependencies between services.
-
-:::
-
-### Resources
-
-- [Pattern: Microservice Architecture](https://microservices.io/patterns/microservices.html)
-
-<iframe style={{"width": "100%", "max-width": "960px", "height": "500px"}} src="https://www.youtube.com/embed/rv4LlmLmVWk" title="Microservices explained - the What, Why and How?" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-
-## Service-Oriented Architecture (SOA)
-
-Services are loosely coupled and independently deployable, communicating through well-defined interfaces.
-
-### Considerations
-
-- Promotes reusability and maintainability.
-- Services can be developed using different technologies.
-- Communication through standardized protocols like SOAP or REST.
-- Requires effective service discovery and communication mechanisms.
-
-## Serverless Architecture
-
-Applications are built using functions (serverless) that run in response to events without the need for managing servers.
-
-### Considerations
-
-- No server management required.
-- Cost-effective with pay-as-you-go pricing.
-- Well-suited for event-driven applications.
-- Reduced development time.
-- Vendor lock-in.
-- Limited control over infrastructure.
-- Cold start issues.
-
-## Event-Driven Architecture
-
-Components communicate by triggering and reacting to events.
-
-### Considerations
-
-- Loose coupling between components.
-- Scalable and responsive to changes.
-- Well-suited for real-time applications.
-
-## Layered Architecture
-
-The application is divided into layers (e.g., presentation, business logic, data access) with each layer having specific responsibilities.
-
-### Considerations
-
-- Clear separation of concerns.
-- Modularity and ease of maintenance.
-- Each layer communicates with adjacent layers.
-- Layers can be deployed on separate servers.
-- Increased complexity.
-- Performance overhead due to inter-layer communication.
-
-## Model-View-Control (MVC)
-
-MVC stands for Model View Controller where the application is divided into those three interconnected components.
-
-### Considerations
-
-- Separation of concerns.
-- Modularity and reusability.
-- Well-suited for user interface development.
-- Increased complexity.
-
-### Examples
-
-1. **Ruby on Rails:**
-   A web application framework written in Ruby that follows the MVC pattern.
-   It emphasizes convention over configuration and provides a set structure for organizing code.
-
-2. **Spring MVC (Java):**
-   Part of the larger Spring Framework for Java, Spring MVC is a web framework that implements the MVC pattern.
-   It facilitates the development of web applications with Java-based controllers, models, and views.
-
-3. **Django (Python):**
-   A high-level web framework for Python that adopts the MVC architectural pattern.
-   Django provides an Object-Relational Mapping (ORM) system for models, views for handling user interface logic, and controllers for managing requests.
-
-4. **Express.js (Node.js):**
-   A minimal and flexible web application framework for Node.js that is often used in combination with the Model-View-Controller pattern.
-   Developers can structure their Node.js applications with separate files for models, views, and controllers.
-
-5. **iOS Development (UIKit):**
-   Apple's UIKit framework for iOS development encourages the use of the MVC architecture.
-   ViewControllers (controllers) handle user input and orchestrate interactions between the user interface elements (views) and data models.
-
-6. **Android Development (Android SDK):**
-   Android development using the Android SDK typically involves adopting an architecture that resembles MVC.
-   Activities or Fragments serve as controllers, XML layout files define views, and data models handle business logic.
-
-7. **AngularJS (JavaScript):**
-   The AngularJS framework is designed with the MVC architecture in mind.
-   Controllers manage the application's behavior, templates represent views, and services handle business logic and data.
-
-8. **Symfony (PHP):**
-   A PHP web application framework that follows the MVC pattern.
-   Symfony provides a structured way to organize code, with controllers handling requests, templates for views, and entities for data models.
+Ready to split something? Read [Service boundaries](../../../senior/architecture/service-boundaries.md) first. Otherwise, find it somewhere to live: [Computing](computing.md).

@@ -1,210 +1,130 @@
+---
+description: Things break. How to use timeouts, retries, spares and backups so that your customers barely notice, with the sums to back it up.
+cover: /img/system-design/reliability.webp
+---
+
+import Uptime from '@site/src/components/SystemDesign/Uptime';
+import Scenarios from '@site/src/components/Scenarios';
+import { Check, Checklist } from '@site/src/components/SelfCheck';
+
 # Reliability
 
-Reliability refers to the ability of a system or component to perform its intended function consistently and without failure over a specified period.
-In the context of software and systems, reliability is crucial for ensuring consistent performance, minimizing downtime, and meeting user expectations.
-Reliability is a multifaceted aspect of system design, and questions may vary based on the specific context and requirements of the organization or project.
+Everything breaks. Disks fail, networks drop, certificates expire and someone called Dave runs a quick script.
 
-## Key Considerations
+A reliable system isn't one where nothing goes wrong. It's one where things go wrong and most people don't notice.
 
-### Fault Tolerance
+![A calm grandmother in a skydiving suit, with one parachute on her back and a spare under her arm](/img/system-design/reliability.webp)
 
-Ensure the system continues operating without interruption in the face of component failures.
+## The awkward maths
 
-- Implement redundancy for critical components to provide backup options.
-- Isolate and contain failures to prevent cascading issues.
-- Employ automated failover mechanisms for quick response to failures.
-- Regularly test and simulate failure scenarios to validate fault tolerance.
+Say every part of your system works 99.9% of the time. That sounds splendid. Now put five of them in a row:
 
-### Automated Failover
+<Uptime />
 
-Enable the system to automatically switch to redundant components when a failure is detected.
+Two lessons fall out of this. **Every extra part you depend on makes you less reliable,** so fewer boxes is a feature. And **spares help enormously,** if they don't share a weakness. Bad news: they usually share your code. A bug goes to every copy at once.
 
-- **Load Balancer Configuration**: Set up load balancers to monitor server health. If a server fails, the load balancer redirects traffic to healthy servers.
-- **Database Replication**: Implement database replication with a master-slave configuration. In case of a master failure, a slave can be promoted to the master.
-- **Service Orchestration**: Use tools like Kubernetes or Docker Swarm to orchestrate containerized services, automatically replacing failed containers or nodes.
+## Decide what matters first
 
-### Redundancy
+You can't make everything unbreakable, and you'd go broke trying. For each thing your system does, ask what happens if it stops for an hour:
 
-Ensure that critical components have backup alternatives, reducing the risk of a single point of failure.
+- **Somebody's hurt, or money goes missing.** Spend your effort here.
+- **People are annoyed.** Have a plan B.
+- **Nobody notices.** Leave it alone, and perhaps ask why it exists.
 
-- **Redundant Servers**: Deploy multiple servers to handle the same workload. Load balancers distribute traffic among them.
-- **Data Redundancy**: Implement redundant storage solutions (RAID configurations) or distributed file systems to safeguard against data loss.
-- **Geographic Redundancy**: For critical systems, consider geographically distributed data centers to mitigate the impact of regional failures.
+Then put a number on it. [Run it in production](../../../quest/production.md#decide-what-working-means) shows you how, along with monitoring, alerts and what to do when it all goes wrong anyway.
 
-### Monitoring and Alerting
+## The toolbox
 
-Proactively identify issues and receive timely alerts to take corrective actions.
+Reach for these roughly in this order. The first few cost an afternoon.
 
-- **Select Monitoring Tools**: Choose monitoring tools such as Prometheus, Nagios, or Grafana that fit your system's needs.
-- **Define Key Metrics**: Set up monitoring for critical metrics like CPU usage, memory, disk space, and network traffic.
-- **Automate Alerts**: Configure alerting rules based on predefined thresholds. Alerts can be sent through email, SMS, or integration with collaboration tools like Slack.
-- **Incident Response Plan**: Develop a clear incident response plan outlining the steps to be taken when alerts are triggered.
+| Tool | What it does | How it bites |
+| --- | --- | --- |
+| **Timeout** | Stops waiting for something that isn't coming | Many libraries wait for ages by default, or forever |
+| **Retry** | Tries again after a small hiccup | Everyone retrying at once can finish off a struggling service |
+| **Idempotency** | Makes it safe to do the same thing twice | You need it before the retries, not after |
+| **Fallback** | Shows something simpler when a part is down | Nobody tests it until the day it's needed |
+| **Circuit breaker** | Stops calling a service that keeps failing | One more setting to get wrong |
+| **Bulkhead** | Gives each job its own share of resources, so one can't sink the rest | Some capacity sits idle |
+| **Redundancy** | Keeps a spare running | You pay for two, and the spare has to work |
+| **Backup** | Brings back data after a mistake | It's only a rumour until you've restored one |
 
-### Error Handling
+### Retry with manners
 
-Detect, manage, and recover from errors to maintain system stability.
+Retries deserve special care, because they turn small problems into big ones. If three services in a row each try three times, one click can become 27 calls to the poor service at the end.
 
-- Implement robust error detection mechanisms in the code.
-- Provide informative error messages for easier troubleshooting.
-- Develop a comprehensive error-handling strategy for different types of errors.
-- Integrate logging to record errors and monitor trends for proactive management.
+- Retry in **one place**, not at every level.
+- Wait longer each time, and [add some randomness](https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/), so that everyone doesn't come back at once.
+- Give up after a few tries.
+- Only retry what's [safe to do twice](../../concepts/key-concepts/idempotency.md). "Show my orders" is. "Charge my card" isn't, until you make it so.
 
-### Scalability
+### A copy isn't a backup
 
-Enable the system to handle increased loads and growing user bases without sacrificing performance.
+A copy of your database protects you when a machine dies. It doesn't protect you from `DELETE` without a `WHERE`, because the copy will faithfully delete everything too, within milliseconds.
 
-- Design a modular and scalable architecture, such as microservices.
-- Utilize load balancing to distribute traffic evenly across multiple servers.
-- Implement horizontal scaling by adding more instances or nodes to the system.
-- Optimize database and storage solutions for scalability.
-- Regularly conduct performance testing to identify scalability bottlenecks.
+You need both, plus two answers from the business:
 
-### Robust Data Management
+- **How much data can we lose?** An hour's worth? None? (Known as the recovery point, or RPO.)
+- **How long can we be down?** (The recovery time, or RTO.)
 
-Ensure the integrity, availability, and secure handling of data.
+If they say "none" and "zero", show them the price. The numbers become more flexible.
 
-- Implement reliable backup and recovery procedures to prevent data loss.
-- Use database replication for data redundancy and availability.
-- Apply encryption for data security during transmission and storage.
-- Regularly audit data management processes for compliance and efficiency.
-- Implement effective data validation to maintain data integrity.
+## What would you do?
 
-## Benefits
+<Scenarios
+  done="Fail small, fail quickly and have something decent to show while you do."
+  items={[
+    {
+      question: 'The recommendations service is slow, and now the whole shop is slow.',
+      options: [
+        { answer: 'Add more servers to the shop.', reply: 'Now you have more servers, all waiting politely for the same slow service.' },
+        { answer: 'Set a short timeout, and show bestsellers when it’s missed.', senior: true, reply: 'Nobody came for the recommendations. The shop sells, and hardly anyone can tell the difference.' },
+        { answer: 'Ask the recommendations team to be faster.', reply: 'Do that too. Meanwhile, their bad day shouldn’t be able to close your shop.' },
+      ],
+    },
+    {
+      question: 'A payment request times out. Did the customer pay?',
+      options: [
+        { answer: 'Try again. It probably failed.', reply: 'A timeout means you don’t know. It may have worked, and now they’ve paid twice.' },
+        { answer: 'Show an error and let them sort it out.', reply: 'They’ll press the button again, so it’s the same gamble with a worse mood.' },
+        { answer: 'Try again with the same idempotency key.', senior: true, reply: 'If the first one worked, the provider returns that result instead of charging twice. Decide this before launch, not during the refunds.' },
+      ],
+    },
+    {
+      question: 'Your AI assistant’s provider has an outage.',
+      options: [
+        { answer: 'Turn the assistant off gracefully, and leave the rest working.', senior: true, reply: 'Say it’s resting, and keep the search box and the buttons. A second provider can help too, if you’ve tested your prompts with it.' },
+        { answer: 'Keep retrying until it’s back.', reply: 'So is everyone else. You’ll also get a surprise when it recovers and answers all of them, at full price.' },
+        { answer: 'Switch to another model straight away.', reply: 'It’s a fair idea, but different models behave differently. If you’ve never tested it, your customers are doing it for you.' },
+      ],
+    },
+  ]}
+/>
 
-1. **User Trust:**\
-   Reliable systems build trust among users, ensuring a positive user experience and fostering loyalty.
+## Reliable enough, with AI in the middle
 
-1. **Cost Savings:**\
-   Minimizing downtime and reducing the need for emergency fixes can lead to cost savings in terms of maintenance and support.
+A normal service fails by giving an error. An AI model can fail by giving a lovely, well-written, wrong answer, with a cheerful `200 OK`.
 
-1. **Operational Efficiency:**\
-   Reliable systems require less manual intervention, leading to more efficient operations and reduced workload for system administrators.
+So check the answer, not only the status. Does it have the right shape? Does that order number exist? Keep people in charge of anything that can't be undone, and measure quality over time, because a new model version can change it while your own code stays the same.
 
-## Trade-Offs
+## Break it before it breaks you
 
-1. **Cost:**\
-   Achieving high reliability often involves additional costs for redundant hardware, monitoring tools, and other measures.
+You find out whether your plan works either on a quiet Tuesday or on the busiest day of the year. Choose Tuesday.
 
-1. **Complexity:**\
-   Implementing redundant systems and fault-tolerant mechanisms can introduce complexity into the system architecture.
+Start on a test system: stop a server, block the database, or make a service answer slowly, which is often worse than not answering. Guess what will happen first. When you're wrong, you've found something worth fixing. This has a grand name, [chaos engineering](https://principlesofchaos.org/), if you need to put it on a calendar.
 
-1. **Testing:**\
-   Regularly test failover scenarios to ensure the system behaves as expected.
+<Checklist counted="done" done="You may jump. Check the straps first.">
 
-## Examples
+- <Check id="sd-rel-timeout">Found a call with no timeout, and gave it one</Check>
+- <Check id="sd-rel-spof">Named the one part that takes everything down with it</Check>
+- <Check id="sd-rel-restore">Restored a backup, and timed it</Check>
+- <Check id="sd-rel-fallback">Seen what users see when a dependency is down</Check>
+- <Check id="sd-rel-twice">Run the same request twice, and checked that it only counted once</Check>
+- <Check id="sd-rel-break">Broken something on purpose, with permission</Check>
 
-1. **Load Balancing:**\
-   Distributes incoming network traffic across multiple servers to ensure that no single server is overwhelmed, improving reliability and fault tolerance.
+</Checklist>
 
-1. **Redundancy:**\
-   Deploy multiple web servers behind a load balancer. Use redundant database servers with master-slave replication.
+## Next up
 
-1. **Redundant Power Supplies:**\
-   In data centers, critical servers may have redundant power supplies to prevent service disruption in case of power supply failure.
+Not all trouble is failure. Sometimes it's success, all at once, on a Friday. On to [scaling](scaling.md).
 
-1. **Database Replication:**\
-   Creating copies of a database on multiple servers ensures data availability and fault tolerance.
-
-1. **Automated Failover:**\
-   Configure the load balancer to redirect traffic to healthy servers.
-   Implement automated failover for the database by monitoring the master's health and promoting a slave if needed.
-
-1. **Monitoring and Alerting:**\
-   Utilize Prometheus for monitoring key metrics.
-   Set up alerts for high CPU usage or database connection failures.
-   Configure alert notifications to be sent to the operations team.
-
-## Interview Questions
-
-1. **How would you design a fault-tolerant system, and what strategies would you use to ensure reliability in the face of failures?**
-
-   - **Objective:** Evaluate your understanding of fault tolerance and their ability to design systems that can withstand failures.
-
-   - **Answer:**
-
-     - **Redundancy:** Introduce redundancy in critical components to ensure system functionality even if one component fails. This may involve redundant servers, databases, or network paths.
-     - **Automated Failover:** Implement automated failover mechanisms to seamlessly switch to redundant components or systems in case of a failure.
-     - **Monitoring and Alerts:** Set up robust monitoring to detect failures early, and configure alerts to notify administrators. Proactive identification allows for timely responses.
-
-   - **Considerations:**
-
-     - Consider the cost implications of redundancy and automated failover.
-     - Assess the trade-offs between immediate failover and manual intervention in specific scenarios.
-
-1. **Can you explain the role of redundancy in improving system reliability? Provide examples of redundant components in a typical IT infrastructure.**
-
-   - **Objective:** Assess your understanding of the importance of redundancy in enhancing system reliability.
-
-   - **Answer:**
-
-     - **Role of Redundancy:** Redundancy ensures that if one component fails, there is an alternative to take over, preventing service disruption.
-     - **Examples of Redundant Components:**
-       - Redundant power supplies in servers or network devices.
-       - Redundant network paths to avoid single points of failure.
-       - Redundant storage devices or RAID configurations in data storage.
-
-   - **Considerations:**
-
-     - Consider the balance between redundancy and cost-effectiveness.
-     - Evaluate the impact of redundant components on system complexity.
-
-1. **Describe a situation where a lack of reliability in a system could lead to serious consequences. How would you address or prevent such issues?**
-
-   - **Objective:** Evaluate your awareness of the potential consequences of unreliable systems and their problem-solving approach.
-
-   - **Answer:**
-
-     - **Situation:** In a financial transaction system, a lack of reliability could result in incorrect transactions, financial losses, and damage to the organization's reputation.
-     - **Addressing Issues:**
-
-       - Implementing **transaction validation mechanisms**.
-       - Ensuring **data integrity** through checksums or cryptographic measures.
-       - Regularly **testing and auditing** the reliability of the system.
-
-     - **Transaction Validation Mechanisms:**\
-       Ensuring the accuracy, consistency, and integrity of data and processes within a transaction, confirming that it meets predefined criteria and adheres to the system's rules and constraints.
-       In a banking system, a transaction validation mechanism would involve checking that a funds transfer transaction is valid by verifying the availability of sufficient funds in the sender's account and ensuring that the transaction
-       adheres to security and regulatory requirements before completing the transfer.
-
-     - **Cryptographic Measures:**
-
-       - **Digital Signatures:** Using digital signatures to ensure the authenticity and integrity of transaction data, providing a means to verify that the data has not been tampered with and was indeed generated by the authorized party.
-
-       - **Encryption:** Employing encryption algorithms to protect sensitive information during transmission or storage, ensuring that only authorized parties can access or interpret the data.
-
-       - **Hash Functions:** Applying cryptographic hash functions to create fixed-size hash values (digests) representing transaction data, facilitating efficient integrity checks and minimizing the risk of data alteration.
-
-       - **Secure Channels:** Establishing secure communication channels (e.g., using protocols like TLS/SSL) to encrypt the data in transit, safeguarding it from interception or unauthorized access.
-
-     - **Testing & Auditing:**
-
-       - Automated testing
-       - Penetration testing
-       - Code reviews
-       - Security audits
-       - Compliance audits
-       - Performance testing
-       - User acceptance testing (UAT)
-       - Disaster Recovery (DR) testing
-       - Log analysis
-       - Incident response drills
-
-   - **Considerations:**
-
-     - Emphasize the critical nature of reliability in systems with financial or sensitive data.
-     - Highlight the importance of preventive measures over reactive fixes.
-
-1. **What are some common techniques for monitoring and alerting in a production environment, and how do they contribute to system reliability?**
-
-   - **Objective:** Assess your knowledge of monitoring and alerting practices and their understanding of their impact on system reliability.
-
-   - **Answer:**
-
-     - Utilizing monitoring tools like Prometheus, Nagios, or Grafana.
-     - Setting up performance metrics, log analysis, and system health checks.
-     - Configuring alerts based on predefined thresholds for key metrics.
-
-   - **Considerations:**
-
-     - Discuss the need for a balance between proactive monitoring and avoiding alert fatigue.
-     - Emphasize the importance of continuous refinement of monitoring thresholds based on evolving system conditions.
+If you want to go deeper, Google's chapter on [cascading failures](https://sre.google/sre-book/addressing-cascading-failures/) shows how one small problem takes down everything, and Martin Fowler explains [circuit breakers](https://martinfowler.com/bliki/CircuitBreaker.html).

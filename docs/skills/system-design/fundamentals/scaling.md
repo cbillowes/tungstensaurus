@@ -1,212 +1,118 @@
+---
+description: What to do when more people turn up. Work out how many servers you need, find what gives way first and try the cheap fixes before the clever ones.
+cover: /img/system-design/scaling.webp
+---
+
+import Capacity from '@site/src/components/SystemDesign/Capacity';
+import Scenarios from '@site/src/components/Scenarios';
+import { Check, Checklist } from '@site/src/components/SelfCheck';
+
 # Scaling
 
-Scaling is considered an architectural concern because it involves designing and implementing the structure of a system in a way that allows it to handle growth,
-increased demand, and changing requirements effectively.
-Scaling is not merely a matter of adding more resources; it requires careful consideration of the system's architecture to ensure that it can grow horizontally or vertically,
-adapt to varying workloads, and maintain performance and reliability as demand increases.
+Scaling means handling more: more people, more data, more requests. It's a lovely problem to have, and most systems don't have it yet.
+
+So before you rebuild everything for a million users, find out how many you've got.
 
-1. **System Design Impacts Scaling:**\
-   The way a system is designed fundamentally affects its ability to scale.
-   Choices made during the architectural phase influence whether a system can scale horizontally by adding more servers (nodes), scale vertically by upgrading hardware, or adopt a combination of both.
+![A strongman straining to lift a heavy server, while three tiny robots lift an identical one together](/img/system-design/scaling.webp)
 
-2. **Scalability Patterns and Strategies:**\
-   Architectural decisions encompass scalability patterns and strategies, such as microservices architecture, load balancing, and sharding.
-   These patterns dictate how the system can be scaled to meet evolving needs.
+## Do the sums
 
-3. **Resource Allocation and Utilization:**\
-   Architectural decisions affect how resources are allocated and utilized within a system.
-   For example, a microservices architecture allows for the independent scaling of services, while load balancing optimizes resource utilization by distributing incoming traffic.
+A day has 86,400 seconds, which makes big numbers look small rather quickly:
 
-4. **Concurrency and Parallelism:**\
-   Architectural choices related to concurrency and parallelism impact a system's ability to handle multiple requests simultaneously.
-   Effective use of multithreading, asynchronous processing, and parallel computing contributes to improved scalability.
+<Capacity />
 
-5. **Data Storage and Retrieval:**\
-   Architectural decisions around data storage and retrieval, including the use of databases and caching mechanisms, influence the scalability of a system.
-   Database sharding, for instance, is an architectural approach to distribute data across multiple servers.
+Surprised? Most people are. Modern servers are fast, and Stack Overflow famously served the world's programmers from [a handful of its own](https://nickcraver.com/blog/2016/02/17/stack-overflow-the-architecture-2016-edition/).
 
-6. **Fault Tolerance and Redundancy:**\
-   Scaling often involves considerations of fault tolerance and redundancy.
-   Architectural decisions, such as implementing distributed systems and ensuring failover mechanisms, contribute to the overall scalability and reliability of a system.
+Two warnings. "What one server can handle" is a number you **measure**, not one you hope for. A tool such as [k6](https://k6.io/) will help. And your average is a comfort blanket: it's the peak that breaks things.
 
-7. **Communication and Messaging:**\
-   Architectural choices related to communication and messaging impact the scalability of distributed systems.
-   Asynchronous messaging patterns and the use of message queues contribute to building scalable and loosely coupled systems.
+## Bigger or more?
 
-8. **Statelessness and Stateless Services:**\
-   Stateless architecture, where each request contains all the information needed to fulfill it, simplifies scaling by allowing any server to handle any request.
-   Statelessness is a key architectural consideration for achieving horizontal scalability.
+There are two ways to add power. In the picture above, they're the strongman and the robots.
 
-9. **Elasticity and Auto-Scaling:**\
-   Architectural decisions related to elasticity, the ability to dynamically provision and de-provision resources based on demand, are crucial for achieving efficient and cost-effective scaling.
-   Auto-scaling mechanisms are often part of the architectural design.
+| | Bigger (vertical, or up) | More (horizontal, or out) |
+| --- | --- | --- |
+| **What you do** | Move to a larger machine | Add more machines and [share the work](load-balancing.md) |
+| **Good** | Nothing in your code changes | You can keep going, and lose one without a drama |
+| **Bad** | There's a largest one, and it's pricey. Still one thing to break | Your application has to cope with being several |
+| **Often right for** | Databases | Applications |
 
-10. **Performance Optimization:**\
-    Architectural decisions influence the performance characteristics of a system.
-    Optimizing for performance ensures that a system can handle increased workloads without compromising responsiveness.
+Bigger isn't cheating. An hour of moving to a larger database can save you months of being clever.
 
-In summary, scalability is deeply intertwined with the architecture of a system.
-Designing for scalability involves making architectural choices that empower a system to adapt and grow in response to changing demands, making it a core aspect of software and system architecture.
+More only works if your servers are **stateless**: they keep nothing that the next request needs. Then any copy can answer anybody, and [autoscaling](../../concepts/autoscaling.md) can add and remove them while you're at lunch.
 
-## Horizontal Scaling (Scaling Out)
+## Climb the ladder
 
-Involves adding more machines or nodes to a system to distribute the load.
+Something is always the slowest part. Find it, fix it, and something else gets the honour. Start at the top, and stop as soon as it's fast enough:
 
-:::tip[Benefits]
+1. **Measure.** Find out what's slow before you fix anything. Your guess is probably wrong, and so is mine.
+2. **Do less.** Add the missing [index](https://use-the-index-luke.com/), fix the query inside a loop, stop sending 4 MB of data to show a name.
+3. **Remember the answer.** [Cache](../../concepts/key-concepts/caching.md) what's read often and changes rarely. Then decide how old it may get.
+4. **Do it later.** If nobody's waiting for it, put it in a queue.
+5. **Get a bigger machine.** It's boring and it works.
+6. **Add more machines.** Applications first, because they're the easy ones.
+7. **Copy the database for reading.** Copies run a little behind, so someone will save their name and see the old one.
+8. **Split the data.** Known as sharding or partitioning. It works, and every query, report and migration gets harder for good.
 
-- Cost-effective as it typically involves adding commodity hardware.
-- Easier to achieve with cloud services, allowing dynamic allocation of resources.
+Most teams never need step 8. If you do, read how [Figma](https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/) went about it, and notice how much they tried first.
 
-:::
+## What would you do?
 
-:::danger[Considerations]
+<Scenarios
+  done="Measure, do less work, then add machines. In that order, your budget will thank you."
+  items={[
+    {
+      question: 'The site is slow at lunchtime. Your manager says, "Just add servers."',
+      options: [
+        { answer: 'Double them. It’s quick.', reply: 'If the database is the slow part, you’ve just sent twice as many servers to shout at it.' },
+        { answer: 'Look at where the time goes, then decide.', senior: true, reply: 'Ten minutes with a trace might show one query doing all the damage. If it really is the servers, then add some, happily.' },
+        { answer: 'Suggest a rewrite in a faster language.', reply: 'See you in a year. Lunch will still be slow, because it’s still waiting for the database.' },
+      ],
+    },
+    {
+      question: 'Marketing will email two million people tomorrow at noon. All of them get the same link.',
+      options: [
+        { answer: 'Rely on autoscaling. It’s what it’s for.', reply: 'New servers take a minute or more to start. The crowd arrives in seconds.' },
+        { answer: 'Ask them to cancel it.', reply: 'You’ve just asked for fewer customers. Good luck with that meeting.' },
+        { answer: 'Start extra servers early, cache that page and ask to send it in batches.', senior: true, reply: 'Spreading it over an hour costs nothing and helps more than anything you could build by tomorrow.' },
+      ],
+    },
+    {
+      question: 'A popular cached page expires, and 5,000 requests ask the database for it at once.',
+      options: [
+        { answer: 'Let one request rebuild it, while the others get the old one.', senior: true, reply: 'It’s called a cache stampede. A slightly old page for a second is much better than no page at all.' },
+        { answer: 'Never let it expire.', reply: 'Problem solved, until the price changes and you’re selling at last year’s.' },
+        { answer: 'Make the cache bigger.', reply: 'It wasn’t full. Everybody just turned up at the moment it was empty.' },
+      ],
+    },
+  ]}
+/>
 
-- Increasing the number of resources, such as servers or instances, to handle higher loads incurs additional costs.
+## When you can't keep up
 
-:::
+Sometimes there's too much, and no more servers are coming. Decide what happens, or the system will decide for you, and it has terrible judgement.
 
-## Vertical Scaling (Scaling Up)
+- **Say no early.** A quick "try again in a minute" beats a page that spins for 30 seconds and then fails. Google calls this [handling overload](https://sre.google/sre-book/handling-overload/).
+- **Set limits for each customer,** so that one enthusiastic script can't ruin it for everyone.
+- **Drop the extras.** Switch off recommendations before you switch off paying.
 
-Involves increasing the capacity of existing hardware by adding more resources (CPU, memory, storage) to a single machine.
+## Growing with AI
 
-:::tip[Benefits]
+- **Your traffic isn't only people.** Crawlers and agents read faster than any human, and they don't sleep. Limits matter more than they used to.
+- **AI features grow in money first.** Your servers may be fine while the bill climbs. Use a smaller model where it's good enough, cache what repeats and cap the length of answers.
+- **Your limit may be someone else's.** If your model provider allows so many requests a minute, that's your maximum, no matter how many servers you add.
+- **It's good at reading slow queries.** Paste in the query plan and ask. Then test the answer on realistic data, because everything's quick with ten rows.
 
-- Simpler to implement initially, as it doesn't require managing multiple machines.
-- Suitable for applications with occasional or unpredictable spikes in demand.
+<Checklist counted="done" done="Strong work. No moustache required.">
 
-:::
+- <Check id="sd-scale-peak">Looked up the busiest minute of the last month</Check>
+- <Check id="sd-scale-first">Named what gives way first, and at what number</Check>
+- <Check id="sd-scale-query">Made one slow query fast</Check>
+- <Check id="sd-scale-load">Load tested something, somewhere safe, until it gave way</Check>
+- <Check id="sd-scale-later">Moved some work that nobody was waiting for into a queue</Check>
+- <Check id="sd-scale-down">Checked that it scales back down, too</Check>
 
-:::danger[Considerations]
+</Checklist>
 
-- Has limitations as there's a maximum limit to the resources a single machine can handle.
+## Next up
 
-:::
-
-## Considerations & Trade-offs
-
-Scaling a system involves making trade-offs between various factors to achieve optimal performance, reliability, and cost-effectiveness. Different scaling strategies and architectural decisions come with their own set of trade-offs. Here are some common trade-offs associated with scaling:
-
-### Cost vs. Performance
-
-- **Trade-Off:** Increasing the number of resources, such as servers or instances, to handle higher loads incurs additional costs.
-- **Consideration:** Organizations need to balance the cost of scaling with the improved performance and reliability gained. Optimal resource allocation is crucial for cost-effective scaling.
-
-### Complexity vs. Simplicity
-
-- **Trade-Off:** Adding more components, such as microservices or distributed systems, can increase the overall complexity of a system.
-- **Consideration:** While complexity can impact maintenance and troubleshooting, it may be necessary to achieve scalability. Striking a balance between simplicity and the need for additional components is essential.
-
-### Consistency vs. Availability
-
-- **Trade-Off:** Achieving high availability often involves sacrificing strong consistency in distributed systems.
-- **Consideration:** Depending on the application requirements, organizations may need to decide on the appropriate level of consistency versus availability. For example, in scenarios where eventual consistency is acceptable, availability can be prioritized.
-
-### Response Time vs. Workload
-
-- **Trade-Off:** Handling higher workloads may result in increased response times, especially in systems with limited resources.
-- **Consideration:** Organizations must determine acceptable response times based on user expectations and system requirements. Trade-offs may involve optimizing for specific use cases or implementing caching mechanisms.
-
-### Scalability vs. Maintainability
-
-- **Trade-Off:** Architectural choices that enhance scalability, such as microservices, may introduce challenges in terms of system maintainability.
-- **Consideration:** Teams must weigh the benefits of scalability against the complexities of maintaining a distributed and decentralized system. Effective DevOps practices and automation can mitigate maintenance challenges.
-
-### Resource Utilization vs. Over-Provisioning
-
-- **Trade-Off:** Over-provisioning resources for anticipated peak loads can result in underutilization during periods of lower demand.
-- **Consideration:** Balancing resource utilization requires dynamic scaling mechanisms and accurate forecasting. Over-provisioning may be necessary to handle sudden spikes in demand, but it comes with associated costs.
-
-### Consolidation vs. Isolation
-
-- **Trade-Off:** Consolidating multiple services on a single server or instance can improve resource utilization but may lead to interference between services.
-- **Consideration:** Organizations need to decide whether to prioritize resource efficiency through consolidation or isolate services to prevent interference. Containers and virtualization technologies can provide a middle ground.
-
-### Flexibility vs. Standardization
-
-- **Trade-Off:** A highly flexible system may require customization for different components, while standardization simplifies management but may limit adaptability.
-- **Consideration:** Striking a balance between flexibility and standardization is essential. Organizations need to decide on the level of customization required to meet specific needs without sacrificing overall consistency.
-
-### Data Partitioning Complexity
-
-- **Trade-Off:** Database sharding, a common technique for scaling databases, introduces complexity in managing data partitioning and distribution.
-- **Consideration:** Organizations should weigh the benefits of improved database performance against the complexity of managing a sharded database. The choice depends on the specific use case and requirements.
-
-### Learning Curve vs. Immediate Implementation
-
-- **Trade-Off:** Implementing new scaling strategies or technologies may involve a learning curve for the development and operations teams.
-- **Consideration:** Teams must balance the time required for learning new technologies against the immediate need for scaling. Long-term benefits may justify short-term learning investments.
-
-It's important to note that the trade-offs mentioned above are context-dependent, and the optimal choices vary based on the specific requirements, goals, and constraints of each system or application. Organizations should carefully evaluate trade-offs to make informed decisions that align with their overall objectives.
-
-## Interview Questions
-
-1. **Can you explain the difference between horizontal scaling and vertical scaling, and provide a real-world example of when each would be more advantageous?**
-
-   - **Objective**:\
-     Assess your understanding of the nuances between horizontal and vertical scaling and their ability to apply this knowledge to practical scenarios.
-
-   - **Answer**:\
-     Horizontal scaling involves adding more machines or nodes to a system to distribute the load, while vertical scaling involves increasing the capacity of existing hardware.
-     On the other hand, if a database is reaching its processing capacity, vertical scaling by upgrading the server's CPU or RAM might be a more appropriate solution.
-
-1. **Imagine a startup that provides an online collaboration platform for project management. The platform has gained popularity, and the user base is rapidly expanding. However, the existing infrastructure struggles to handle the increased number of concurrent users during peak hours. How can scaling contribute to resolving this issue?**
-
-   - **Objective**:\
-     Evaluate your understanding of the relationship between scaling and performance and your ability to apply this knowledge to practical scenarios.
-
-   - **Answer**:\
-     Scaling can help resolve this issue by increasing the capacity of the existing infrastructure to handle higher loads.
-     For instance, the startup can scale horizontally by adding more servers to distribute the load or vertically by upgrading the existing servers to handle more users.
-
-   - **Considerations**:\
-     It's essential to note that scaling is not a silver bullet for performance issues.
-     While scaling can help improve performance, it's crucial to identify the root cause of the problem and determine whether scaling is the appropriate solution.
-     For instance, if the performance issues are caused by inefficient code, scaling may not be the best solution.
-
-1. **Can you provide a real-world example of a system that has been designed to scale horizontally? What are the benefits of this approach?**
-
-   - **Objective**:\
-     Evaluate your ability to identify real-world examples of horizontal scaling and understand the benefits of this approach.
-
-   - **Answer**:\
-     A system that has been designed to scale horizontally is Netflix.
-     Netflix uses a microservices architecture, where each service is independently scalable.
-     This allows Netflix to scale specific services based on demand, such as increasing the number of instances of the video streaming service during peak hours.
-     Horizontal scaling also enables Netflix to isolate failures and ensure that a failure in one service doesn't impact the entire system.
-
-   - **Breakdown**:\
-     Netflix's architectural choices align with the principles of horizontal scalability, microservices, and fault isolation, allowing them to efficiently handle the challenges of delivering streaming services to a large and diverse user base.
-
-     1. **Microservices Architecture:** Netflix utilizes a microservices architecture, where the application is broken down into small, independent services. Each microservice is designed to perform a specific function and can be developed, deployed, and scaled independently.
-     1. **Independent Scalability:** In a microservices architecture, each service can be independently scaled. This means that Netflix can scale specific services based on demand without affecting the entire system. For instance, during peak hours, they can increase the number of instances of the video streaming service to handle higher user loads.
-     1. **Isolation of Failures:** Horizontal scaling contributes to isolating failures. If one microservice experiences a failure, it doesn't necessarily impact the entire system. Other services can continue to function independently, enhancing fault isolation and ensuring that the overall system remains robust.
-
-1. **Can you provide a real-world example of a system that has been designed to scale vertically?**
-
-   - **Objective**:\
-     Assess your ability to identify real-world examples of vertical scaling.
-
-   - **Answer**:\
-     A system that has been designed to scale vertically is Facebook.
-     Facebook uses a monolithic architecture, where the application is built as a single unit.
-     This means that Facebook can scale the entire application by upgrading the server's CPU or RAM.
-
-   - **Breakdown**:\
-
-     1. **Monolithic Architecture:** Facebook uses a monolithic architecture, where the application is built as a single unit. This means that Facebook can scale the entire application by upgrading the server's CPU or RAM.
-     1. **Simplicity:** A monolithic architecture is simpler to implement initially, as it doesn't require managing multiple machines. This makes it suitable for applications with occasional or unpredictable spikes in demand.
-
-1. **Imagine a company that operates an e-commerce platform experiencing significant growth in its customer base and transaction volume. The company's database server, which manages product information, user accounts, and transaction data, is starting to experience performance bottlenecks due to the increased load. They want to upgrade the database server. What does this involve?**
-
-   - **Objective**:\
-     Evaluate your understanding of the differences between horizontal and vertical scaling and your ability to apply this knowledge to practical scenarios.
-
-   - **Answer**:\
-     The company can upgrade the database server by increasing the CPU, memory, storage capacity or optimizing disk I/O of the existing server.
-     This is an example of vertical scaling, where the capacity of existing hardware is increased to handle higher loads.
-     By vertically scaling the database server, the company can temporarily address the performance issues caused by the growth in user activity.
-     This approach is suitable when the company anticipates that the increased workload can be effectively managed by a more powerful single server.
-
-   - **Considerations**:\
-     It's essential to note that vertical scaling has its limitations, and there comes a point where further upgrades may become impractical or cost-inefficient.
-     In such cases, horizontal scaling (adding more servers) or other architectural changes might be considered for continued growth and scalability.
+That's the set. Put it together and [design a system](../../../quest/design-systems.md), or find out how to [replace one](../../../senior/evolving-systems/replacing-a-system.md) while it's still running.

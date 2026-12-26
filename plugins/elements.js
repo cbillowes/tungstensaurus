@@ -76,6 +76,11 @@ export default function elementsPlugin(context) {
             group: groupOf(doc.sourceDirName).id,
             minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
             stub: words < STUB_WORDS,
+            // A picture gives the page a richer card on its category page.
+            ...(doc.frontMatter.cover && {
+              cover: doc.frontMatter.cover,
+              description: doc.description,
+            }),
             dir: doc.sourceDirName,
             position: doc.sidebarPosition ?? 999,
           };
