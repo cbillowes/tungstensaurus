@@ -22,7 +22,7 @@ If you have questions, email me at [clarice@bouwer.dev](mailto:clarice@bouwer.de
 - **No adverts.** There are none.
 - **Nothing for sale.** I don't sell personal data, and I never will.
 - **No accounts.** This website has no sign-ups or database of its own. You only need a GitHub account if you want to comment.
-- **Your self-assessments are yours.** Ratings, ticks and examples stay in your browser.
+- **Your self-assessments are yours.** Chosen skills, ticks and examples stay in your browser.
 - **Analytics is up to you.** Google Analytics doesn't load unless you accept its cookies. You can [change your mind](#cookie-choices) at any time.
 
 ## Services this website uses
@@ -58,7 +58,7 @@ Comments are powered by [Utterances](https://utteranc.es). To comment, you sign 
 These stay in your browser, and I can't see them:
 
 - **Progress:** which pages you have opened, to fill in the periodic table on the homepage.
-- **Self-assessments:** your skill ratings, ticked boxes and written examples.
+- **Self-assessments:** the skills you chose to work on, ticked boxes and written examples.
 - **Preferences:** your light or dark mode choice, and your answer to the cookie notice.
 - **Searches:** your recent and favourite searches.
 

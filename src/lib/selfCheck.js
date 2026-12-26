@@ -1,6 +1,6 @@
 import { createStored } from './stored';
 
-// How this reader rated their skills and which boxes they ticked, by id.
+// Which skills this reader is working on, boxes they ticked and examples they wrote, by id.
 // Kept in their own browser only. Renaming an id forgets its answer.
 const { read, write, useStored } = createStored(
   'tungstensaurus.selfCheck',

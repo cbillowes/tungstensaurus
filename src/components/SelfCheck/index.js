@@ -4,16 +4,11 @@ import {
   useContext,
   useEffect,
   useMemo,
+  useRef,
   useState,
 } from 'react';
 import { answer, clearAnswers, useAnswers } from '@site/src/lib/selfCheck';
 import styles from './styles.module.css';
-
-const LEVELS = [
-  { value: 1, label: 'Not yet' },
-  { value: 2, label: 'Getting there' },
-  { value: 3, label: 'Got it' },
-];
 
 const Group = createContext(null);
 
@@ -28,45 +23,52 @@ function useGroup() {
   return context;
 }
 
-function useItem(id, name) {
+function useItem(id, name, next) {
   const { register } = useContext(Group);
-  useEffect(() => register({ id, name }), [register, id, name]);
+  useEffect(() => register({ id, name, next }), [register, id, name, next]);
 }
 
-/** Wraps every <Skill> and the <SkillResults> that sums them up. */
+// Not the bare id: that held a 1 to 3 rating in an earlier version of the page.
+const chosenKey = (id) => `work-on-${id}`;
+
+/** Wraps every <Skill> and the <SkillResults> that lists the chosen ones. */
 export function SkillCheck({ children }) {
-  return <Group.Provider value={useGroup()}>{children}</Group.Provider>;
+  return (
+    <Group.Provider value={useGroup()}>
+      <div className={styles.skills}>{children}</div>
+    </Group.Provider>
+  );
 }
 
-/** A skill the reader can rate. Its text is the skill's name. */
-export function Skill({ id, children }) {
-  const name = String(children).replace(/\.$/, '');
-  const answers = useAnswers();
-  useItem(id, name);
+/**
+ * A skill the reader can choose to work on. Its children describe it, and
+ * `next` is something small to try, shown once it's chosen.
+ */
+export function Skill({ id, name, next, children }) {
+  const chosen = Boolean(useAnswers()[chosenKey(id)]);
+  useItem(id, name, next);
 
   return (
-    <span className={styles.skill} id={`skill-${id}`} tabIndex={-1}>
-      <strong>{children}</strong>
-      <span className={styles.levels} role="radiogroup" aria-label={`Rate yourself: ${name}`}>
-        {LEVELS.map(({ value, label }) => (
-          <label key={value} data-level={value}>
-            <input
-              type="radio"
-              name={`skill-${id}`}
-              checked={answers[id] === value}
-              onChange={() => answer(id, value)}
-            />
-            <span>{label}</span>
-          </label>
-        ))}
-      </span>
-    </span>
+    <div className={styles.skill} id={`skill-${id}`} tabIndex={-1} data-chosen={chosen}>
+      <div>
+        <strong>{name}</strong>
+        <div>{children}</div>
+        {chosen && <div className={styles.next}><strong>Try this:</strong> {next}</div>}
+      </div>
+      <button
+        type="button"
+        aria-label={chosen ? `On my list: ${name}. Remove it` : `Work on this: ${name}`}
+        onClick={() => answer(chosenKey(id), !chosen)}
+      >
+        {chosen ? 'On my list' : 'Work on this'}
+      </button>
+    </div>
   );
 }
 
 /**
  * Jumps to a skill. Not an <a href="#...">, because analytics records the hash
- * and that would reveal which skills the reader rated low.
+ * and that would reveal which skills the reader wants to work on.
  */
 function SkillLink({ id, name }) {
   const jump = () => {
@@ -97,69 +99,59 @@ function SkillLinks({ title, skills }) {
   );
 }
 
+/** The skills the reader chose, each with something small to try. */
 export function SkillResults() {
   const { items } = useContext(Group);
   const answers = useAnswers();
-  const [pickId, setPickId] = useState(null);
+  const [done, setDone] = useState(null);
+  const status = useRef(null);
+  const chosen = items.filter(({ id }) => answers[chosenKey(id)]);
 
-  const at = (level) => items.filter(({ id }) => answers[id] === level);
-  const [cold, warm, hot] = LEVELS.map(({ value }) => at(value));
-  const rated = cold.length + warm.length + hot.length;
-  const gaps = cold.length ? cold : warm;
-  const pick = [...cold, ...warm].find(({ id }) => id === pickId);
+  const surprise = () => {
+    const { id } = items[Math.floor(Math.random() * items.length)];
+    answer(chosenKey(id), true);
+    setDone(null);
+  };
 
-  const pickOne = () => {
-    const fresh = gaps.filter(({ id }) => id !== pickId);
-    const pool = fresh.length ? fresh : gaps;
-    setPickId(pool[Math.floor(Math.random() * pool.length)].id);
+  const finish = ({ id, name }) => {
+    clearAnswers([chosenKey(id)]);
+    setDone(name);
+    // The button that was pressed is about to disappear.
+    status.current.focus({ preventScroll: true });
   };
 
   return (
     <div className={styles.results}>
-      <div className={styles.strip} aria-hidden="true">
-        {items.map(({ id }) => (
-          <span key={id} data-level={answers[id]} />
-        ))}
-      </div>
-
-      {rated === 0 ? (
-        <p>Nothing here yet. Rate a few skills above and your gaps will show up.</p>
-      ) : (
-        <>
-          <p>
-            <strong>{rated} of {items.length} rated.</strong>{' '}
-            {gaps.length > 0
-              ? 'Nobody has a full row, so pick one gap and leave the rest for later.'
-              : rated === items.length
-                ? 'All of them? Impressive. Now ask a colleague to rate you too.'
-                : 'No gaps so far. Suspicious. Keep going.'}
-          </p>
-          <div className={styles.lists}>
-            <SkillLinks title="Not yet" skills={cold} />
-            <SkillLinks title="Getting there" skills={warm} />
-          </div>
-        </>
-      )}
-
-      <p aria-live="polite" className={styles.pick}>
-        {pick && (
-          <>Start with <SkillLink {...pick} />.</>
-        )}
+      <p role="status" ref={status} tabIndex={-1} className={styles.status}>
+        {done && <><strong>Nice work.</strong> “{done}” is off your list. </>}
+        {chosen.length === 0 && !done &&
+          'Nothing here yet. Choose “Work on this” beside a skill above, or let me pick.'}
+        {chosen.length > 3 &&
+          `That’s ${chosen.length} skills. Ambitious! Start with one and let the rest wait.`}
       </p>
 
-      {rated > 0 && (
+      {chosen.length > 0 ? (
+        <ul className={styles.chosen}>
+          {chosen.map((item) => (
+            <li key={item.id}>
+              <div>
+                <SkillLink {...item} />
+                <div>{item.next}</div>
+              </div>
+              <button type="button" aria-label={`Done: ${item.name}`} onClick={() => finish(item)}>
+                Done
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : (
         <div className={styles.actions}>
-          {gaps.length > 0 && (
-            <button type="button" className={styles.primary} onClick={pickOne}>
-              {pick ? 'Pick another' : 'Pick one for me'}
-            </button>
-          )}
-          <button type="button" onClick={() => clearAnswers(items.map(({ id }) => id))}>
-            Clear my ratings
+          <button type="button" className={styles.primary} onClick={surprise}>
+            Pick one for me
           </button>
         </div>
       )}
-      <p className={styles.note}>Your answers stay in this browser. Nobody else sees them.</p>
+      <p className={styles.note}>Your list stays in this browser. Nobody else sees it.</p>
     </div>
   );
 }
