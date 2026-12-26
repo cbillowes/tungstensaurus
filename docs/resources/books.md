@@ -6,7 +6,7 @@ Choose based on your specific interests and the languages you are focusing on ma
 
 ## System Design
 
-Certainly! Here are some highly recommended books that cover various aspects of system design:
+Here are some highly recommended books that cover various aspects of system design:
 
 1. **"Designing Data-Intensive Applications" by Martin Kleppmann:**\
    This book provides a comprehensive overview of the principles, trade-offs, and practical considerations involved in designing data-intensive systems.

@@ -4,12 +4,12 @@ sidebar_position: 1
 
 # Introduction
 
-It seems like you may have a typo in your question. I assume you meant to ask about the "SOLID principles." SOLID is an acronym that represents a set of design principles for writing maintainable and scalable software. These principles were introduced by Robert C. Martin and are widely used in object-oriented programming.
+SOLID is an acronym that represents a set of design principles for writing maintainable and scalable software. These principles were introduced by Robert C. Martin and are widely used in object-oriented programming.
 
 <iframe style={{
   width: "100%",
   height: "500px",
-  maxWeight: "960px"
+  maxWidth: "960px"
 }} src="https://www.youtube.com/embed/kF7rQmSRlq0" title="SOLID Principles: Do You Really Understand Them?" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
 
 ## Principles
