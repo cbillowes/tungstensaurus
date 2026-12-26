@@ -1,0 +1,337 @@
+/* The inside of a bulb is dark in both colour modes: the filament lights it. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #14181c;
+  color: #e9edf0;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(
+    circle at 74% 42%,
+    rgb(var(--wire) / 0.5),
+    rgb(var(--wire) / 0.17) 28%,
+    transparent 68%
+  );
+  opacity: var(--glow);
+}
+
+.melted::before {
+  transition: opacity 0.5s;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: 3rem;
+  align-items: center;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 2rem 2.5rem;
+}
+
+.title {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.75rem, 7.6vw, 7rem);
+  font-stretch: 72%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  /* Lit by the filament: steel when cold, warm white when hot. */
+  color: color-mix(in oklab, #a4afb8, #fff7ea calc(var(--glow) * 100%));
+}
+
+.tagline {
+  max-width: 32ch;
+  text-wrap: balance;
+  margin: 0 0 2rem;
+  font-size: clamp(1.125rem, 1.7vw, 1.4rem);
+  line-height: 1.45;
+  color: #c3ccd3;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+.primary {
+  padding: 0.85rem 1.5rem;
+  border-radius: 6px;
+  background: #e9edf0;
+  color: #14181c;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.primary:hover {
+  background: var(--heat);
+  color: #14181c;
+  text-decoration: none;
+}
+
+.secondary {
+  color: #e9edf0;
+  text-decoration: underline;
+  text-decoration-color: #7a848e;
+  text-underline-offset: 0.3em;
+}
+
+.secondary:hover {
+  color: #fff;
+  text-decoration-color: currentColor;
+}
+
+.hero :focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+/* Filament */
+.lamp {
+  position: relative;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.leads path {
+  stroke: #59636c;
+  stroke-width: 5;
+}
+
+.leads .support {
+  stroke-width: 2;
+}
+
+.front {
+  stroke: rgb(var(--wire));
+  stroke-width: 3.6;
+}
+
+.back {
+  stroke: color-mix(in oklab, rgb(var(--wire)), #14181c 36%);
+  stroke-width: 3;
+}
+
+.halo {
+  opacity: var(--glow);
+  filter: blur(14px);
+}
+
+.halo path {
+  stroke: rgb(var(--wire) / 0.6);
+  stroke-width: 9;
+}
+
+.left,
+.right {
+  transform-box: view-box;
+}
+
+.left {
+  transform-origin: 40px 50px;
+}
+
+.right {
+  transform-origin: 480px 50px;
+}
+
+.melted .front {
+  stroke: #7a848e;
+  transition: stroke 1.4s;
+}
+
+.melted .left {
+  transform: rotate(9deg);
+  transition: transform 0.9s cubic-bezier(0.3, 1.9, 0.5, 0.8);
+}
+
+.melted .right {
+  transform: rotate(-13deg);
+  transition: transform 1.1s cubic-bezier(0.3, 1.8, 0.5, 0.8);
+}
+
+.sparks {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+}
+
+.sparks i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffe2ad;
+  opacity: 0;
+  animation: spark 0.95s var(--delay) cubic-bezier(0.3, 0, 0.9, 0.7);
+}
+
+@keyframes spark {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--x), var(--y)) scale(0.3);
+  }
+}
+
+/* Temperature control */
+.controls {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+
+.readout {
+  font: 500 1.9rem/1 var(--ifm-font-family-monospace);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+.slider {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  cursor: grab;
+}
+
+.slider:active {
+  cursor: grabbing;
+}
+
+.slider:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4b555e 13%, #9c2f12 30%, #ff7a21 55%, #ffc277 78%, #fff 98%);
+}
+
+.slider::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #4b555e 13%, #9c2f12 30%, #ff7a21 55%, #ffc277 78%, #fff 98%);
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11px;
+  border: 4px solid #14181c;
+  border-radius: 50%;
+  background: rgb(var(--wire));
+  box-shadow: 0 0 0 2px rgb(var(--wire));
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 28px;
+  height: 28px;
+  border: 4px solid #14181c;
+  border-radius: 50%;
+  background: rgb(var(--wire));
+  box-shadow: 0 0 0 2px rgb(var(--wire));
+}
+
+.note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1.25rem;
+  min-height: 2rem;
+  margin: 0.35rem 0 0;
+  color: #c3ccd3;
+}
+
+.replace {
+  padding: 0.3rem 0.9rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--heat);
+  color: #14181c;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 996px) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 1.25rem 2rem;
+  }
+
+  .lamp {
+    order: -1;
+    width: min(62vw, 20rem);
+    margin: 0 auto 1.5rem;
+  }
+
+  .hero::before {
+    background: radial-gradient(
+      circle at 50% 22%,
+      rgb(var(--wire) / 0.5),
+      rgb(var(--wire) / 0.17) 30%,
+      transparent 65%
+    );
+  }
+
+  .title {
+    font-size: clamp(2.5rem, 13.6vw, 6rem);
+  }
+
+  .controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .note {
+    min-height: 3.2rem;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero *,
+  .hero::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

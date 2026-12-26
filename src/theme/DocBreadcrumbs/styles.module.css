@@ -1,0 +1,47 @@
+.element {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.tile {
+  display: grid;
+  align-content: space-between;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  background: var(--tile-bg);
+  color: var(--tile-ink);
+  line-height: 1;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.tile:hover {
+  background: var(--heat);
+  color: var(--heat-ink);
+  text-decoration: none;
+}
+
+.number {
+  font: 500 0.625rem/1 var(--ifm-font-family-monospace);
+}
+
+.symbol {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.meta span {
+  display: block;
+  font-weight: 400;
+  color: var(--ifm-color-content-secondary);
+}

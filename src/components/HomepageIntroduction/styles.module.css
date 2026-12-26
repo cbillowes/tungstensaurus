@@ -1,26 +1,122 @@
-.block {
+.name,
+.questions {
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 5rem 2rem;
+}
+
+.name {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 4rem;
+  align-items: center;
+}
+
+.name h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+}
+
+.name p {
+  max-width: 62ch;
+}
+
+.sample img {
+  display: block;
+  margin-bottom: 1.25rem;
+}
+
+.sample dl {
+  margin: 0;
+}
+
+.sample dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.sample dt {
+  font-weight: 400;
+  color: var(--ifm-color-content-secondary);
+}
+
+.sample dd {
+  margin: 0;
+  font: 500 0.875rem/1.7 var(--ifm-font-family-monospace);
+  text-align: right;
+}
+
+.questions {
+  padding-top: 0;
+}
+
+.questions details {
+  border-top: 1px solid var(--line);
+}
+
+.questions summary {
   display: flex;
   align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  list-style: none;
+  cursor: pointer;
 }
 
-.blockAlt {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
-  background-color: #f1f1f1;
+.questions summary::-webkit-details-marker {
+  display: none;
 }
 
-[data-theme="dark"] .blockAlt {
-  background-color: #101010;
+.questions summary::after {
+  content: '+';
+  font: 400 1.5rem/1 var(--ifm-font-family-monospace);
+  color: var(--ifm-color-content-secondary);
 }
 
-.blockImage {
-  max-height: 85px;
+.questions details[open] summary::after {
+  content: '−';
 }
 
-.blockIcon {
-  font-size: 60px;
+.questions summary h2 {
+  margin: 0;
+  font-size: clamp(1.3rem, 2.6vw, 1.9rem);
+}
+
+.questions summary:hover h2 {
+  color: var(--ifm-color-primary);
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 3rem;
+  padding-bottom: 1.5rem;
+}
+
+.answer p {
+  max-width: 62ch;
+}
+
+@media (max-width: 996px) {
+  .name,
+  .answer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .answer {
+    gap: 0;
+  }
+
+  .name,
+  .questions {
+    padding: 3.5rem 1.25rem;
+  }
+
+  .questions {
+    padding-top: 0;
+  }
 }

@@ -1,31 +1,229 @@
-/**
- * Any CSS included here will be global. The classic template
- * bundles Infima by default. Infima is a CSS framework designed to
- * work well for content-centric websites.
- */
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/martian-mono';
 
-/* You can override the default Infima variables here. */
+/*
+ * Tungsten is steel blue-grey when cold and orange when hot.
+ * Cold colours carry the interface. Heat is kept for things you touch,
+ * things you have read, and how far down a page you are.
+ */
 :root {
-  --custom-color-primary: #4682b4; /* Main Blue Color */
-  --custom-color-primary-dark: #3a668a;
-  --custom-color-primary-darker: #305671;
-  --custom-color-primary-darkest: #254357;
-  --custom-color-primary-light: #5c8bbd;
-  --custom-color-primary-lighter: #6f9dcf;
-  --custom-color-primary-lightest: #82afd9;
-  --custom-code-font-size: 95%;
-  --custom-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-font-family-base: 'Archivo Variable', system-ui, sans-serif;
+  --ifm-font-family-monospace: 'Martian Mono Variable', ui-monospace, monospace;
+  --ifm-heading-font-weight: 700;
+  --ifm-code-font-size: 84%;
+  --ifm-global-radius: 6px;
+  --ifm-navbar-shadow: none;
+
+  --ifm-color-primary: #34698f;
+  --ifm-color-primary-dark: #2f5f81;
+  --ifm-color-primary-darker: #2c597a;
+  --ifm-color-primary-darkest: #244a64;
+  --ifm-color-primary-light: #39739d;
+  --ifm-color-primary-lighter: #3c79a4;
+  --ifm-color-primary-lightest: #4686b4;
+
+  --ifm-background-color: #f5f7f8;
+  --ifm-background-surface-color: #f5f7f8;
+  --ifm-font-color-base: #1b2126;
+  --ifm-color-content: #1b2126;
+  --ifm-color-content-secondary: #55616b;
+  --ifm-heading-color: #14181c;
+  --ifm-toc-border-color: #d5dbe0;
+
+  --surface: #e9edf0;
+  --line: #d5dbe0;
+  --line-strong: #87939d;
+  --heat: #ff9a3d;
+  --heat-deep: #f26a1b;
+  --heat-white: #ffd08a;
+  --heat-ink: #1b1005;
+  --tile-l: 0.89;
+  --tile-c: 0.05;
+  --tile-ink-l: 0.33;
 }
 
-/* For readability concerns, you should choose a lighter palette in dark mode. */
 [data-theme='dark'] {
-  --custom-color-primary: #5e9fcf; /* Main Blue Color */
-  --custom-color-primary-dark: #4a81ab;
-  --custom-color-primary-darker: #3c6a8f;
-  --custom-color-primary-darkest: #2f5373;
-  --custom-color-primary-light: #77b7e2;
-  --custom-color-primary-lighter: #8ec8e8;
-  --custom-color-primary-lightest: #a5d9ed;
-  --custom-code-font-size: 95%;
-  --custom-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+  --ifm-color-primary: #82b8de;
+  --ifm-color-primary-dark: #65a7d6;
+  --ifm-color-primary-darker: #579fd2;
+  --ifm-color-primary-darkest: #3485bf;
+  --ifm-color-primary-light: #9fc9e6;
+  --ifm-color-primary-lighter: #add1ea;
+  --ifm-color-primary-lightest: #d8e9f5;
+
+  --ifm-background-color: #191e23;
+  --ifm-background-surface-color: #191e23;
+  --ifm-font-color-base: #dde3e8;
+  --ifm-color-content: #dde3e8;
+  --ifm-color-content-secondary: #a2aeb8;
+  --ifm-heading-color: #f1f4f6;
+  --ifm-toc-border-color: #323a42;
+
+  --surface: #222930;
+  --line: #323a42;
+  --line-strong: #6b7781;
+  --tile-l: 0.36;
+  --tile-c: 0.05;
+  --tile-ink-l: 0.92;
+}
+
+/* One hue per group of docs. None of them are orange: that means heat. */
+[data-group] {
+  --tile-bg: oklch(var(--tile-l) var(--tile-c) var(--hue));
+  --tile-ink: oklch(var(--tile-ink-l) var(--tile-c) var(--hue));
+}
+
+[data-group='quest'] { --hue: 95; }
+[data-group='system'] { --hue: 245; }
+[data-group='solid'] { --hue: 290; }
+[data-group='patterns'] { --hue: 330; }
+[data-group='fundamentals'] { --hue: 195; }
+[data-group='concepts'] { --hue: 150; }
+[data-group='resources'] { --hue: 15; }
+[data-group='tungsten'] {
+  --tile-bg: var(--ifm-font-color-base);
+  --tile-ink: var(--ifm-background-color);
+}
+
+/* Type */
+h1,
+h2,
+h3 {
+  font-stretch: 88%;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+
+.markdown {
+  --ifm-h1-vertical-rhythm-bottom: 1;
+  line-height: 1.7;
+}
+
+.markdown h1:first-child {
+  --ifm-h1-font-size: clamp(2.2rem, 5vw, 3.25rem);
+  line-height: 1.05;
+}
+
+.markdown > p,
+.markdown > ul,
+.markdown > ol {
+  max-width: 72ch;
+}
+
+.markdown a:not(.card, .hash-link) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.markdown img {
+  border-radius: 8px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--heat);
+  color: var(--heat-ink);
+}
+
+kbd {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: none;
+  color: var(--ifm-color-content-secondary);
+}
+
+/* Navigation */
+.navbar {
+  border-bottom: 1px solid var(--line);
+}
+
+.navbar__title {
+  font-stretch: 80%;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.menu__link {
+  font-size: 0.925rem;
+}
+
+.menu__link--active:not(.menu__link--sublist) {
+  font-weight: 700;
+}
+
+.breadcrumbs__link {
+  background: none !important;
+  padding-inline: 0.25rem;
+}
+
+/* A filament under the navbar that heats up as you read down a page. */
+@supports (animation-timeline: scroll()) {
+  .docs-doc-page .navbar::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 3px;
+    transform-origin: 0 50%;
+    animation: read linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes read {
+    from {
+      scale: 0 1;
+      background: #87939d;
+    }
+    30% {
+      background: #b63a14;
+    }
+    to {
+      scale: 1 1;
+      background: var(--heat);
+    }
+  }
+}
+
+/* Content blocks */
+.theme-code-block {
+  border: 1px solid var(--line);
+  box-shadow: none !important;
+}
+
+.theme-admonition {
+  border: 0;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.card {
+  border: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none !important;
+}
+
+a.card:hover {
+  border-color: var(--heat-deep);
+}
+
+.pagination-nav__link {
+  border-color: var(--line);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--heat-deep);
+}
+
+.footer--dark {
+  --ifm-footer-background-color: #14181c;
+  --ifm-footer-link-color: #c3ccd3;
+  --ifm-footer-link-hover-color: #ff9a3d;
+}
+
+.footer__copyright {
+  font-size: 0.875rem;
 }

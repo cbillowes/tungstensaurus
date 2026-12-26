@@ -46,6 +46,9 @@ const config = {
     locales: ['en'],
   },
 
+  plugins: ['./plugins/elements.js'],
+  clientModules: ['./src/lib/trackDiscovery.js'],
+
   presets: [
     [
       'classic',
@@ -70,7 +73,10 @@ const config = {
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
       // Replace with your project's social card
-      image: 'img/senior-developer.jpg',
+      image: 'img/senior-developer.png',
+      colorMode: {
+        respectPrefersColorScheme: true,
+      },
       navbar: {
         title: 'Tungstensaurus',
         logo: {
@@ -158,8 +164,9 @@ const config = {
         copyright: `Copyright © ${new Date().getFullYear()} Curious Programmer - Tungstensaurus. Built with ❤ by Clarice Bouwer using Docusaurus and Chat GPT pleb 3.5.`,
       },
       prism: {
-        theme: prismThemes.github,
-        darkTheme: prismThemes.dracula,
+        theme: prismThemes.oneLight,
+        darkTheme: prismThemes.oneDark,
+        additionalLanguages: ['clojure', 'csharp', 'java', 'php', 'ruby'],
       },
     }),
 };

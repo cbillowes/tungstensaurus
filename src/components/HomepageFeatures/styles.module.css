@@ -1,10 +1,45 @@
 .features {
-  display: flex;
-  align-items: center;
-  padding: 2rem 0;
-  width: 100%;
+  padding: 5rem 0;
+  background: var(--surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3rem;
+  max-width: 82rem;
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
 .featureImage {
-  max-height: 300px;
+  display: block;
+  height: 210px;
+  margin-bottom: 1.25rem;
+  object-fit: contain;
+  object-position: left bottom;
+}
+
+.feature h3 {
+  font-size: 1.5rem;
+}
+
+.feature p {
+  margin: 0;
+  max-width: 44ch;
+}
+
+@media (max-width: 996px) {
+  .features {
+    padding: 3.5rem 0;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 1.25rem;
+  }
+
+  .featureImage {
+    height: 170px;
+  }
 }
