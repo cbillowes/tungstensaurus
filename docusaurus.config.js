@@ -53,7 +53,12 @@ const config = {
   },
 
   plugins: ['./plugins/elements.js'],
-  clientModules: ['./src/lib/trackDiscovery.js', './src/lib/analytics.js'],
+  clientModules: [
+    './src/lib/trackDiscovery.js',
+    // Has to come before analytics.
+    './src/lib/commentSession.js',
+    './src/lib/analytics.js',
+  ],
   customFields: {
     // Only used on the production hostname, see src/lib/analytics.js
     analyticsId: 'G-Z376J20RNJ',

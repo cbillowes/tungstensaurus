@@ -21,6 +21,12 @@ pnpm build      # production build into build/
 pnpm serve      # preview the production build
 ```
 
+## Comments
+
+Each docs page has comments from [Utterances](https://utteranc.es), stored as issues in this repository.
+The repository has to stay public, with issues turned on and the [Utterances app](https://github.com/apps/utterances) installed.
+Issues are matched on the page path, so if you move a page, rename its issue to match.
+
 ## Disclaimer
 
 I've built this website with the help of Chat GPT so some concepts could be a bit off or just plain wrong based on my misunderstandings.

@@ -1,0 +1,19 @@
+.comments {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Utterances centres itself. Line it up with the rest of the page instead. On a
+   first visit it can also be too short, which hides the sign-in button, so leave
+   room for an empty comment box. */
+.comments :global(.utterances) {
+  max-width: none;
+  min-height: 270px;
+}
+
+@media print {
+  .comments {
+    display: none;
+  }
+}
