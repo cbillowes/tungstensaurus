@@ -1,0 +1,91 @@
+.card {
+  max-width: 72ch;
+  margin-bottom: var(--ifm-leading);
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.card .heading {
+  margin-bottom: 0.75rem;
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1rem);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.tasks button,
+.primary {
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: var(--ifm-background-color);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.tasks button {
+  padding: 0.6rem 0.9rem;
+  line-height: 1.45;
+  text-align: left;
+}
+
+.tasks button:hover:enabled {
+  border-color: var(--heat-deep);
+}
+
+.tasks [aria-pressed='true'],
+.primary:enabled {
+  border-color: var(--heat);
+  background: var(--heat);
+  color: var(--heat-ink);
+}
+
+.primary {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.card button:disabled {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ifm-color-content-secondary);
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+
+.card .listTitle {
+  margin-bottom: 0.25rem;
+  color: var(--ifm-color-content-secondary);
+  font-size: 0.875rem;
+}
+
+.card .outcomes {
+  margin-bottom: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.outcomes li {
+  margin: 0;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--line);
+}
