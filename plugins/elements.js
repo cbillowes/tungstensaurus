@@ -38,7 +38,10 @@ const TABLE_ORDER = [
 ];
 
 /** Folders that don't follow the alphabet. Matches the positions in the sidebar. */
-const FOLDER_ORDER = ['creational-patterns', 'structural-patterns', 'behavioral-patterns'];
+const FOLDER_ORDER = [
+  'creational-patterns', 'structural-patterns', 'behavioral-patterns',
+  'data-structures', 'algorithms',
+];
 const folderOrder = (dir) => FOLDER_ORDER.indexOf(path.posix.basename(dir));
 
 const groupOf = (dir) =>

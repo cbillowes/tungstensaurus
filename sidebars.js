@@ -61,7 +61,13 @@ const sidebars = {
       description:
         'Good habits, and arrangements of code that people kept inventing until somebody gave them names.',
     }),
-    folder({ label: 'Fundamentals', slug: 'fundamentals-1', dirName: 'skills/fundamentals' }),
+    folder({
+      label: 'Fundamentals',
+      slug: 'fundamentals-1',
+      dirName: 'skills/fundamentals',
+      description:
+        'Where to keep your data and how to get answers out of it, before a million rows turn up.',
+    }),
     folder({ label: 'Concepts', slug: 'concepts', dirName: 'skills/concepts' }),
     folder({ label: 'Practices', slug: 'practices', dirName: 'skills/practices' }),
   ],

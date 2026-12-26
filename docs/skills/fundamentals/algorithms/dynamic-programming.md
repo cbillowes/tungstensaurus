@@ -1,141 +1,96 @@
+---
+title: Dynamic programming
+sidebar_position: 9
+description: Solve each small problem once and write the answer down. Give a forgetful function a notebook and watch 40 billion calls disappear.
+cover: /img/fundamentals/dynamic-programming.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { notebook } from '@site/src/components/Fundamentals/algorithms';
+
 # Dynamic programming
 
-A problem-solving technique that breaks down a complex problem into smaller overlapping sub-problems, solving each sub-problem only once and storing the solutions for reuse.
-It optimizes efficiency by avoiding redundant computations through techniques like memoization (top-down) or tabulation (bottom-up).
-Dynamic programming is particularly useful for solving optimization problems with optimal substructure and overlapping sub-problems.
+Solve each small problem once, and write the answer down.
 
-## Memoization
+![An elephant in a cardigan and glasses, writing in an orange notebook](/img/fundamentals/dynamic-programming.webp)
 
-### What is it?
+The name is no help at all. Richard Bellman, who came up with it in the 1950s, later wrote that he picked it partly because it sounded too good for anybody to object to. "Remembering things" would have been more honest, and harder to get funded.
 
-Memoization is a technique in computer programming where previously computed results are stored and reused to optimize the performance of a function.
+## The idea
 
-It is like having a special notebook where we write down the answers to math problems we've solved before so that we don't have to solve them again.
+It works when two things are true:
 
-When we see the same problem, we check our notebook first, and if we find the answer, we use it without doing the work again.
+1. You can build the answer to the big problem from the answers to smaller ones.
+2. The same small problems keep coming back.
 
-```javascript
-function fibonacciMemoized() {
-  const cache = {};
+The Fibonacci numbers are the classic example. Each one is the sum of the two before it:
 
-  function fib(n) {
-    if (n <= 1) return n;
-    if (cache[n] !== undefined) return cache[n];
+<Demo {...notebook} />
 
-    const result = fib(n - 1) + fib(n - 2);
-    cache[n] = result;
-    return result;
-  }
+## Two ways to do it
 
-  return fib;
+**From the top (memoization).** Write the obvious function and give it a notebook. Before working something out, check whether you already have.
+
+```js
+const notes = new Map();
+
+function fib(n) {
+  if (n < 2) return n;
+  if (!notes.has(n)) notes.set(n, fib(n - 1) + fib(n - 2));
+  return notes.get(n);
 }
 
-// Create a memoized Fibonacci function
-const fibonacci = fibonacciMemoized();
-
-// Example usage
-console.log(fibonacci(5)); // Output: 5
-console.log(fibonacci(10)); // Output: 55
+console.log(fib(50)); // 12586269025
 ```
 
-```clojure
-(def fibonacci-memoized
-  (memoize
-    (fn [n]
-      (if (<= n 1)
-        n
-        (+ (fibonacci-memoized (- n 1)) (fibonacci-memoized (- n 2)))))))
+**From the bottom (tabulation).** Start with the smallest problem and fill in a table until you reach the one you want. Remember the coins that beat the [greedy](greedy.md) algorithm? This gets them right every time:
 
-; Example usage
-(println (fibonacci-memoized 5)) ; Output: 5
-(println (fibonacci-memoized 10)) ; Output: 55
-```
-
-### Other applications
-
-1. **Recursive Function Optimization:**
-   Memoization is commonly used to optimize recursive functions by caching previously computed results, avoiding redundant calculations.
-
-2. **Combinatorial Problems:**
-   Problems involving combinations, permutations, or choosing elements from a set can benefit from memoization to store intermediate results and improve efficiency.
-
-3. **Graph Traversal:**
-   Algorithms like depth-first search (DFS) or breadth-first search (BFS) can be optimized using memoization to avoid re-exploring already visited nodes.
-
-4. **String Matching:**
-   Memoization can be applied to string matching algorithms, such as finding the longest common subsequence or substring, to store intermediate results during recursive computations.
-
-5. **Optimization Problems:**
-   Various optimization problems, such as finding the shortest path in a graph, minimizing / maximizing a function, or solving the knapsack problem, can benefit from memoization.
-
-## Tabulation
-
-### What is it?
-
-Tabulation is a dynamic programming technique where a table is filled with solutions to subproblems in a bottom-up manner.
-
-Starting from the simplest and building up to the original problem. It involves iterating through the subproblems in a structured manner and computing solutions iteratively, typically using an array or matrix.
-
-Tabulation is often more intuitive for some programmers and avoids the function call overhead associated with memoization.
-
-This is like a recipe where each step is carefully followed to create the final dish, ensuring efficiency and avoiding redundancy.
-
-```javascript
-function fibonacciTabulation(n) {
-  const fib = new Array(n + 1).fill(0);
-  fib[0] = 0;
-  fib[1] = 1;
-
-  for (let i = 2; i <= n; i++) {
-    fib[i] = fib[i - 1] + fib[i - 2];
+```js
+function fewestCoins(coins, amount) {
+  const fewest = [0]; // you need no coins to pay nothing
+  for (let sum = 1; sum <= amount; sum += 1) {
+    const options = coins
+      .filter((coin) => coin <= sum)
+      .map((coin) => fewest[sum - coin] + 1);
+    fewest[sum] = Math.min(...options, Infinity);
   }
-
-  return fib[n];
+  return fewest[amount];
 }
 
-// Example usage
-console.log(fibonacciTabulation(5)); // Output: 5
-console.log(fibonacciTabulation(10)); // Output: 55
+console.log(fewestCoins([1, 3, 4], 6)); // 2
 ```
 
-```clojure
-(defn fibonacci-tabulation [n]
-  (let [fib (make-array (inc n))]
-    (aset fib 0 0)
-    (aset fib 1 1)
-    (loop [i 2]
-      (when (< i (inc n))
-        (aset fib i (+ (aget fib (- i 1)) (aget fib (- i 2))))
-        (recur (inc i))))
-    (aget fib n)))
+Start from the top, because it stays close to how you'd describe the problem. Switch to a table if you run into the limits of recursion or need to save memory.
 
-; Example usage
-(println (fibonacci-tabulation 5)) ; Output: 5
-(println (fibonacci-tabulation 10)) ; Output: 55
-```
+## Where you'll meet it
 
-### Other applications
+- **Comparing texts.** `git diff` and spell checkers look for the [smallest number of changes](string.md).
+- **Planning.** Fitting the most value into a limited budget, weight or time.
+- **Biology.** Lining up strands of DNA to see how alike they are.
+- **Your own code.** Any time you save a result so you don't have to work it out again, such as `useMemo` in React or `@cache` in Python. That's only the notebook half, but it's the half you'll use most.
+- **Interviews.** Far more often than at work.
 
-1. **Dynamic Programming for Optimization:**
-   Tabulation is a fundamental technique for solving optimization problems by iteratively filling a table with solutions to subproblems.
+## How to find the solution
 
-2. **Matrix Chain Multiplication:**
-   In computer science, tabulation is often used for problems like matrix chain multiplication, where optimal parenthesization is determined by filling a table.
+1. Say what a small answer *means*, in one sentence: "`fewest[5]` is the fewest coins that make 5."
+2. Work out how to get it from even smaller answers.
+3. Write down the ones you know without thinking.
+4. Decide on an order, so that what you need is always there already.
 
-3. **Longest Increasing Subsequence:**
-   Tabulation can be applied to find the length of the longest increasing subsequence in an array, a common problem in computer science.
+If step 1 is hard, stay there. The rest is typing.
 
-4. **Coin Change Problem:**
-   In the coin change problem, where the goal is to make change for a given amount using the fewest coins, tabulation is used to find the optimal solution.
+## Watch out for
 
-5. **Sequence Alignment:**
-   Bioinformatics applications, such as sequence alignment in DNA or protein sequences, often utilize tabulation for optimal alignment calculations.
+- **Notes that never get thrown away.** In a server that runs for weeks, that's a memory leak.
+- **Remembering things that change.** This only works if the same question always has the same answer. Prices and permissions don't qualify.
+- **Using it when greedy would do.** Try the simple one first, and try to break it.
 
-6. **Dynamic Time Warping:**
-   In signal processing, dynamic time warping (DTW) for measuring similarity between two sequences is often implemented using tabulation.
+## With AI
 
-7. **Resource Allocation:**
-   Problems involving resource allocation, scheduling, or task assignment can be efficiently solved using tabulation
-   .
-8. **Parsing and Syntax Analysis:**
-   In compiler design and natural language processing, tabulation can be employed for parsing and syntax analysis to build parsing tables efficiently.
+AI is very good at the famous versions of these problems. The danger is that it recognises a famous one when yours is slightly different. Make it write the sentence from step 1 before it writes any code. If the sentence is wrong, the code will be wrong too, and it'll look terrific.
+
+There's a similar trick for the bill. If you send the same long instructions to a model again and again, **prompt caching** lets the provider reuse the work it already did. It's a notebook for very expensive answers.
+
+## Try it
+
+Find a function in your code that gets called with the same input over and over. Add a log line to count how often. Is it worth a notebook?

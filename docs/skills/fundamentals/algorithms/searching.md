@@ -1,57 +1,76 @@
+---
+sidebar_position: 2
+description: Find things without looking at everything. Think of a number and see how quickly the computer gets it.
+cover: /img/fundamentals/searching.webp
+---
+
+import Demo from '@site/src/components/Patterns/Demo';
+import { guessing } from '@site/src/components/Fundamentals/algorithms';
+
 # Searching
 
-## Definition
+Find something, preferably without looking at everything else first.
 
-Searching algorithms are methods or techniques used to find a particular item or value in a collection of data, such as an array, list, or database.
-The goal of a searching algorithm is to determine whether a specific element exists within the dataset and, if so, to locate its position.
+![A bloodhound detective peering through a magnifying glass, with one enormous eye](/img/fundamentals/searching.webp)
 
-Knowing when to use each algorithm based on the characteristics of the problem and the data is crucial for a senior software engineer. Additionally, understanding the time and space complexities of these algorithms is essential for making informed decisions in algorithm selection.
+## The idea
 
-## Linear Search
+If you know nothing about where things are, you have to check each one. That's a **linear search**, and it's O(n).
 
-The simplest searching algorithm that checks each element in a list until a match is found.
+If they're **sorted**, you can do much better. Look in the middle. Too high? Throw away the top half. Too low? Throw away the bottom half. That's a **binary search**, and it's O(log n). It's also how you'd look up a word in a paper dictionary, if you're old enough to have met one.
 
-**Time Complexity:** O(n) in the worst case.
+<Demo {...guessing} />
 
-## Binary Search
+## Example
 
-Applicable to sorted arrays, binary search compares the target value to the middle element of the array and narrows down the search range.
+```js
+/** The first position where the test passes. Everything after it has to pass too. */
+function firstWhere(length, test) {
+  let low = 0;
+  let high = length;
+  while (low < high) {
+    const middle = Math.floor((low + high) / 2);
+    if (test(middle)) high = middle;
+    else low = middle + 1;
+  }
+  return low;
+}
 
-**Time Complexity:** O(log n) in the worst case.
+const prices = [5, 12, 18, 25, 40];
+console.log(firstWhere(prices.length, (i) => prices[i] >= 18)); // 2
+```
 
-## Depth-First Search (DFS)
+Written like this, it does more than find a value. It finds **the point where things change**, and that's surprisingly useful:
 
-Used for traversing or searching tree or graph data structures. It explores as far as possible along each branch before backtracking.
+- Which commit broke the build? `git bisect` does a binary search through your history. A thousand commits take about ten tests.
+- What's the biggest batch that still fits in memory?
+- When did this metric start to go wrong?
 
-**Applications:** Solving mazes, pathfinding, topological sorting.
+## Which one?
 
-## Breadth-First Search (BFS)
+| Your situation | Use |
+| --- | --- |
+| A short list, or you only look once | Linear search. It's `find`, and it's fine. |
+| A sorted list | Binary search, from your language's library |
+| Many lookups by key | A [hash map](hashing.md) |
+| Rows in a database | An index, which is a [sorted tree](tree.md) |
+| A tree or a map | [Breadth-first or depth-first](graphs.md) |
+| Words in a lot of text | A search engine with an **inverted index**: a list of documents for each word |
+| Things that *mean* something similar | A **vector search**, which compares meaning instead of letters |
 
-Another algorithm for traversing or searching tree or graph data structures. It explores all the neighbors at the present depth before moving on to nodes at the next depth level.
+There are others, such as jump, interpolation and exponential search. They're for special situations, and you can look them up when you're in one.
 
-**Applications:** Shortest pathfinding, network analysis.
+## Watch out for
 
-## A\* Search Algorithm
+- **The list isn't sorted.** Binary search won't complain. It'll tell you, with great confidence, that the thing isn't there.
+- **Off by one.** Forget the `+ 1` and it can loop forever. This algorithm is famous for being easy to explain and hard to get right.
+- **Sorting just to search once.** Sorting costs more than reading through the list one time.
+- **An index that isn't used.** `WHERE LOWER(email) = …` can't use an ordinary index on `email`. Ask the database with `EXPLAIN`.
 
-A heuristic search algorithm that efficiently finds the least-cost path from a starting point to a goal.
+## With AI
 
-**Applications:** Pathfinding in games, robotics, and artificial intelligence.
+If you've asked an assistant about your own documents, you've used **retrieval**: search first, then let the model answer from what was found. When the answer is wrong, check the search before you blame the model. It can't quote a page that it never got. Many systems combine keyword search, which is good at names and error codes, with vector search, which is good at meaning.
 
-## Jump Search
+## Try it
 
-An improvement over linear search for ordered lists. It jumps ahead by a fixed number of steps and then linearly searches to find the exact location.
-
-**Time Complexity:** O(√n) in the worst case.
-
-## Interpolation Search
-
-An algorithm for searching ordered datasets. It uses interpolation to estimate the position of the target value.
-
-**Time Complexity:** O(log log n) on average, but can be O(n) in the worst case.
-
-## Exponential Search
-
-An algorithm designed for searching in ordered and unbounded lists. It narrows down the search range exponentially before performing a binary search.
-
-**Time Complexity:** O(log n).
-
+Run `git bisect` on a repository, even if nothing is broken. Pick any line and find the commit that added it. Then remember it on the day something *is* broken.

@@ -1,45 +1,101 @@
+---
+sidebar_position: 6
+description: Things, and how they're connected. Find your way across town three different ways, and see why your build tool does the same.
+cover: /img/fundamentals/graphs.webp
+---
+
+import MapWalk from '@site/src/components/Fundamentals/MapWalk';
+
 # Graphs
 
-## Topological sorting
+Things with connections between them. Nothing to do with bar charts, sadly for everyone who has ever searched for it.
 
-Topological sorting is a linear ordering of the vertices in a directed acyclic graph (DAG) such that for every directed edge (`u`,`v`), vertex `u` comes before `v` in the ordering, providing a consistent sequence that respects the partial order defined by the edges in the graph.
+![A postwoman next to a bicycle full of letters, studying a map](/img/fundamentals/graphs.webp)
 
-It is like arranging tasks in a to-do list where each task depends on the completion of others; the goal is to order the tasks so that you can follow the list and never encounter a task before its dependencies are done. In a graph, tasks are represented as vertices, and dependencies are shown as directed edges between them, creating a directed acyclic graph (DAG).
+## The idea
 
-Topological sorting ensures that you process the vertices in an order that respects these dependencies, preventing you from encountering a task before its prerequisites are completed.
+A graph has **nodes** (the things) and **edges** (the connections). Towns and roads. People and friendships. Packages and the forty other packages they can't live without.
 
-## Directed Acyclic Graphs (DAGs)
+Three questions tell you what kind you have:
 
-A directed acyclic graph (DAG) is a graph structure that consists of vertices (nodes) connected by directed edges, where each edge has a specific direction indicating a one-way relationship between nodes.
+- **Is there a direction?** Friendship goes both ways. Following someone doesn't.
+- **Do the connections have a weight?** Minutes, euros or kilometres.
+- **Can you go round in circles?** If there's a direction and you can't, it's a **directed acyclic graph**, or DAG. It's worth knowing the name, because people say it a lot.
 
-Importantly, a DAG does not contain any cycles, meaning there is no sequence of directed edges that loops back to a starting vertex. This acyclic property makes DAGs useful in modeling scenarios where certain tasks or events must occur in a specific order without creating circular dependencies.
+## Find a way
 
-## Commonly used algorithms
+<MapWalk />
 
-### DAG algorithms
+Did you notice? All three do the same thing: take a place from the waiting list, visit it, and add its neighbours. The only difference is **who's next**.
 
-1. **Topological Sorting:**
-   Determines a linear ordering of vertices in a DAG such that for every directed edge (u, v), vertex u comes before v in the ordering.
-1. **Shortest Path Algorithms:**
-   Algorithms like Dijkstra's and Bellman-Ford are used to find the shortest paths between vertices in a DAG, considering the direction of edges.
-1. **Critical Path Analysis:**
-   Identifies the critical path in a DAG, which represents the longest path through the graph and determines the minimum time needed to complete a project.
-1. **Dynamic Programming:**
-   DAGs are often used in dynamic programming to optimize recursive algorithms by memoizing intermediate results in a topological order.
-1. **Minimum Spanning Tree (MST):**
-   Algorithms like Kruskal's and Prim's can find the minimum spanning tree in a weighted DAG, representing the subset of edges that connect all vertices with minimum total weight.
-1. **Flow Networks and Maximum Flow:**
-   DAGs can be used to model flow networks, and algorithms like Ford-Fulkerson can find the maximum flow in such networks.
-1. **Dependency Resolution:**
-   DAGs are commonly employed in build systems and task scheduling to resolve dependencies and determine the order in which tasks or modules should be executed.
-1. **Pattern Matching and Recognition:**
-   DAGs can represent patterns in various applications, and algorithms can be designed to efficiently match or recognize these patterns.
+```js
+const streets = {
+  Home: ['Park', 'Bakery'],
+  Park: ['School'],
+  Bakery: ['Station'],
+  School: ['Library'],
+  Station: ['Museum'],
+  Library: ['Museum'],
+  Museum: [],
+};
 
-### Graph algorithms
+function fewestStreets(start, goal) {
+  const waiting = [[start]];
+  const seen = new Set([start]);
+  for (const path of waiting) {
+    const place = path.at(-1);
+    if (place === goal) return path;
+    for (const next of streets[place]) {
+      if (seen.has(next)) continue;
+      seen.add(next);
+      waiting.push([...path, next]);
+    }
+  }
+  return null;
+}
 
-1. **Breadth-First Search (BFS):** Traverse or search in graph data structures.
-2. **Depth-First Search (DFS):** Traverse or search in graph data structures.
-3. **Dijkstra's Algorithm:** Find the shortest path in a weighted graph.
-4. **Bellman-Ford Algorithm:** Find the shortest path in a weighted graph with negative edges.
-5. **Prim's Algorithm:** Find the minimum spanning tree in a weighted, connected graph.
-6. **Kruskal's Algorithm:** Find the minimum spanning tree in a connected graph.
+console.log(fewestStreets('Home', 'Museum')); // [ 'Home', 'Bakery', 'Station', 'Museum' ]
+```
+
+That's a breadth-first search. The `seen` set matters most: without it, the first circle in the map keeps you walking forever.
+
+## What has to come first?
+
+**Topological sorting** puts a DAG in an order where nothing comes before the things it needs. You use it every day without being introduced:
+
+- Your build tool, working out what to compile first
+- Your package manager, installing things
+- A pipeline, a spreadsheet, or getting dressed (socks, *then* shoes)
+
+If there's a circle, no such order exists. That's what a "circular dependency" error is trying to tell you.
+
+## Which one?
+
+| You want | Use |
+| --- | --- |
+| The fewest steps | Breadth-first search |
+| To visit everything, or find circles | Depth-first search |
+| The cheapest way | Dijkstra |
+| The cheapest way, and you know roughly where the goal is | A* |
+| The cheapest way, when some costs are negative | Bellman-Ford |
+| An order that respects what depends on what | Topological sort |
+| To connect everything as cheaply as possible | A minimum spanning tree (Kruskal or Prim) |
+| The most that can flow from one end to the other | Maximum flow (Ford-Fulkerson) |
+
+You need to understand the first three and recognise the others.
+
+## Watch out for
+
+- **Forgetting where you've been.** See above. Everybody does it once.
+- **Popular nodes.** Most people have 200 followers and one has 90 million. Your code will find that one.
+- **Buying a graph database too early.** An ordinary table with "from" and "to" columns goes a long way.
+
+## With AI
+
+Many AI workflows are graphs: steps, with arrows between them. If there are circles, such as an agent that keeps trying until it's happy, give it a limit. An endless loop is a nuisance. An endless loop that pays for each step is a nuisance with an invoice.
+
+AI is also good at spotting that your problem *is* a graph. Describe it in plain words and ask which known problem it resembles.
+
+## Try it
+
+Draw which parts of your system call which other parts. Look for circles, and for the one that everything depends on. That's a graph, and also a list of things to worry about.

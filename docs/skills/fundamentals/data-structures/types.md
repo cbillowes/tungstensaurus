@@ -1,83 +1,99 @@
 ---
-sidebar_position: 1
+title: The main types
+sidebar_position: 2
+description: Arrays, maps, stacks, queues, trees, heaps, graphs and a few clever extras, with where you'll really meet them.
+cover: /img/fundamentals/types.webp
 ---
 
-# Types
+import Demo from '@site/src/components/Patterns/Demo';
+import { takeOut } from '@site/src/components/Fundamentals/structures';
 
-## Arrays
+# The main types
 
-A collection of elements stored in contiguous memory locations.
-Access time for elements is constant (O(1)).
-Insertion and deletion may require shifting elements, making it O(n).
-If the array is sorted, binary search can be applied to efficiently find the occurrence of an element.
-Binary search has a time complexity of O(log n), making it faster than linear search.
-In other words, arrays are suitable when the collection is sorted because binary search can be employed, cutting down the search space logarithmically.
+There are hundreds of data structures. You'll use about four of them every week, recognise another six, and look up the rest.
 
-### Dynamic arrays
+![A camel carrying a basket, a crate, a suitcase, a teapot, a jar and several tins](/img/fundamentals/types.webp)
 
-Dynamic arrays allow for dynamic resizing, making them suitable for efficient insertions and deletions at the end of the array.
-While appending to the end has amortized constant time (O(1)), inserting or deleting elements at arbitrary positions might require shifting elements, resulting in linear time (O(n)).
+## The ones you use every day
 
-## Linked Lists
+### Arrays
 
-A collection of nodes, where each node contains data and a reference to the next node.
-Efficient for insertions and deletions (O(1)).
-Access time is O(n) since it requires traversing the list.
-Linked lists are particularly efficient for insertions and deletions at any position in the list.
-They provide constant-time (O(1)) complexity for these operations as they involve updating references.
+Items in a row, next to each other in memory. Getting the hundredth is as quick as getting the first. Putting something in the middle means that everybody after it has to shuffle along.
 
-## Stacks
+In most languages, the everyday list (`Array` in JavaScript, `list` in Python, `ArrayList` in Java) is a **dynamic array**. When it's full, it moves to a bigger space. That's slow once in a while, and fast on average.
 
-A collection of elements with last-in, first-out (LIFO) access.
-Operations include push (add to the top) and pop (remove from the top).
-Can be implemented using arrays or linked lists.
+### Hash maps and sets
 
-## Queues
+A **map** goes from a key to a value. A **set** only keeps the keys. Both find things almost instantly, however many there are, thanks to [hashing](../algorithms/hashing.md).
 
-A collection of elements with first-in, first-out (FIFO) access.
-Operations include enqueue (add to the rear) and dequeue (remove from the front).
-Can be implemented using arrays or linked lists.
+```js
+const byId = new Map(customers.map((customer) => [customer.id, customer]));
+const name = byId.get(order.customerId)?.name;
 
-### Priority queues
+const alreadySent = new Set(sentEmails);
+const toSend = emails.filter((email) => !alreadySent.has(email));
+```
 
-Priority queues are often used in conjunction with graph traversal algorithms, especially for weighted graphs.
-The priority queue helps in selecting the next node with the highest or lowest priority.
+## The ones that decide who's next
 
-## Trees
+- **Stack:** last in, first out. Undo, the back button and the list of functions in an error message.
+- **Queue:** first in, first out. Background jobs, messages and printers, when they feel like it.
+- **Priority queue:** the most important first. Schedulers, hospital waiting rooms and [finding the quickest route](../algorithms/graphs.md). It's usually built with a **heap**.
 
-Hierarchical data structure with a root node and subtrees of children nodes.
-Examples include binary trees, AVL trees, and B-trees.
+<Demo {...takeOut} />
 
-### Binary trees
+:::tip
+In JavaScript, `array.shift()` takes the first item, and may move all of the others. That's fine for a short queue. For a long one, use a proper queue.
+:::
 
-A tree where each node has at most two children.
+## The ones with branches
 
-### Segment trees
+### Trees
 
-A segment tree is a binary tree where each leaf node represents an array element, and each non-leaf node represents a segment of the array.
-It is designed for efficient range query operations such as finding the sum, minimum, or maximum over a given range.
+One item at the top, with others underneath, and no way to go round in circles. Folders, web pages and organisation charts are all trees, and so is your code once it's been parsed.
 
-### Fenwick trees?
+**Search trees** keep things in order, so you can find one item or a whole range quickly. Databases use a wide, flat kind called a **B-tree** for their indexes. There's more on the [trees](../algorithms/tree.md) page.
 
-A Fenwick tree is a specialized data structure for efficiently performing range queries on an array, especially when the operations are associative (like sum or min/max).
+### Heaps
 
-## Graphs
+A tree with a single promise: the smallest (or the largest) is on top. It doesn't sort the rest, which is why it's quick.
 
-A set of nodes connected by edges, representing relationships between nodes. They can be implemented using an adjacency matrix or an adjacency list.
-Directed and undirected graphs with various traversal algorithms (e.g., depth-first search, breadth-first search).
+### Graphs
 
-## Hash tables
+Things with connections between them, in any shape: friends, roads, packages that depend on each other. A tree is a graph that behaves itself. There's more on the [graphs](../algorithms/graphs.md) page.
 
-A data structure that maps keys to values using a hash function.
-Provides constant-time average complexity for insertion, deletion, and retrieval.
-Hash tables provide constant-time average complexity for searching, making them efficient for finding elements.
-However, they may have collision resolution strategies that impact worst-case performance.
-In other words, hash tables are effective for unsorted collections as they offer constant-time average complexity for search operations.
-However, they rely on a good hash function and may exhibit worst-case scenarios depending on collisions.
+## The one everybody learns and hardly anybody uses
 
-## Heaps
+In a **linked list**, each item knows where the next one is. Adding or removing is cheap *once you've found the place*, and finding the place is slow. You'll meet them inside other things, such as caches, and in interviews, where they have a steady job.
 
-A binary tree-based data structure where the key of each node is either always greater than or always less than its children.
-Used in priority queues and heap sort algorithms.
-Heaps, particularly binary heaps, are useful for maintaining a dynamically changing collection where the minimum or maximum element needs to be quickly accessed or removed.
-Heap operations, including insertion and deletion, have logarithmic time complexity (O(log n)).
+## The clever extras
+
+You don't need to build these. It's enough to know that they exist on the day you need one.
+
+| Structure | What it's good at | Where you'll meet it |
+| --- | --- | --- |
+| **Trie** | Everything that starts with these letters | Autocomplete, routing |
+| **Bloom filter** | "Definitely not" or "probably", in very little memory | Databases, before they bother to read the disk |
+| **HyperLogLog** | Roughly how many different ones there are | Counting unique visitors, in Redis for example |
+| **LSM tree** | Writing a lot, quickly | Cassandra, RocksDB |
+| **Vector index** | The things that are *most like* this one | AI search, recommendations |
+| **Segment tree, Fenwick tree** | Totals over a range that keeps changing | Coding competitions, mostly |
+| **CRDT** | Merging changes that people made at the same time | Editors where several people type at once |
+
+**Vector indexes** are the ones to read up on now. AI models turn text and pictures into long lists of numbers, so that similar things end up close together. Finding the closest among millions would take too long, so the index gives you *very good* matches instead of perfect ones.
+
+## Watch out for
+
+- **Looking for a value in a list, inside a loop.** Use a map or a set.
+- **Relying on an order nobody promised.** JavaScript's `Map` remembers the order in which things were added. Go's map deliberately doesn't.
+- **Keys that change.** Change an object after using it as a key in Java or C#, and you may never find it again.
+- **Caches without a limit.** A map that only grows is a memory leak with good intentions.
+
+## Try it
+
+Find out what your language calls each of these: array, map, set, queue, priority queue. One of them is probably missing, or hiding in a package. Better to find out today than halfway through an interview.
+
+## Read more
+
+- [VisuAlgo](https://visualgo.net/), which animates nearly all of them
+- [Redis data types](https://redis.io/docs/latest/develop/data-types/), a good tour of structures that earn their living

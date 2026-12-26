@@ -1,37 +1,73 @@
+---
+sidebar_position: 3
+description: Put things in order. Watch four classic methods sort the same bars, then let your language do it.
+cover: /img/fundamentals/sorting.webp
+---
+
+import Sorter from '@site/src/components/Fundamentals/Sorter';
+
 # Sorting
 
-## Definition
+Put things in order, so that everything you do next is easier.
 
-Sorting algorithms are methods or techniques used to arrange elements in a specific order within a collection of data, such as an array or a list. The goal of sorting is to organize the data in a way that makes it easier to search, access, and analyze. Various sorting algorithms have been developed, each with its own advantages and disadvantages based on factors like time complexity, space complexity, and the characteristics of the data.
+![Five penguins lined up from the smallest to the tallest](/img/fundamentals/sorting.webp)
 
-These sorting algorithms differ in their efficiency, adaptability to different data scenarios, and ease of implementation. The choice of which sorting algorithm to use depends on factors such as the size of the dataset, the distribution of the data, and the specific requirements of the application.
+## The idea
 
-## Bubble Sort
+Sorting is the most studied problem in computing, and it has been solved. Your language comes with an excellent sort. Use it.
 
-Repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. The pass through the list is repeated until the list is sorted.
-Time Complexity O(n^2) in the worst case.
+It's still worth seeing how a few of them work. The differences between them are the same ones you'll meet everywhere: speed, memory, and what happens on a bad day.
 
-## Selection Sort
+<Sorter />
 
-Divides the list into a sorted and an unsorted region. It repeatedly selects the smallest (or largest) element from the unsorted region and swaps it with the first element of the unsorted region.
-Time Complexity O(n^2) in the worst case.
+## The famous ones
 
-## Insertion Sort
+| | On average | On a bad day | Extra memory | Keeps ties in order |
+| --- | --- | --- | --- | --- |
+| **Bubble** | O(n²) | O(n²) | Hardly any | Yes |
+| **Selection** | O(n²) | O(n²) | Hardly any | Usually not |
+| **Insertion** | O(n²) | O(n²), but O(n) if it's nearly sorted | Hardly any | Yes |
+| **Merge** | O(n log n) | O(n log n) | A second list | Yes |
+| **Quick** | O(n log n) | O(n²) | A little | Usually not |
+| **Heap** | O(n log n) | O(n log n) | Hardly any | No |
 
-Builds the final sorted array one item at a time. It takes each element from the list and inserts it into its correct position in the already-sorted part of the array.
-Time Complexity O(n^2) in the worst case.
+Real libraries mix them. **Timsort**, which Python made famous, uses merge sort and switches to insertion sort for short stretches.
 
-## Merge Sort
+If you only compare items with each other, O(n log n) is the best possible worst case. You can beat it if you know more. Sorting a million people by age only takes about 120 piles, which is the idea behind **counting sort**.
 
-Divides the unsorted list into n sub-lists, each containing one element, and then repeatedly merges sub-lists to produce new sorted sub-lists until only one sub-list remains.
-Time Complexity O(n log n) in the worst case.
+## In real life
 
-## Quick Sort
+```js
+const orders = [
+  { customer: 'Ben', total: 80 },
+  { customer: 'Ada', total: 200 },
+  { customer: 'Cleo', total: 80 },
+];
 
-Selects a 'pivot' element from the array and partitions the other elements into two sub-arrays, according to whether they are less than or greater than the pivot. The process is then applied recursively to each sub-array.
-Time Complexity O(n^2) in the worst case, but O(n log n) on average.
+// Highest total first, then by name
+const sorted = orders.toSorted(
+  (a, b) => b.total - a.total || a.customer.localeCompare(b.customer),
+);
 
-## Heap Sort
+console.log(sorted.map(({ customer }) => customer)); // [ 'Ada', 'Ben', 'Cleo' ]
+```
 
-Builds a max-heap (or min-heap) data structure and uses it to sort the elements. It involves building a heap, swapping the root with the last element, and then heapifying the reduced heap.
-Time Complexity O(n log n) in the worst case.
+**Keeping ties in order** is called being **stable**. If you sort by name and then by total, people with the same total are still sorted by name. JavaScript, Python and Java (for objects) promise this. Not everybody does.
+
+## Watch out for
+
+- **JavaScript sorts numbers as text.** `[10, 9, 1].sort()` gives you `[1, 10, 9]`. Yes, really. Pass it a function.
+- **`sort()` changes the original list.** `toSorted()` doesn't.
+- **Names.** Where does "Ångström" go? It depends on who's reading. `localeCompare` knows about this, and `<` doesn't.
+- **Sorting everything for a top ten.** Let the database do it with `ORDER BY … LIMIT 10`, or keep a [heap](../data-structures/types.md#heaps) of ten.
+- **Pages without a tie-breaker.** If two orders have the same date, one may show up on two pages and the other on none. Add the id as a last resort.
+
+## With AI
+
+Ask for a sort and you may get a handwritten quicksort, because the internet is full of homework. Replace it with one line from the library.
+
+The mistakes to look for are in the *comparison*: ties, missing values, capital letters, dates stored as text. Ask it for a test with two equal items and one empty one.
+
+## Try it
+
+Set the bars to **nearly sorted** and compare insertion sort with quicksort. Then find a list in your own application that's nearly always sorted already. There's usually one.

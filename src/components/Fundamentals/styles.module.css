@@ -1,0 +1,83 @@
+/* Sorting */
+.bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 9rem;
+}
+
+.bars span {
+  flex: 1;
+  border-radius: 3px 3px 0 0;
+  background: var(--line-strong);
+}
+
+.bars [data-done='true'] {
+  background: var(--heat-white);
+}
+
+.bars [data-active='true'] {
+  background: var(--heat);
+}
+
+.range {
+  display: block;
+  width: 100%;
+  margin: 0.75rem 0 1rem;
+  accent-color: var(--heat);
+  cursor: pointer;
+}
+
+/* The map */
+.map {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin-bottom: 0.75rem;
+}
+
+.map line {
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.map text {
+  fill: var(--ifm-font-color-base);
+  font-size: 14px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.map .minutes {
+  fill: var(--surface);
+}
+
+.map [data-path='true'] line {
+  stroke: var(--heat-deep);
+  stroke-width: 5;
+}
+
+.place circle {
+  fill: var(--ifm-background-color);
+  stroke: var(--line-strong);
+  stroke-width: 2;
+}
+
+.place[data-visited='true'] circle {
+  fill: var(--heat-white);
+}
+
+.place[data-path='true'] circle {
+  fill: var(--heat);
+  stroke: var(--heat-deep);
+}
+
+.place[data-visited='true'] text:not(.name) {
+  fill: var(--heat-ink);
+  font-weight: 700;
+}
+
+.map .name {
+  font-size: 15px;
+  font-weight: 600;
+}

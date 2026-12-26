@@ -2,6 +2,8 @@
   "label": "Data structures",
   "position": 1,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/data-structures",
+    "description": "Ways to keep things, so that finding them again isn't an adventure."
   }
 }

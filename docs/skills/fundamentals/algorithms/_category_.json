@@ -2,6 +2,8 @@
   "label": "Algorithms",
   "position": 2,
   "link": {
-    "type": "generated-index"
+    "type": "generated-index",
+    "slug": "/category/algorithms",
+    "description": "Ways to get from a problem to an answer before everyone goes home."
   }
 }
