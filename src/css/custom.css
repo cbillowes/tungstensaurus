@@ -228,6 +228,10 @@ a.card:hover {
   font-size: 0.875rem;
 }
 
+.footer__disclaimer {
+  margin-bottom: 0.5rem;
+}
+
 .footer__copyright a {
   color: inherit;
   text-decoration: underline;
