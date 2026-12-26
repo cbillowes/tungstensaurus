@@ -40,7 +40,7 @@ function Feature({ img, title, description }) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
-        <img className={styles.featureImage} role="img" src={img} />
+        <img className={styles.featureImage} src={img} alt="" />
       </div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>

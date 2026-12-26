@@ -10,6 +10,17 @@ The title of "senior" often goes beyond just the number of years worked and enco
 It's commendable to acknowledge your current level and focus on continuous learning and skill development, as humility and a growth mindset are valued traits in the professional world.
 Being self-aware and open to growth opportunities can contribute positively to your career trajectory.
 
+## Development
+
+You need Node.js 22 or newer and [pnpm](https://pnpm.io/installation).
+
+```sh
+pnpm install
+pnpm start      # local dev server with live reload
+pnpm build      # production build into build/
+pnpm serve      # preview the production build
+```
+
 ## Disclaimer
 
 I've built this website with the help of Chat GPT so some concepts could be a bit off or just plain wrong based on my misunderstandings.

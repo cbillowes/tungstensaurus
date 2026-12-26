@@ -52,14 +52,14 @@ Designing for scalability involves making architectural choices that empower a s
 
 Involves adding more machines or nodes to a system to distribute the load.
 
-:::tip Benefits
+:::tip[Benefits]
 
 - Cost-effective as it typically involves adding commodity hardware.
 - Easier to achieve with cloud services, allowing dynamic allocation of resources.
 
 :::
 
-:::danger Considerations
+:::danger[Considerations]
 
 - Increasing the number of resources, such as servers or instances, to handle higher loads incurs additional costs.
 
@@ -69,14 +69,14 @@ Involves adding more machines or nodes to a system to distribute the load.
 
 Involves increasing the capacity of existing hardware by adding more resources (CPU, memory, storage) to a single machine.
 
-:::tip Benefits
+:::tip[Benefits]
 
 - Simpler to implement initially, as it doesn't require managing multiple machines.
 - Suitable for applications with occasional or unpredictable spikes in demand.
 
 :::
 
-:::danger Considerations
+:::danger[Considerations]
 
 - Has limitations as there's a maximum limit to the resources a single machine can handle.
 

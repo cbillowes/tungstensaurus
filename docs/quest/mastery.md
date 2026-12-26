@@ -16,7 +16,7 @@ Cultivate curiosity to keep your learning journey exciting and fulfilling.
 
 :::
 
-:::info Resources
+:::info[Resources]
 
 Tungstensaurus is set to become the ultimate treasure trove, brimming with a diverse array of resources including books, videos, podcasts, blogs, websites, and beyond.
 Let the collective wisdom flow—don't hold back from contributing valuable resources; after all, in this realm of knowledge, the more, the merrier!

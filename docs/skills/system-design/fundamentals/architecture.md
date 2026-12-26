@@ -9,14 +9,14 @@ The entire application is designed as a single, tightly integrated unit.
 
 ### Considerations
 
-:::tip Pros
+:::tip[Pros]
 
 - Simple to develop and deploy.
 - Easier to maintain in smaller applications.
 
 :::
 
-:::danger Trade-offs
+:::danger[Trade-offs]
 
 - Increased complexity.
 - Limited scalability and flexibility.
@@ -37,7 +37,7 @@ It emphasizes building applications as a collection of independently deployable 
 
 ### Considerations
 
-:::tip Pros
+:::tip[Pros]
 
 - Improved scalability and flexibility.
 - Independent deployment of components.
@@ -47,7 +47,7 @@ It emphasizes building applications as a collection of independently deployable 
 
 :::
 
-:::danger Trade-offs
+:::danger[Trade-offs]
 
 - Increased complexity. The increased number of components and the need to define clear interfaces can introduce additional complexity, especially in large systems.
 - Learning curve. The adoption may require developers to learn new concepts and adapt to a different way of structuring applications, potentially leading to a steeper learning curve.
@@ -76,7 +76,7 @@ For example, a web application following Clean Architecture might have a core bu
 - Easily testable and maintainable.
 - Supports evolutionary design.
 
-:::tip Pros
+:::tip[Pros]
 
 - Separation of concerns.
 - Modularity and reusability.
@@ -87,7 +87,7 @@ For example, a web application following Clean Architecture might have a core bu
 
 :::
 
-:::danger Trade-offs
+:::danger[Trade-offs]
 
 - Increased complexity. The increased number of layers and the need to define clear interfaces can introduce additional complexity, especially in large systems.
 - Learning curve. The adoption may require developers to learn new concepts and adapt to a different way of structuring applications, potentially leading to a steeper learning curve.
@@ -134,7 +134,7 @@ The application is broken down into small, independent services that communicate
 
 ### Considerations
 
-:::tip Pros
+:::tip[Pros]
 
 - Improved scalability and flexibility.
 - Independent deployment of services.
@@ -147,7 +147,7 @@ The application is broken down into small, independent services that communicate
 
 :::
 
-:::danger Trade-offs
+:::danger[Trade-offs]
 
 - Increased complexity. The increased number of services and the need to define clear interfaces can introduce additional complexity, especially in large systems.
 - Learning curve. The adoption may require developers to learn new concepts and adapt to a different way of structuring applications, potentially leading to a steeper learning curve.

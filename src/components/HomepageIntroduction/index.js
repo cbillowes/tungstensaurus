@@ -47,12 +47,12 @@ function IntroBlock({ img, icon, title, description }) {
   return (
     <div className={clsx('col col--4')}>
       <div className="text--center">
-        {img && <img className={styles.blockImage} role="img" src={img} />}
+        {img && <img className={styles.blockImage} src={img} alt="" />}
         {icon && <div className={styles.blockIcon}>{icon}</div>}
       </div>
       <div className="text--center padding-horiz--md">
         <Heading as="h3">{title}</Heading>
-        <p>{description}</p>
+        {description}
       </div>
     </div>
   );
